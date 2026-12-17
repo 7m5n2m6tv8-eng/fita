@@ -693,10 +693,11 @@ function textSos(p, near) {
 async function obreCapes() {
   const c = mapa.capa(), cob = R && R.cob && R.cob[D];
   C("capesCos").innerHTML = `<button class="btn sm ghost tanca" data-tanca="fCapes">${svgI("x")}</button><h1 class="titol" style="font-size:20px">${t("Mapa")}</h1>
-    <div class="sec">${t("Capa base")}</div><div class="seg" style="flex-wrap:wrap">${Object.entries(mapa.CAPES).map(([k, v]) => `<button data-capa="${k}" class="${k === c ? "on" : ""}">${v.nom}</button>`).join("")}</div>
+    <div class="sec">${t("Capa base")}</div><div class="seg" style="flex-wrap:wrap">${Object.entries(mapa.CAPES).filter(([k, v]) => !v.personal || metno.personal()).map(([k, v]) => `<button data-capa="${k}" class="${k === c ? "on" : ""}">${v.nom}</button>`).join("")}</div>
     <div class="sec">${t("Capes superposades")}</div>
-    <label class="fila small" style="margin-bottom:4px"><input type="checkbox" id="capSenders" ${mapa.senders() && mapa.sendersOk() ? "checked" : ""} ${mapa.sendersOk() ? "" : "disabled"} style="width:18px;height:18px"> ${t("Senders senyalitzats GR / PR / SL")}</label>
-    <p class="xs mut" style="margin:0 0 8px 26px">${mapa.sendersOk() ? esc(mapa.SOBRE.senders.atr) : t("Només en mode personal (Ajustos → Dades i llicències).")}</p>
+    <label class="fila small" style="margin-bottom:4px"><input type="checkbox" id="capSenders" ${mapa.senders() ? "checked" : ""} style="width:18px;height:18px"> ${t("Senders senyalitzats GR / PR / SL")}</label>
+    <div class="llegenda" style="margin:0 0 4px 26px">${Object.entries(mapa.SEND_COL).reverse().map(([k, c]) => `<span><i class="pend" style="background:${c};outline:2px solid #fff"></i>${k}</span>`).join("")}</div>
+    <p class="xs mut" style="margin:0 0 8px 26px">${t("Es baixen d'OpenStreetMap per zones quan apropes el mapa i es desen per anar sense cobertura.")} ${esc(mapa.SEND_ATR)}</p>
     <label class="fila small" style="margin-bottom:4px"><input type="checkbox" id="capPend" ${mapa.pendents() ? "checked" : ""} style="width:18px;height:18px"> ${t("Pendents de més de 30° (terreny d'allaus)")}</label>
     <div class="llegenda" style="margin:0 0 4px 26px"><span><i class="pend" style="background:#f0d600"></i>30–35°</span><span><i class="pend" style="background:#f58c00"></i>35–40°</span><span><i class="pend" style="background:#dc1e1e"></i>40–45°</span><span><i class="pend" style="background:#8228aa"></i>&gt;45°</span></div>
     <p class="xs mut" style="margin:0 0 8px 26px">${t("Calculat amb el model del terreny (~15–30 m): orientatiu, no substitueix el butlletí d'allaus ni l'observació al terreny. Es veu a partir del zoom 12.")}</p>
@@ -712,7 +713,7 @@ async function obreCapes() {
   C("fCapes").classList.add("on");
   const est = async () => { estatOff = await mapa.estatOffline(); const pc = estatOff.total ? Math.round(estatOff.fetes * 100 / estatOff.total) : 0; C("offProg").style.width = pc + "%"; C("offEstat").innerHTML = estatOff.noOffline ? `<span class="warn">${t("Aquesta capa no es pot desar per anar sense cobertura.")}</span>` : estatOff.fetes >= estatOff.total ? `<b class="ok">${t("Mapa desat: {0} teselles.", estatOff.total)}</b>` : t("{0}/{1} teselles desades ({2} %).", estatOff.fetes, estatOff.total, pc); };
   est();
-  C("offBaixa").onclick = async () => { if (!subs.te("offline")) return subs.bloqueja("offline"); C("offBaixa").disabled = true; try { const r = await mapa.descarregaOffline((f, x) => { C("offProg").style.width = Math.round(f * 100 / x) + "%"; C("offEstat").textContent = t("Descarregant mapes {0}/{1}", f, x); }); if (R) { mapa.progres(t("Descarregant el relleu…")); try { await dem.precarrega(an().bbox); } finally { mapa.progres(null); } } await est(); if (r && r.errs) avis(t("{0} teselles han fallat: torna-ho a provar", r.errs), "warn"); } catch (e) { avis(e.message, "bad"); } C("offBaixa").disabled = false; };
+  C("offBaixa").onclick = async () => { if (!subs.te("offline")) return subs.bloqueja("offline"); C("offBaixa").disabled = true; try { const r = await mapa.descarregaOffline((f, x) => { C("offProg").style.width = Math.round(f * 100 / x) + "%"; C("offEstat").textContent = t("Descarregant mapes {0}/{1}", f, x); }); if (R) { mapa.progres(t("Descarregant el relleu…")); try { await dem.precarrega(an().bbox); } finally { mapa.progres(null); } } await est(); if (r && r.errs) avis(t("{0} teselles han fallat: torna-ho a provar", r.errs), "warn"); } catch (e) { avis(e.message, "bad"); C("offEstat").innerHTML = `<span class="warn">${esc(e.message)}</span>`; } C("offBaixa").disabled = false; };
   if (C("capCob")) C("capCob").onclick = () => { const on = !mapa._cobOn; mapa._cobOn = on; mapa.setCob(on ? cob : null); };
   if (C("capCat")) C("capCat").onchange = e => mapa.posaCobCat(e.target.checked);
   C("capSenders").onchange = e => mapa.posaSenders(e.target.checked); C("capPend").onchange = e => mapa.posaPendents(e.target.checked);
@@ -725,7 +726,8 @@ async function obreCapes() {
 
 // ---------- Plans de la ruta (panell del mapa): veure, centrar, seguir, treure, dibuixar, regenerar i proposar amb IA ----------
 // enllaç al mapa de calor públic de Strava al mig del tram (només s'obre la web: no se'n llegeixen dades)
-const stravaBt = pts => { if (!pts || !pts.length) return ""; const m = pts[Math.floor(pts.length / 2)]; return `<a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.strava.com/maps/global-heatmap?sport=Run&style=standard#15/${m[0].toFixed(5)}/${m[1].toFixed(5)}" title="${t("Comprova al mapa de calor de Strava si el camí és transitat")}">🔥 Strava</a>`; };
+// (només en mode personal: les condicions de Strava no permeten fer-lo servir per a un servei comercial)
+const stravaBt = pts => { if (!pts || !pts.length || !metno.personal()) return ""; const m = pts[Math.floor(pts.length / 2)]; return `<a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.strava.com/maps/global-heatmap?sport=Run&style=standard#15/${m[0].toFixed(5)}/${m[1].toFixed(5)}" title="${t("Comprova al mapa de calor de Strava si el camí és transitat")}">🔥 Strava</a>`; };
 function obrePlans() {
   if (!R || !an()) return avis(t("Primer obre una ruta"), "warn");
   const A = an(), pls = (R.plansCalc || []).filter(p => p.dia === D), s = A;

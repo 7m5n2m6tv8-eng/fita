@@ -4,12 +4,12 @@
 // - Open-Meteo Elevation (Copernicus GLO-90): cota quan el GPX no en porta.
 "use strict";
 const osm = (() => {
-  // Private.coffee permet expressament l'ús comercial (demana una donació); el servidor públic principal (overpass-api.de)
-  // és per a ús lleuger no comercial: en ús professional només s'hi recorre si els altres fallen
-  const SERVIDORS = ["https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass-api.de/api/interpreter"];
+  // Private.coffee (abans overpass.kumi.systems) permet expressament l'ús comercial (demana una donació); el servidor públic principal
+  // (overpass-api.de) és per a ús lleuger no comercial: només es fa servir en mode personal
+  const SERVIDORS = ["https://overpass.private.coffee/api/interpreter", "https://overpass-api.de/api/interpreter"];
   async function overpass(q) {
     let err;
-    for (const s of (metno.personal() ? [SERVIDORS[2], SERVIDORS[0], SERVIDORS[1]] : SERVIDORS)) {
+    for (const s of (metno.personal() ? [SERVIDORS[1], SERVIDORS[0]] : [SERVIDORS[0]])) {
       try { const r = await fetchT(s, 60000, {method: "POST", body: "data=" + encodeURIComponent(q), headers: {"Content-Type": "application/x-www-form-urlencoded"}}); if (r.ok) return await r.json(); err = new Error("Overpass " + r.status); }
       catch (e) { err = e; }
     }
@@ -99,5 +99,24 @@ const osm = (() => {
     for (let i = 0; i < out.length; i++) if (out[i][2] == null) { const a = Math.floor(i / pas) * pas, b = Math.min(out.length - 1, a + pas); out[i][2] = out[a][2] + ((out[b][2] ?? out[a][2]) - out[a][2]) * (i - a) / Math.max(1, b - a); }
     return out;
   }
-  return {enriqueix, viquipedia, cotes, overpass};
+  // Senders senyalitzats d'una caixa {s, w, n, e}: relacions route=hiking/foot de les xarxes iwn/nwn/rwn/lwn o amb ref GR/PR/SL.
+  // Tipus: GR (ref GR o xarxa internacional/nacional), PR (ref PR o regional), SL (ref SL o local). Geometria retallada a la caixa.
+  async function senders(bb) {
+    const b = [bb.s, bb.w, bb.n, bb.e].map(v => v.toFixed(4)).join(",");
+    const j = await overpass(`[out:json][timeout:90];(rel["route"~"^(hiking|foot)$"]["network"~"^(iwn|nwn|rwn|lwn)$"](${b});rel["route"~"^(hiking|foot)$"]["ref"~"^ *(GR|PR|SL)",i](${b}););out tags geom(${b});`);
+    const out = [];
+    for (const el of j.elements || []) {
+      const tg = el.tags || {}, ref = (tg.ref || "").trim(), r = ref.toUpperCase().replace(/[\s.\-]+/g, "");
+      const tipus = /^GR/.test(r) ? "GR" : /^PR/.test(r) ? "PR" : /^SL/.test(r) ? "SL" : /^(iwn|nwn)$/.test(tg.network || "") ? "GR" : tg.network === "rwn" ? "PR" : "SL";
+      const linies = [];
+      for (const m of el.members || []) {
+        if (m.type !== "way" || !m.geometry) continue; let cur = [];
+        for (const q of m.geometry) { if (!q) { if (cur.length > 1) linies.push(cur); cur = []; continue; } cur.push([+q.lat.toFixed(5), +q.lon.toFixed(5)]); }
+        if (cur.length > 1) linies.push(cur);
+      }
+      if (linies.length) out.push({id: el.id, tipus, ref, nom: tg["name:" + LANG] || tg.name || "", xarxa: tg.network || "", marca: tg["osmc:symbol"] || "", col: tg.colour || "", linies});
+    }
+    return out;
+  }
+  return {enriqueix, viquipedia, cotes, overpass, senders};
 })();
