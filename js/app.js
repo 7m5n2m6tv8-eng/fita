@@ -169,8 +169,8 @@ async function exemple(directe) {
 
 // ---------- ARA ----------
 function pintaAra() {
-  if (!R || !an()) { C("araCos").style.display = "none"; C("araBuit").innerHTML = `<div class="card buit">${svgI("rutes")}<h1 class="titol">${t("Cap ruta activa")}</h1><p class="mut">${t("Importa un GPX i aquí veuràs l'hora d'arribada a cada punt, el temps i el desnivell que falten, la llum i les decisions.")}</p><button class="btn ac" data-ves="rutes">${t("Anar a Rutes")}</button>${LLISTA.length ? "" : ` <button class="btn" id="btMostraAra">${t("Obrir la ruta de mostra")}</button>`}</div>`; if (C("btMostraAra")) C("btMostraAra").onclick = () => exemple(true); return; }
   C("araInicia").style.display = R && an() ? "" : "none"; C("araInicia").innerHTML = `${svgI("gps")}${NAV ? t("Tornar al mapa") : t("Iniciar la navegació")}`;
+  if (!R || !an()) { C("araCos").style.display = "none"; C("araBuit").innerHTML = `<div class="card buit">${svgI("rutes")}<h1 class="titol">${t("Cap ruta activa")}</h1><p class="mut">${t("Importa un GPX i aquí veuràs l'hora d'arribada a cada punt, el temps i el desnivell que falten, la llum i les decisions.")}</p><button class="btn ac" data-ves="rutes">${t("Anar a Rutes")}</button>${LLISTA.length ? "" : ` <button class="btn" id="btMostraAra">${t("Obrir la ruta de mostra")}</button>`}</div>`; if (C("btMostraAra")) C("btMostraAra").onclick = () => exemple(true); return; }
   C("araBuit").innerHTML = ""; C("araCos").style.display = "";
   const A = an(), F = fase(), plans = (R.plansCalc || []).filter(p => p.dia === D);
   C("araDia").style.display = R.dies.length > 1 ? "" : "none";
