@@ -1,0 +1,24 @@
+{
+  "name": "fita",
+  "private": true,
+  "description": "Fita · l'app del guia de muntanya. La web no necessita res d'aquí: aquest fitxer només serveix per empaquetar l'app nativa amb Capacitor (NATIU.md).",
+  "scripts": {
+    "natiu:prepara": "node scripts/prepara-natiu.mjs",
+    "natiu:sync": "npm run natiu:prepara && npx cap sync",
+    "natiu:ios": "npm run natiu:sync && npx cap open ios",
+    "natiu:android": "npm run natiu:sync && npx cap open android",
+    "prova:worker": "node worker/prova.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor-community/background-geolocation": "^2.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  },
+  "fita": {
+    "web": "https://7m5n2m6tv8-eng.github.io/catllaras/"
+  }
+}

@@ -17,20 +17,24 @@ const seguiment = (() => {
   const desa = () => { if (!clauR) return; store.set("marques_" + clauR, marques); if (!store.set("rastre_" + clauR, rastre)) avis("Memòria plena: el rastre no es desa", "warn"); store.set("gravant_" + clauR, gravant); };
   const ara = () => sim !== null ? sim : (() => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; })();
 
-  function engega() {
-    engegaBruixola();
-    if (!("geolocation" in navigator)) { avis("Aquest navegador no dona GPS", "bad"); return; }
-    if (watchId !== null) return;
-    watchId = navigator.geolocation.watchPosition(p => {
-      const c = p.coords; gps = {lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude, hdg: c.heading, spd: c.speed, t: Date.now()};
-      if (gravant) grava(gps);
-      store.set("darreraPos", {lat: gps.lat, lon: gps.lon, acc: gps.acc, t: gps.t});
-      store.set("gpsProvat", true);
-      onCanvi("gps");
-    }, e => { onCanvi("gpsErr", e.code === 1 ? "Permís de localització denegat: activa'l al navegador." : "Sense senyal GPS"); }, {enableHighAccuracy: true, maximumAge: 4000, timeout: 30000});
+  // punt d'entrada únic de les posicions: el GPS del navegador i, a l'app nativa, el GPS en segon pla (js/natiu.js)
+  function rep(c) {
+    gps = {lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude, hdg: c.heading, spd: c.speed, t: c.time || Date.now()};
+    if (gravant) grava(gps);
+    store.set("darreraPos", {lat: gps.lat, lon: gps.lon, acc: gps.acc, t: gps.t});
+    store.set("gpsProvat", true);
     onCanvi("gps");
   }
-  function atura() { if (watchId !== null) navigator.geolocation.clearWatch(watchId); watchId = null; gps = null; onCanvi("gps"); }
+  const errGps = e => onCanvi("gpsErr", e.code === 1 ? "Permís de localització denegat: activa'l al navegador." : "Sense senyal GPS");
+  function engega() {
+    engegaBruixola();
+    if (watchId !== null) return;
+    if (typeof natiu !== "undefined" && natiu.actiu()) { watchId = natiu.vigila(rep, errGps); onCanvi("gps"); return; } // app nativa: GPS en segon pla
+    if (!("geolocation" in navigator)) { avis("Aquest navegador no dona GPS", "bad"); return; }
+    watchId = navigator.geolocation.watchPosition(p => rep(p.coords), errGps, {enableHighAccuracy: true, maximumAge: 4000, timeout: 30000});
+    onCanvi("gps");
+  }
+  function atura() { if (watchId !== null) { if (typeof natiu !== "undefined" && natiu.esSeu(watchId)) natiu.para(watchId); else navigator.geolocation.clearWatch(watchId); } watchId = null; gps = null; onCanvi("gps"); }
   function grava(p) {
     const u = rastre[rastre.length - 1];
     if (u && hav(u[0], u[1], p.lat, p.lon) < Math.max(5, Math.min(25, p.acc / 2))) return;
@@ -97,7 +101,7 @@ const seguiment = (() => {
     return gpx.escriu(`${ruta.nom} · dia ${d + 1} · activitat real`, [{nom: "Activitat real", pts: rastre}], wps);
   }
   return {
-    obreRuta, engega, atura, engegaBruixola, rumb: () => rumbB != null ? rumbB : (gps && gps.spd > .6 && gps.hdg != null ? gps.hdg : null), calcula, estadistiques, exportaGpx, sona,
+    obreRuta, engega, atura, rep, engegaBruixola, rumb: () => rumbB != null ? rumbB : (gps && gps.spd > .6 && gps.hdg != null ? gps.hdg : null), calcula, estadistiques, exportaGpx, sona,
     actiu: () => watchId !== null, gps: () => gps, rastre: () => rastre, gravant: () => gravant,
     grava(on) { gravant = on; if (on && gps) grava(gps); desa(); onCanvi("rec"); },
     esborraRastre() { rastre = []; gravant = false; desa(); onCanvi("rec"); },

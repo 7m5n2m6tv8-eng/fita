@@ -1,0 +1,492 @@
+{
+ "Més informació": {
+  "es": "Más información",
+  "fr": "Plus d'informations",
+  "it": "Maggiori informazioni",
+  "de": "Mehr erfahren",
+  "en": "More information"
+ },
+ "No s'ha pogut desxifrar la ruta (codi d'equip diferent?)": {
+  "es": "No se ha podido descifrar la ruta (¿código de equipo distinto?)",
+  "fr": "Impossible de déchiffrer l'itinéraire (code d'équipe différent ?)",
+  "it": "Impossibile decifrare il percorso (codice squadra diverso?)",
+  "de": "Die Route konnte nicht entschlüsselt werden (anderer Teamcode?)",
+  "en": "Could not decrypt the route (different team code?)"
+ },
+ "El codi d'equip no és vàlid": {
+  "es": "El código de equipo no es válido",
+  "fr": "Le code d'équipe n'est pas valide",
+  "it": "Il codice squadra non è valido",
+  "de": "Der Teamcode ist ungültig",
+  "en": "The team code is not valid"
+ },
+ "Aquest equip no existeix (o s'ha esborrat)": {
+  "es": "Este equipo no existe (o se ha borrado)",
+  "fr": "Cette équipe n'existe pas (ou a été supprimée)",
+  "it": "Questa squadra non esiste (o è stata eliminata)",
+  "de": "Dieses Team existiert nicht (oder wurde gelöscht)",
+  "en": "This team does not exist (or has been deleted)"
+ },
+ "Massa peticions: espera un minut": {
+  "es": "Demasiadas peticiones: espera un minuto",
+  "fr": "Trop de requêtes : attendez une minute",
+  "it": "Troppe richieste: attendi un minuto",
+  "de": "Zu viele Anfragen: warte eine Minute",
+  "en": "Too many requests: wait a minute"
+ },
+ "La ruta és massa gran per sincronitzar-la": {
+  "es": "La ruta es demasiado grande para sincronizarla",
+  "fr": "L'itinéraire est trop volumineux pour être synchronisé",
+  "it": "Il percorso è troppo grande per sincronizzarlo",
+  "de": "Die Route ist zu groß zum Synchronisieren",
+  "en": "The route is too large to sync"
+ },
+ "L'equip ja té el màxim de rutes": {
+  "es": "El equipo ya tiene el máximo de rutas",
+  "fr": "L'équipe a déjà le maximum d'itinéraires",
+  "it": "La squadra ha già il massimo di percorsi",
+  "de": "Das Team hat bereits die maximale Anzahl an Routen",
+  "en": "The team already has the maximum number of routes"
+ },
+ "L'equip ja no té més espai": {
+  "es": "El equipo ya no tiene más espacio",
+  "fr": "L'équipe n'a plus d'espace",
+  "it": "La squadra non ha più spazio",
+  "de": "Das Team hat keinen Speicherplatz mehr",
+  "en": "The team has no space left"
+ },
+ "Aquest servidor no accepta aquesta app (revisa ORIGENS)": {
+  "es": "Este servidor no acepta esta app (revisa ORIGENS)",
+  "fr": "Ce serveur n'accepte pas cette app (vérifiez ORIGENS)",
+  "it": "Questo server non accetta questa app (controlla ORIGENS)",
+  "de": "Dieser Server akzeptiert diese App nicht (ORIGENS prüfen)",
+  "en": "This server does not accept this app (check ORIGENS)"
+ },
+ "Aquest navegador no pot xifrar les rutes": {
+  "es": "Este navegador no puede cifrar las rutas",
+  "fr": "Ce navigateur ne peut pas chiffrer les itinéraires",
+  "it": "Questo browser non può cifrare i percorsi",
+  "de": "Dieser Browser kann die Routen nicht verschlüsseln",
+  "en": "This browser cannot encrypt the routes"
+ },
+ "Sense connexió": {
+  "es": "Sin conexión",
+  "fr": "Hors connexion",
+  "it": "Senza connessione",
+  "de": "Keine Verbindung",
+  "en": "No connection"
+ },
+ "No s'ha pogut connectar amb el servidor de l'equip": {
+  "es": "No se ha podido conectar con el servidor del equipo",
+  "fr": "Impossible de se connecter au serveur de l'équipe",
+  "it": "Impossibile connettersi al server della squadra",
+  "de": "Keine Verbindung zum Teamserver möglich",
+  "en": "Could not connect to the team server"
+ },
+ "Error del servidor ({0})": {
+  "es": "Error del servidor ({0})",
+  "fr": "Erreur du serveur ({0})",
+  "it": "Errore del server ({0})",
+  "de": "Serverfehler ({0})",
+  "en": "Server error ({0})"
+ },
+ "La ruta «{0}» ha canviat en aquest mòbil i al núvol. Acceptar: et quedes la del núvol. Cancel·lar: puges la teva.": {
+  "es": "La ruta «{0}» ha cambiado en este móvil y en la nube. Aceptar: te quedas con la de la nube. Cancelar: subes la tuya.",
+  "fr": "L'itinéraire « {0} » a changé sur ce téléphone et dans le nuage. OK : vous gardez celui du nuage. Annuler : vous envoyez le vôtre.",
+  "it": "Il percorso «{0}» è cambiato su questo telefono e nel cloud. OK: tieni quello del cloud. Annulla: carichi il tuo.",
+  "de": "Die Route „{0}“ wurde auf diesem Handy und in der Cloud geändert. OK: Du übernimmst die aus der Cloud. Abbrechen: Du lädst deine hoch.",
+  "en": "The route “{0}” has changed on this phone and in the cloud. OK: keep the cloud one. Cancel: upload yours."
+ },
+ "mai": {
+  "es": "nunca",
+  "fr": "jamais",
+  "it": "mai",
+  "de": "nie",
+  "en": "never"
+ },
+ "Sincronitzar entre mòbils": {
+  "es": "Sincronizar entre móviles",
+  "fr": "Synchroniser entre téléphones",
+  "it": "Sincronizzare tra telefoni",
+  "de": "Zwischen Handys synchronisieren",
+  "en": "Sync between phones"
+ },
+ "Tenir les mateixes rutes a tots els mòbils de l'equip, amb un codi d'equip.": {
+  "es": "Tener las mismas rutas en todos los móviles del equipo, con un código de equipo.",
+  "fr": "Avoir les mêmes itinéraires sur tous les téléphones de l'équipe, avec un code d'équipe.",
+  "it": "Avere gli stessi percorsi su tutti i telefoni della squadra, con un codice squadra.",
+  "de": "Dieselben Routen auf allen Handys des Teams, mit einem Teamcode.",
+  "en": "Have the same routes on all the team's phones, with a team code."
+ },
+ "Encara no està activa: falta publicar el servidor de l'equip. Mentrestant, les rutes es desen només en aquest mòbil i es poden enviar amb «Enviar».": {
+  "es": "Todavía no está activa: falta publicar el servidor del equipo. Mientras tanto, las rutas se guardan solo en este móvil y se pueden enviar con «Enviar».",
+  "fr": "Pas encore active : le serveur de l'équipe n'est pas encore publié. En attendant, les itinéraires sont enregistrés uniquement sur ce téléphone et peuvent être envoyés avec « Envoyer ».",
+  "it": "Non ancora attiva: manca la pubblicazione del server della squadra. Nel frattempo i percorsi si salvano solo su questo telefono e si possono inviare con «Invia».",
+  "de": "Noch nicht aktiv: Der Teamserver ist noch nicht veröffentlicht. Bis dahin werden die Routen nur auf diesem Handy gespeichert und können mit „Senden“ verschickt werden.",
+  "en": "Not active yet: the team server has not been published. Meanwhile, routes are saved only on this phone and can be sent with “Send”."
+ },
+ "Tenir les mateixes rutes a tots els mòbils de l'equip. Un mòbil crea l'equip i els altres s'hi uneixen amb el codi o el QR. Sense comptes ni correus.": {
+  "es": "Tener las mismas rutas en todos los móviles del equipo. Un móvil crea el equipo y los demás se unen con el código o el QR. Sin cuentas ni correos.",
+  "fr": "Avoir les mêmes itinéraires sur tous les téléphones de l'équipe. Un téléphone crée l'équipe et les autres la rejoignent avec le code ou le QR. Sans compte ni e-mail.",
+  "it": "Avere gli stessi percorsi su tutti i telefoni della squadra. Un telefono crea la squadra e gli altri si uniscono con il codice o il QR. Senza account né email.",
+  "de": "Dieselben Routen auf allen Handys des Teams. Ein Handy erstellt das Team, die anderen treten mit dem Code oder dem QR-Code bei. Ohne Konten oder E-Mails.",
+  "en": "Have the same routes on all the team's phones. One phone creates the team and the others join with the code or the QR. No accounts or emails."
+ },
+ "Les rutes es xifren al mòbil abans de sortir (AES-256) amb una clau que surt del codi d'equip: el servidor, a la UE, només guarda dades xifrades que no pot llegir.": {
+  "es": "Las rutas se cifran en el móvil antes de salir (AES-256) con una clave que sale del código de equipo: el servidor, en la UE, solo guarda datos cifrados que no puede leer.",
+  "fr": "Les itinéraires sont chiffrés sur le téléphone avant l'envoi (AES-256) avec une clé tirée du code d'équipe : le serveur, dans l'UE, ne stocke que des données chiffrées qu'il ne peut pas lire.",
+  "it": "I percorsi vengono cifrati sul telefono prima dell'invio (AES-256) con una chiave ricavata dal codice squadra: il server, nell'UE, conserva solo dati cifrati che non può leggere.",
+  "de": "Die Routen werden vor dem Senden auf dem Handy verschlüsselt (AES-256), mit einem Schlüssel aus dem Teamcode: Der Server in der EU speichert nur verschlüsselte Daten, die er nicht lesen kann.",
+  "en": "Routes are encrypted on the phone before leaving it (AES-256) with a key derived from the team code: the server, in the EU, only stores encrypted data it cannot read."
+ },
+ "No hi escriguis dades de salut dels clients (al·lèrgies, lesions, medicació) si no és imprescindible, encara que vagin xifrades.": {
+  "es": "No escribas datos de salud de los clientes (alergias, lesiones, medicación) si no es imprescindible, aunque vayan cifrados.",
+  "fr": "N'y écrivez pas de données de santé des clients (allergies, blessures, médicaments) si ce n'est pas indispensable, même si elles sont chiffrées.",
+  "it": "Non scrivere dati sanitari dei clienti (allergie, infortuni, farmaci) se non è indispensabile, anche se sono cifrati.",
+  "de": "Trage keine Gesundheitsdaten der Kunden ein (Allergien, Verletzungen, Medikamente), wenn es nicht unbedingt nötig ist, auch wenn sie verschlüsselt sind.",
+  "en": "Do not enter clients' health data (allergies, injuries, medication) unless essential, even though it is encrypted."
+ },
+ "Crear un equip": {
+  "es": "Crear un equipo",
+  "fr": "Créer une équipe",
+  "it": "Creare una squadra",
+  "de": "Team erstellen",
+  "en": "Create a team"
+ },
+ "Codi d'un equip que ja existeix": {
+  "es": "Código de un equipo que ya existe",
+  "fr": "Code d'une équipe existante",
+  "it": "Codice di una squadra esistente",
+  "de": "Code eines bestehenden Teams",
+  "en": "Code of an existing team"
+ },
+ "Unir-me a l'equip": {
+  "es": "Unirme al equipo",
+  "fr": "Rejoindre l'équipe",
+  "it": "Unisciti alla squadra",
+  "de": "Team beitreten",
+  "en": "Join the team"
+ },
+ "Equip creat: comparteix el codi amb els altres guies": {
+  "es": "Equipo creado: comparte el código con los demás guías",
+  "fr": "Équipe créée : partagez le code avec les autres guides",
+  "it": "Squadra creata: condividi il codice con le altre guide",
+  "de": "Team erstellt: Teile den Code mit den anderen Bergführern",
+  "en": "Team created: share the code with the other guides"
+ },
+ "T'has unit a l'equip": {
+  "es": "Te has unido al equipo",
+  "fr": "Vous avez rejoint l'équipe",
+  "it": "Ti sei unito alla squadra",
+  "de": "Du bist dem Team beigetreten",
+  "en": "You have joined the team"
+ },
+ "Al dia": {
+  "es": "Al día",
+  "fr": "À jour",
+  "it": "Aggiornato",
+  "de": "Aktuell",
+  "en": "Up to date"
+ },
+ "Canvis per pujar": {
+  "es": "Cambios por subir",
+  "fr": "Modifications à envoyer",
+  "it": "Modifiche da caricare",
+  "de": "Änderungen zum Hochladen",
+  "en": "Changes to upload"
+ },
+ "Canvis per baixar": {
+  "es": "Cambios por bajar",
+  "fr": "Modifications à télécharger",
+  "it": "Modifiche da scaricare",
+  "de": "Änderungen zum Herunterladen",
+  "en": "Changes to download"
+ },
+ "Canvis als dos llocs": {
+  "es": "Cambios en los dos lados",
+  "fr": "Modifications des deux côtés",
+  "it": "Modifiche in entrambi i posti",
+  "de": "Änderungen auf beiden Seiten",
+  "en": "Changes in both places"
+ },
+ "Només al núvol": {
+  "es": "Solo en la nube",
+  "fr": "Seulement dans le nuage",
+  "it": "Solo nel cloud",
+  "de": "Nur in der Cloud",
+  "en": "Only in the cloud"
+ },
+ "Només al mòbil": {
+  "es": "Solo en el móvil",
+  "fr": "Seulement sur le téléphone",
+  "it": "Solo sul telefono",
+  "de": "Nur auf dem Handy",
+  "en": "Only on the phone"
+ },
+ "Treta de l'equip": {
+  "es": "Quitada del equipo",
+  "fr": "Retiré de l'équipe",
+  "it": "Rimosso dalla squadra",
+  "de": "Aus dem Team entfernt",
+  "en": "Removed from the team"
+ },
+ "Equip": {
+  "es": "Equipo",
+  "fr": "Équipe",
+  "it": "Squadra",
+  "de": "Team",
+  "en": "Team"
+ },
+ "Darrera sincronització: {0}": {
+  "es": "Última sincronización: {0}",
+  "fr": "Dernière synchronisation : {0}",
+  "it": "Ultima sincronizzazione: {0}",
+  "de": "Letzte Synchronisierung: {0}",
+  "en": "Last sync: {0}"
+ },
+ "Sincronitzar ara": {
+  "es": "Sincronizar ahora",
+  "fr": "Synchroniser maintenant",
+  "it": "Sincronizza ora",
+  "de": "Jetzt synchronisieren",
+  "en": "Sync now"
+ },
+ "Codi i QR per a un altre mòbil": {
+  "es": "Código y QR para otro móvil",
+  "fr": "Code et QR pour un autre téléphone",
+  "it": "Codice e QR per un altro telefono",
+  "de": "Code und QR für ein anderes Handy",
+  "en": "Code and QR for another phone"
+ },
+ "Pujar": {
+  "es": "Subir",
+  "fr": "Envoyer",
+  "it": "Carica",
+  "de": "Hochladen",
+  "en": "Upload"
+ },
+ "Baixar": {
+  "es": "Bajar",
+  "fr": "Télécharger",
+  "it": "Scarica",
+  "de": "Herunterladen",
+  "en": "Download"
+ },
+ "Treure de l'equip": {
+  "es": "Quitar del equipo",
+  "fr": "Retirer de l'équipe",
+  "it": "Rimuovi dalla squadra",
+  "de": "Aus dem Team entfernen",
+  "en": "Remove from the team"
+ },
+ "Encara no hi ha cap ruta.": {
+  "es": "Todavía no hay ninguna ruta.",
+  "fr": "Aucun itinéraire pour l'instant.",
+  "it": "Non c'è ancora nessun percorso.",
+  "de": "Noch keine Routen.",
+  "en": "No routes yet."
+ },
+ "Sincronitzar en obrir l'app (amb connexió)": {
+  "es": "Sincronizar al abrir la app (con conexión)",
+  "fr": "Synchroniser à l'ouverture de l'app (avec connexion)",
+  "it": "Sincronizza all'apertura dell'app (con connessione)",
+  "de": "Beim Öffnen der App synchronisieren (mit Verbindung)",
+  "en": "Sync when opening the app (when online)"
+ },
+ "Pujar també les rutes noves d'aquest mòbil (si no, només amb ⬆)": {
+  "es": "Subir también las rutas nuevas de este móvil (si no, solo con ⬆)",
+  "fr": "Envoyer aussi les nouveaux itinéraires de ce téléphone (sinon, seulement avec ⬆)",
+  "it": "Carica anche i nuovi percorsi di questo telefono (altrimenti solo con ⬆)",
+  "de": "Auch neue Routen dieses Handys hochladen (sonst nur mit ⬆)",
+  "en": "Also upload new routes from this phone (otherwise only with ⬆)"
+ },
+ "Sortir de l'equip o esborrar-ne les dades": {
+  "es": "Salir del equipo o borrar sus datos",
+  "fr": "Quitter l'équipe ou supprimer ses données",
+  "it": "Esci dalla squadra o elimina i suoi dati",
+  "de": "Team verlassen oder seine Daten löschen",
+  "en": "Leave the team or delete its data"
+ },
+ "Sortir de l'equip en aquest mòbil": {
+  "es": "Salir del equipo en este móvil",
+  "fr": "Quitter l'équipe sur ce téléphone",
+  "it": "Esci dalla squadra su questo telefono",
+  "de": "Team auf diesem Handy verlassen",
+  "en": "Leave the team on this phone"
+ },
+ "Esborrar totes les dades de l'equip del servidor": {
+  "es": "Borrar todos los datos del equipo del servidor",
+  "fr": "Supprimer toutes les données de l'équipe du serveur",
+  "it": "Elimina tutti i dati della squadra dal server",
+  "de": "Alle Teamdaten vom Server löschen",
+  "en": "Delete all the team's data from the server"
+ },
+ "Sortir no esborra res. Esborrar l'equip treu totes les seves rutes del núvol (no dels mòbils). Si el codi s'ha filtrat, esborra l'equip i crea'n un de nou.": {
+  "es": "Salir no borra nada. Borrar el equipo quita todas sus rutas de la nube (no de los móviles). Si el código se ha filtrado, borra el equipo y crea uno nuevo.",
+  "fr": "Quitter ne supprime rien. Supprimer l'équipe retire tous ses itinéraires du nuage (pas des téléphones). Si le code a fuité, supprimez l'équipe et créez-en une nouvelle.",
+  "it": "Uscire non elimina nulla. Eliminare la squadra rimuove tutti i suoi percorsi dal cloud (non dai telefoni). Se il codice è trapelato, elimina la squadra e creane una nuova.",
+  "de": "Verlassen löscht nichts. Das Löschen des Teams entfernt alle Routen aus der Cloud (nicht von den Handys). Wenn der Code durchgesickert ist, lösche das Team und erstelle ein neues.",
+  "en": "Leaving deletes nothing. Deleting the team removes all its routes from the cloud (not from the phones). If the code has leaked, delete the team and create a new one."
+ },
+ "Sincronitzat": {
+  "es": "Sincronizado",
+  "fr": "Synchronisé",
+  "it": "Sincronizzato",
+  "de": "Synchronisiert",
+  "en": "Synced"
+ },
+ "Escaneja el QR amb la càmera de l'altre mòbil, o escriu-hi el codi a «Codi d'un equip que ja existeix»:": {
+  "es": "Escanea el QR con la cámara del otro móvil, o escribe el código en «Código de un equipo que ya existe»:",
+  "fr": "Scannez le QR avec l'appareil photo de l'autre téléphone, ou saisissez le code dans « Code d'une équipe existante » :",
+  "it": "Scansiona il QR con la fotocamera dell'altro telefono, oppure scrivi il codice in «Codice di una squadra esistente»:",
+  "de": "Scanne den QR-Code mit der Kamera des anderen Handys oder gib den Code unter „Code eines bestehenden Teams“ ein:",
+  "en": "Scan the QR with the other phone's camera, or type the code in “Code of an existing team”:"
+ },
+ "Copiar el codi": {
+  "es": "Copiar el código",
+  "fr": "Copier le code",
+  "it": "Copia il codice",
+  "de": "Code kopieren",
+  "en": "Copy the code"
+ },
+ "Qui tingui aquest codi pot veure, canviar i esborrar les rutes de l'equip. Passa'l només als teus guies.": {
+  "es": "Quien tenga este código puede ver, cambiar y borrar las rutas del equipo. Pásalo solo a tus guías.",
+  "fr": "Toute personne ayant ce code peut voir, modifier et supprimer les itinéraires de l'équipe. Ne le donnez qu'à vos guides.",
+  "it": "Chi ha questo codice può vedere, modificare ed eliminare i percorsi della squadra. Dallo solo alle tue guide.",
+  "de": "Wer diesen Code hat, kann die Routen des Teams sehen, ändern und löschen. Gib ihn nur deinen Bergführern.",
+  "en": "Anyone with this code can see, change and delete the team's routes. Only give it to your guides."
+ },
+ "Sortir de l'equip en aquest mòbil? Les rutes es queden al mòbil i al núvol.": {
+  "es": "¿Salir del equipo en este móvil? Las rutas se quedan en el móvil y en la nube.",
+  "fr": "Quitter l'équipe sur ce téléphone ? Les itinéraires restent sur le téléphone et dans le nuage.",
+  "it": "Uscire dalla squadra su questo telefono? I percorsi restano sul telefono e nel cloud.",
+  "de": "Team auf diesem Handy verlassen? Die Routen bleiben auf dem Handy und in der Cloud.",
+  "en": "Leave the team on this phone? Routes stay on the phone and in the cloud."
+ },
+ "Esborrar totes les dades de l'equip del servidor (totes les rutes)? Els mòbils es queden les seves còpies. No es pot desfer.": {
+  "es": "¿Borrar todos los datos del equipo del servidor (todas las rutas)? Los móviles conservan sus copias. No se puede deshacer.",
+  "fr": "Supprimer toutes les données de l'équipe du serveur (tous les itinéraires) ? Les téléphones gardent leurs copies. Action irréversible.",
+  "it": "Eliminare tutti i dati della squadra dal server (tutti i percorsi)? I telefoni conservano le loro copie. Non si può annullare.",
+  "de": "Alle Teamdaten vom Server löschen (alle Routen)? Die Handys behalten ihre Kopien. Kann nicht rückgängig gemacht werden.",
+  "en": "Delete all the team's data from the server (all routes)? Phones keep their copies. This cannot be undone."
+ },
+ "Dades de l'equip esborrades del servidor": {
+  "es": "Datos del equipo borrados del servidor",
+  "fr": "Données de l'équipe supprimées du serveur",
+  "it": "Dati della squadra eliminati dal server",
+  "de": "Teamdaten vom Server gelöscht",
+  "en": "Team data deleted from the server"
+ },
+ "Ruta pujada": {
+  "es": "Ruta subida",
+  "fr": "Itinéraire envoyé",
+  "it": "Percorso caricato",
+  "de": "Route hochgeladen",
+  "en": "Route uploaded"
+ },
+ "Substituir la ruta «{0}» d'aquest mòbil per la del núvol?": {
+  "es": "¿Sustituir la ruta «{0}» de este móvil por la de la nube?",
+  "fr": "Remplacer l'itinéraire « {0} » de ce téléphone par celui du nuage ?",
+  "it": "Sostituire il percorso «{0}» di questo telefono con quello del cloud?",
+  "de": "Die Route „{0}“ auf diesem Handy durch die aus der Cloud ersetzen?",
+  "en": "Replace the route “{0}” on this phone with the cloud one?"
+ },
+ "Ruta baixada": {
+  "es": "Ruta bajada",
+  "fr": "Itinéraire téléchargé",
+  "it": "Percorso scaricato",
+  "de": "Route heruntergeladen",
+  "en": "Route downloaded"
+ },
+ "Treure «{0}» de l'equip? Es queda en aquest mòbil.": {
+  "es": "¿Quitar «{0}» del equipo? Se queda en este móvil.",
+  "fr": "Retirer « {0} » de l'équipe ? Il reste sur ce téléphone.",
+  "it": "Rimuovere «{0}» dalla squadra? Resta su questo telefono.",
+  "de": "„{0}“ aus dem Team entfernen? Sie bleibt auf diesem Handy.",
+  "en": "Remove “{0}” from the team? It stays on this phone."
+ },
+ "Ruta treta de l'equip": {
+  "es": "Ruta quitada del equipo",
+  "fr": "Itinéraire retiré de l'équipe",
+  "it": "Percorso rimosso dalla squadra",
+  "de": "Route aus dem Team entfernt",
+  "en": "Route removed from the team"
+ },
+ "{0} pujades, {1} baixades": {
+  "es": "{0} subidas, {1} bajadas",
+  "fr": "{0} envoyés, {1} téléchargés",
+  "it": "{0} caricati, {1} scaricati",
+  "de": "{0} hochgeladen, {1} heruntergeladen",
+  "en": "{0} uploaded, {1} downloaded"
+ },
+ "{0} pendents": {
+  "es": "{0} pendientes",
+  "fr": "{0} en attente",
+  "it": "{0} in sospeso",
+  "de": "{0} ausstehend",
+  "en": "{0} pending"
+ },
+ "Connectant…": {
+  "es": "Conectando…",
+  "fr": "Connexion…",
+  "it": "Connessione…",
+  "de": "Verbinde…",
+  "en": "Connecting…"
+ },
+ "La sincronització encara no està activa en aquesta app": {
+  "es": "La sincronización todavía no está activa en esta app",
+  "fr": "La synchronisation n'est pas encore active dans cette app",
+  "it": "La sincronizzazione non è ancora attiva in questa app",
+  "de": "Die Synchronisierung ist in dieser App noch nicht aktiv",
+  "en": "Sync is not active in this app yet"
+ },
+ "Ja ets en aquest equip": {
+  "es": "Ya estás en este equipo",
+  "fr": "Vous êtes déjà dans cette équipe",
+  "it": "Sei già in questa squadra",
+  "de": "Du bist bereits in diesem Team",
+  "en": "You are already in this team"
+ },
+ "Unir-te a l'equip {0}? Veuràs i podràs canviar les rutes de l'equip.": {
+  "es": "¿Unirte al equipo {0}? Verás y podrás cambiar las rutas del equipo.",
+  "fr": "Rejoindre l'équipe {0} ? Vous verrez et pourrez modifier les itinéraires de l'équipe.",
+  "it": "Unirti alla squadra {0}? Vedrai e potrai modificare i percorsi della squadra.",
+  "de": "Dem Team {0} beitreten? Du siehst die Routen des Teams und kannst sie ändern.",
+  "en": "Join team {0}? You will see and be able to change the team's routes."
+ },
+ "Sortiràs de l'equip actual.": {
+  "es": "Saldrás del equipo actual.",
+  "fr": "Vous quitterez l'équipe actuelle.",
+  "it": "Uscirai dalla squadra attuale.",
+  "de": "Du verlässt dein aktuelles Team.",
+  "en": "You will leave your current team."
+ },
+ "Rutes de l'equip actualitzades": {
+  "es": "Rutas del equipo actualizadas",
+  "fr": "Itinéraires de l'équipe mis à jour",
+  "it": "Percorsi della squadra aggiornati",
+  "de": "Teamrouten aktualisiert",
+  "en": "Team routes updated"
+ },
+ "Fita segueix la ruta": {
+  "es": "Fita sigue la ruta",
+  "fr": "Fita suit l'itinéraire",
+  "it": "Fita segue il percorso",
+  "de": "Fita verfolgt die Route",
+  "en": "Fita is following the route"
+ },
+ "GPS actiu per a l'hora d'arribada i l'avís de fora de ruta. Toca per tornar a Fita.": {
+  "es": "GPS activo para la hora de llegada y el aviso de fuera de ruta. Toca para volver a Fita.",
+  "fr": "GPS actif pour l'heure d'arrivée et l'alerte hors itinéraire. Touchez pour revenir à Fita.",
+  "it": "GPS attivo per l'orario di arrivo e l'avviso fuori percorso. Tocca per tornare a Fita.",
+  "de": "GPS aktiv für Ankunftszeit und Abseits-der-Route-Warnung. Tippe, um zu Fita zurückzukehren.",
+  "en": "GPS on for arrival time and off-route alert. Tap to return to Fita."
+ },
+ "Fita necessita la ubicació per seguir la ruta amb la pantalla apagada. Vols obrir els ajustos del mòbil?": {
+  "es": "Fita necesita la ubicación para seguir la ruta con la pantalla apagada. ¿Quieres abrir los ajustes del móvil?",
+  "fr": "Fita a besoin de la localisation pour suivre l'itinéraire écran éteint. Ouvrir les réglages du téléphone ?",
+  "it": "Fita ha bisogno della posizione per seguire il percorso a schermo spento. Vuoi aprire le impostazioni del telefono?",
+  "de": "Fita benötigt den Standort, um die Route bei ausgeschaltetem Bildschirm zu verfolgen. Handy-Einstellungen öffnen?",
+  "en": "Fita needs location access to follow the route with the screen off. Open the phone's settings?"
+ }
+}

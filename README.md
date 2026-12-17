@@ -48,7 +48,27 @@ L'assistent porta de base els criteris de la fitxa del Catllaràs i de l'app d'e
 | `js/seguiment.js` | GPS, alarma, gravació i exportació |
 | `js/gpx.js`, `js/db.js`, `js/util.js` | GPX/KML, rutes desades al mòbil (IndexedDB) i utilitats |
 | `sw.js` | Funcionament sense cobertura (canvieu `VERSIO` en publicar) |
+| `js/avisos.js`, `avisos.json` | Avisos remots: franja que es pot tancar en obrir l'app (vegeu a sota) |
+| `js/sync.js`, `worker/` | Sincronització de rutes entre els mòbils d'un equip, xifrada d'extrem a extrem (Cloudflare Worker + R2 a la UE; `worker/README.md`) |
+| `js/natiu.js`, `NATIU.md`, `package.json`, `capacitor.config.json` | App nativa amb Capacitor i GPS en segon pla (no cal per a la web) |
 | `gpx/` | Ruta d'exemple (travessa del Catllaràs, 2 dies, plans B i C) |
+
+## Avisos remots (`avisos.json`)
+Per avisar tots els usuaris sense publicar una versió nova (manteniment, una font caiguda, «actualitza l'app»…): edita `avisos.json` a l'arrel i publica'l. L'app el llegeix en obrir-se (espera màxima de 4 s, sense bloquejar res; sense connexió es mostren els darrers llegits) i mostra els vigents a dalt; cada avís es pot tancar i no torna a sortir. No es desa a la memòria del `sw.js`.
+
+```json
+{"format": 1, "avisos": [
+  {"id": "2027-01-manteniment", "nivell": "info",
+   "text": {"ca": "Diumenge la meteo pot fallar uns minuts.", "es": "El domingo la meteo puede fallar unos minutos."},
+   "des": "2027-01-08", "fins": "2027-01-10", "versioMin": "3.0.0", "versioMax": "", "enllac": "https://…"}
+]}
+```
+- `id` (obligatori): únic; per tornar a mostrar un avís tancat, canvia-li l'`id`.
+- `nivell`: `info`, `avis` o `urgent` (blau, groc, vermell).
+- `text`: `ca` obligatori; `es`, `fr`, `it`, `de`, `en` opcionals (si falta l'idioma de l'usuari, surt el català).
+- `des`, `fins` (opcionals): `AAAA-MM-DD` (el dia sencer, hora del mòbil) o data i hora ISO.
+- `versioMin`, `versioMax` (opcionals): només per a aquestes versions de l'app (p. ex. per demanar actualitzar als que tenen una versió amb un error).
+- `enllac` (opcional): adreça `https` per a «Més informació».
 
 ## Fonts i llicències
 
