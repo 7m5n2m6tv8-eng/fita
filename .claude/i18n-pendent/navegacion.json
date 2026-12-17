@@ -173,5 +173,54 @@
   "it": "Funzionano senza copertura. La voce usa le voci del telefono: scaricale nelle impostazioni di sistema perché parlino senza connessione.",
   "de": "Funktionieren ohne Netz. Die Sprachausgabe nutzt die Stimmen des Handys: lade sie in den Systemeinstellungen herunter, damit sie offline sprechen.",
   "en": "They work without coverage. Voice uses the phone's voices: download them in the system settings so they speak offline."
+ },
+ "GPS sense senyal fa {0} min": {
+  "es": "GPS sin señal desde hace {0} min",
+  "fr": "GPS sans signal depuis {0} min",
+  "it": "GPS senza segnale da {0} min",
+  "de": "GPS seit {0} min ohne Signal",
+  "en": "No GPS signal for {0} min"
+ },
+ "No es calcula la distància al track ni el retard fins que torni la posició. Cel obert, mòbil fora de la butxaca.": {
+  "es": "No se calcula la distancia al track ni el retraso hasta que vuelva la posición. Cielo abierto, móvil fuera del bolsillo.",
+  "fr": "La distance à la trace et le retard ne sont pas calculés tant que la position ne revient pas. Ciel dégagé, téléphone hors de la poche.",
+  "it": "Distanza dalla traccia e ritardo non vengono calcolati finché non torna la posizione. Cielo aperto, telefono fuori dalla tasca.",
+  "de": "Abstand zum Track und Verspätung werden erst wieder berechnet, wenn die Position zurück ist. Freier Himmel, Handy aus der Tasche.",
+  "en": "Distance to the track and delay are not calculated until the position returns. Open sky, phone out of your pocket."
+ },
+ "Precisió del GPS baixa (±{0} m)": {
+  "es": "Precisión del GPS baja (±{0} m)",
+  "fr": "Précision GPS faible (±{0} m)",
+  "it": "Precisione GPS bassa (±{0} m)",
+  "de": "Geringe GPS-Genauigkeit (±{0} m)",
+  "en": "Low GPS accuracy (±{0} m)"
+ },
+ "Les distàncies i l'avís de fora de ruta tenen aquest marge d'error. Millora amb cel obert i el mòbil fora de la butxaca.": {
+  "es": "Las distancias y el aviso de fuera de ruta tienen este margen de error. Mejora con cielo abierto y el móvil fuera del bolsillo.",
+  "fr": "Les distances et l'alerte hors itinéraire ont cette marge d'erreur. Elle s'améliore avec un ciel dégagé et le téléphone hors de la poche.",
+  "it": "Le distanze e l'avviso di fuori percorso hanno questo margine d'errore. Migliora con cielo aperto e il telefono fuori dalla tasca.",
+  "de": "Abstände und die Abseits-Warnung haben diese Fehlertoleranz. Besser mit freiem Himmel und dem Handy außerhalb der Tasche.",
+  "en": "Distances and the off-route alert have this margin of error. It improves with open sky and the phone out of your pocket."
+ },
+ "El track és a {0} cap al {1}.": {
+  "es": "El track está a {0} hacia el {1}.",
+  "fr": "La trace est à {0} vers le {1}.",
+  "it": "La traccia è a {0} verso {1}.",
+  "de": "Der Track liegt {0} in Richtung {1}.",
+  "en": "The track is {0} to the {1}."
+ },
+ "Tornar al mapa": {
+  "es": "Volver al mapa",
+  "fr": "Retour à la carte",
+  "it": "Torna alla mappa",
+  "de": "Zurück zur Karte",
+  "en": "Back to the map"
+ },
+ "Iniciar la navegació": {
+  "es": "Iniciar la navegación",
+  "fr": "Démarrer la navigation",
+  "it": "Avvia la navigazione",
+  "de": "Navigation starten",
+  "en": "Start navigation"
  }
 }

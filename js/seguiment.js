@@ -72,20 +72,32 @@ const seguiment = (() => {
     // arribades automàtiques
     if (gps && gps.acc < 50) for (const w of an.wpts) if (marques[w.id] === undefined && hav(gps.lat, gps.lon, w.lat, w.lon) < 40) { if (!w.virtual || w === an.wpts[0] || w === an.wpts[an.wpts.length - 1]) { marques[w.id] = Math.round(n); desa(); } }
     let pr = null;
-    if (gps) { const s = motor.projecta(an.pts, gps.lat, gps.lon, lastM); if (s && s.dist < 300) { lastM = s.m; pr = {m: s.m, src: "gps", dist: s.dist}; } else if (s) out.dist = s.dist; }
+    // GPS sense posició nova fa més de 2 min: no es fa servir (ni «0 m al track» ni retard com si estiguéssiu aturats)
+    const vell = gps && Date.now() - gps.t > 120000;
+    if (vell) out.gpsVell = Math.floor((Date.now() - gps.t) / 60000);
+    if (gps && !vell && gps.acc > 50) out.precMala = Math.round(gps.acc);
+    if (gps && !vell) {
+      const s = motor.projecta(an.pts, gps.lat, gps.lon, lastM);
+      if (s) { const q = motor.puntA(an.pts, s.m); out.rumbTrack = rumb(gps.lat, gps.lon, q[0], q[1]); }
+      if (s && s.dist < 300) { lastM = s.m; pr = {m: s.m, src: "gps", dist: s.dist}; }
+      // lluny del track: es manté l'últim punt del track on éreu (no es torna a l'inici) i l'alarma continua
+      else if (s && lastM != null) pr = {m: lastM, src: "fora", dist: s.dist};
+      else if (s) out.dist = s.dist;
+    }
+    if (!pr && vell && lastM != null) pr = {m: lastM, src: "vell"};
     if (!pr) { let last = null; for (const w of an.wpts) if (marques[w.id] !== undefined) last = w; if (last) pr = {m: last.m, src: "marca", w: last}; }
     if (!pr) return out;
     out.m = pr.m; out.src = pr.src; if (pr.dist != null) out.dist = pr.dist;
     const base = pr.src === "marca" ? marques[pr.w.id] : n, pla = planA(an, pr.m);
-    out.retard = pr.src === "marca" ? marques[pr.w.id] - pr.w.t : n - pla;
+    out.retard = pr.src === "marca" ? marques[pr.w.id] - pr.w.t : pr.src === "vell" ? null : n - pla;
     const nxt = an.wpts.find(w => w.m > pr.m + 25), fi = an.wpts[an.wpts.length - 1];
     if (nxt) out.next = {w: nxt, dist: nxt.m - pr.m, eta: base + Math.max(0, nxt.t - pla)};
     out.fi = {w: fi, dist: an.total - pr.m, eta: base + Math.max(0, fi.t - pla), up: Math.max(0, motor.desnivell(an.pts, motor.idxDe(an.pts, pr.m), an.pts.length - 1).up)};
     out.dec = an.wpts.find(w => w.decisio && w.m > pr.m - 20 && marques[w.id] === undefined);
     // alarma de fora de ruta
     // (només compta una vegada per posició GPS nova, encara que calcula() es cridi diverses vegades)
-    if (pr.src === "gps" && pr.dist > Math.max(avCfg.fora.dist, gps.acc * 1.5)) { if (gps.t !== foraT) { foraT = gps.t; foraN++; } if (avCfg.fora.on && foraN >= 2 && Date.now() - darreraAlarma > 120000) { darreraAlarma = Date.now(); avisa("fora", t("Fora de ruta ({0} m)", Math.round(pr.dist))); } } else foraN = 0;
-    out.fora = foraN >= 2;
+    if ((pr.src === "gps" || pr.src === "fora") && pr.dist > Math.max(avCfg.fora.dist, gps.acc * 1.5)) { if (gps.t !== foraT) { foraT = gps.t; foraN++; } if (avCfg.fora.on && foraN >= 2 && Date.now() - darreraAlarma > 120000) { darreraAlarma = Date.now(); avisa("fora", t("Fora de ruta ({0} m)", Math.round(pr.dist))); } } else if (pr.src !== "vell") foraN = 0;
+    out.fora = foraN >= 2 && pr.src !== "vell";
     return out;
   }
   function sona() { try { navigator.vibrate && navigator.vibrate(VIB.fora); } catch (e) {} pita(); }
