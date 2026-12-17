@@ -11,8 +11,12 @@ self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Prom
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  if (MAPES.includes(url.hostname)) { // teselles: primer les desades; si no, xarxa (i es desen les de l'ICGC i l'IGN)
-    e.respondWith(caches.open(TESELLES).then(c => c.match(e.request.url).then(hit => hit || fetch(e.request).then(r => { if ((r.ok || r.type === "opaque") && url.hostname !== "tile.opentopomap.org") c.put(e.request.url, r.clone()); return r; }))).catch(() => new Response("", {status: 504})));
+  if (MAPES.includes(url.hostname)) { // teselles: primer les desades; si no, xarxa (i es desen)
+    // es demanen amb CORS i només es desen respostes bones no opaques (una resposta opaca compta ~4 MB a la quota del navegador);
+    // si el servidor no admet CORS, no-cors com a últim recurs i sense desar
+    e.respondWith(caches.open(TESELLES).then(c => c.match(e.request.url).then(hit => hit || fetch(e.request.url, {mode: "cors", credentials: "omit"})
+      .then(r => { if (r.ok && r.type !== "opaque" && url.hostname !== "tile.opentopomap.org") c.put(e.request.url, r.clone()).catch(() => {}); return r; })
+      .catch(() => fetch(e.request)))).catch(() => new Response("", {status: 504})));
     return;
   }
   if (url.hostname === "tilecache.rainviewer.com") { e.respondWith(fetch(e.request).catch(() => caches.open("fita-radar").then(c => c.match(e.request.url)).then(r => r || new Response("", {status: 504})))); return; }
