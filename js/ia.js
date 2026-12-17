@@ -133,7 +133,7 @@ RULES: Use ONLY the data provided (route, state, weather, verified answer). If d
       }
       return {text: out.join("\n"), fonts: F};
     }
-    if (hi(q, ["allau", "alud", "avalanch", "lawin", "valang", "butlleti", "boletin nivo", "nivolog"]) && typeof allaus !== "undefined") { const ta = allaus.text(ruta, d); return {text: ta || t("Aquesta ruta no té cap butlletí d'allaus actiu. Pots activar-lo a Ajustos (Butlletí d'allaus: Sempre)."), fonts: [t("butlletí d'allaus desat")]}; }
+    if ((hi(q, ["allau", "avalanch", "lawin", "valang", "butlleti nivo", "boletin nivo", "nivolog"]) || /(^|[^a-z])alud(es)?([^a-z]|$)/.test(q)) && typeof allaus !== "undefined") { const ta = allaus.text(ruta, d); return {text: ta || t("Aquesta ruta no té cap butlletí d'allaus actiu. Pots activar-lo a Ajustos (Butlletí d'allaus: Sempre)."), fonts: [t("butlletí d'allaus desat")]}; }
     if (hi(q, K.meteo)) {
       out.push(meteo.resum(ruta, an, d));
       const fb = meteo.fiabilitat(ruta, an); if (fb) out.push(t("Acord entre models: fiabilitat **{0}**.", t(fb.nivell)));

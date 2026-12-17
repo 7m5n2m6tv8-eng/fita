@@ -215,13 +215,12 @@ function pintaAra() {
   C("araKpis").innerHTML = k.map(x => `<div class="kpi"><b class="${x[2] || ""}">${x[0]}</b><span>${x[1]}</span></div>`).join("");
   if (enRuta) {
     const av = seguiment.avisos(); revisaAvisos(AP, S);
-    if (av.limit.on) {
+    // els avisos visuals surten sempre; Ajustos → En ruta només decideix el so, la vibració i la veu
     if (dec && dec.limit - n < 0) al.push(["bad", t("Límit de {0} superat ({1})", dec.codi, fmtHora(dec.limit)), dec.plaB ? t("Aplicar el pla {0}.", dec.plaB) : t("Valora escurçar la ruta.")]);
     if (S.fi && marge < 0) al.push(["bad", t("Arribada prevista a les {0}, després del lloc segur ({1})", fmtHora(etaFi), fmtHora(AP.segur)), t("Frontals a mà, avís al contacte extern i valorar el pla B.")]);
     else if (AP.segur - n < 60 && AP.segur - n > -240) al.push(["warn", t("Menys d'1 hora de llum útil"), t("Frontals a punt i grup junt.")]);
-    }
     const c = R.cob && R.cob[D]; if (c && S.m != null) { const tr = c.trams.find(x => x.m0 > S.m && x.m0 - S.m < 1500); if (tr) al.push(["warn", t("Sense cobertura d'aquí a {0}", fmtKm(tr.m0 - S.m)), t("Tram {0}–{1}: avisa el contacte extern abans d'entrar-hi.", tr.de, tr.a)]); }
-    const pp = av.meteo.on && meteo.perPunts(R, A, D); if (pp) pp.filter(x => (S.m == null || x.w.m >= S.m) && x.av.some(a => a[0] === "bad" || av.meteo.niv === "warn")).slice(0, 2).forEach(x => al.push(["warn", t("Meteo a {0} ({1})", x.w.codi, fmtHora(x.w.t)), x.av.map(a => a[1]).join(", ")]));
+    const pp = meteo.perPunts(R, A, D); if (pp) pp.filter(x => (S.m == null || x.w.m >= S.m) && x.av.some(a => a[0] === "bad" || av.meteo.niv === "warn")).slice(0, 2).forEach(x => al.push(["warn", t("Meteo a {0} ({1})", x.w.codi, fmtHora(x.w.t)), x.av.map(a => a[1]).join(", ")]));
   }
   al.unshift(...alertesGps(S));
   C("araAllaus").innerHTML = allaus.liniaAra(R, D);
@@ -243,7 +242,7 @@ function alertesGps(S) {
   const o = [];
   if (S.gpsVell != null) o.push([S.gpsVell > 10 ? "bad" : "warn", t("GPS sense senyal fa {0} min", S.gpsVell), t("No es calcula la distància al track ni el retard fins que torni la posició. Cel obert, mòbil fora de la butxaca.")]);
   else if (S.precMala) o.push(["warn", t("Precisió del GPS baixa (±{0} m)", S.precMala), t("Les distàncies i l'avís de fora de ruta tenen aquest marge d'error. Millora amb cel obert i el mòbil fora de la butxaca.")]);
-  if (S.fora && seguiment.avisos().fora.on) o.push(["bad", t("Fora de ruta ({0} m)", Math.round(S.dist)), S.rumbTrack != null ? t("El track és a {0} cap al {1}.", fmtM(S.dist), cardinal(S.rumbTrack)) : t("Comprova el camí al mapa."), "fora"]);
+  if (S.fora) o.push(["bad", t("Fora de ruta ({0} m)", Math.round(S.dist)), S.rumbTrack != null ? t("El track és a {0} cap al {1}.", fmtM(S.dist), cardinal(S.rumbTrack)) : t("Comprova el camí al mapa."), "fora"]);
   return o;
 }
 // Avisos amb so, vibració o veu (es configuren a Ajustos → En ruta); cadascun sona una sola vegada

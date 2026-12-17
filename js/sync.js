@@ -53,7 +53,7 @@ const sync = (() => {
   }
   // ---------- operacions ----------
   async function crea() { const codi = nouCodi(); await api("POST", "/v1/equips", {codi}); posa({codi, darrera: 0, coneguts: {}}); remotes = []; return codi; }
-  async function uneix(c) { const codi = normalitza(c); if (!codi) throw new Error(t("El codi d'equip no és vàlid")); await api("GET", "/v1/equip", {codi}); posa({codi, darrera: 0, coneguts: {}}); remotes = null; await llista(); return codi; }
+  async function uneix(c) { const codi = normalitza(c); if (!codi) throw new Error(t("El codi d'equip no és vàlid")); await api("GET", "/v1/equip", {codi}); posa({codi, darrera: 0, coneguts: {}, totes: false}); remotes = null; await llista(); return codi; }
   async function llista() {
     const {clau} = await claus(st().codi), rs = (await (await api("GET", "/v1/equip")).json()).rutes || [];
     remotes = await Promise.all(rs.map(async x => ({...x, nom: await desxifraNom(clau, x.id, x.nomX)}))); return remotes;
@@ -188,7 +188,7 @@ const sync = (() => {
     if (!url()) { avis(t("La sincronització encara no està activa en aquesta app"), "warn"); return; }
     const codi = normalitza(m[1]); if (!codi) { avis(t("El codi d'equip no és vàlid"), "bad"); return; }
     if (st().codi === codi) { avis(t("Ja ets en aquest equip")); return; }
-    if (!confirm(t("Unir-te a l'equip {0}? Veuràs i podràs canviar les rutes de l'equip.", agrupa(codi).slice(0, 9) + "-…") + (st().codi ? "\n" + t("Sortiràs de l'equip actual.") : ""))) return;
+    if (!confirm(t("Unir-te a l'equip {0}? Veuràs i podràs canviar les rutes de l'equip.", agrupa(codi).slice(0, 9) + "-…") + "\n" + t("Les rutes d'aquest mòbil no es pugen a l'equip fins que ho triïs (⬆ o la casella «Pujar també les rutes noves»).") + (st().codi ? "\n" + t("Sortiràs de l'equip actual.") : ""))) return;
     fes(null, async () => { await uneix(codi); const r = await sincronitza(); return t("T'has unit a l'equip") + resum(r); });
   }
   function inicia() {

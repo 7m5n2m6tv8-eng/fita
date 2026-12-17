@@ -103,7 +103,7 @@ const osm = (() => {
   // Tipus: GR (ref GR o xarxa internacional/nacional), PR (ref PR o regional), SL (ref SL o local). Geometria retallada a la caixa.
   async function senders(bb) {
     const b = [bb.s, bb.w, bb.n, bb.e].map(v => v.toFixed(4)).join(",");
-    const j = await overpass(`[out:json][timeout:90];(rel["route"~"^(hiking|foot)$"]["network"~"^(iwn|nwn|rwn|lwn)$"](${b});rel["route"~"^(hiking|foot)$"]["ref"~"^ *(GR|PR|SL)",i](${b}););out tags geom(${b});`);
+    const j = await overpass(`[out:json][timeout:90];(rel["route"~"^(hiking|foot)$"]["network"~"^(iwn|nwn|rwn|lwn)$"](${b});rel["route"~"^(hiking|foot)$"]["ref"~"^ *(GR|PR|SL)",i](${b}););out geom(${b});`);
     const out = [];
     for (const el of j.elements || []) {
       const tg = el.tags || {}, ref = (tg.ref || "").trim(), r = ref.toUpperCase().replace(/[\s.\-]+/g, "");

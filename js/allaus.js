@@ -67,7 +67,7 @@ const allaus = (() => {
       const u = `${BASE}${data}/${data}-${f}.json`;
       if (MEM.has(u)) { const v = await MEM.get(u); if (v) return v; continue; }
       const p = fetchT(u, 45000).then(r => r.ok ? r.json() : null).catch(() => null); MEM.set(u, p);
-      const j = await p; if (j && j.bulletins) return j; MEM.delete(u);
+      const j = await p; MEM.delete(u); if (j && j.bulletins) return j; // MEM només evita baixades duplicades mentre una és en curs
     }
     return null;
   }
@@ -152,9 +152,9 @@ const allaus = (() => {
     return D;
   }
   // refresc automàtic en obrir la ruta (com a molt cada 3 h) i càlcul de pendents
-  let enCurs = false;
+  const enCurs = new Set(); // per ruta: obrir una altra ruta mentre una es refresca no se salta la nova
   async function auto(ruta, ans) {
-    if (enCurs || !ruta) return false; enCurs = true; let canvi = false;
+    if (!ruta || enCurs.has(ruta.id)) return false; enCurs.add(ruta.id); let canvi = false;
     try {
       await prepara(ruta, ans);
       if (visible(ruta) && navigator.onLine) {
@@ -162,7 +162,7 @@ const allaus = (() => {
         if (!D || Date.now() - D.ts > 3 * 3600e3 || D.us !== metno.us()) { await actualitza(ruta, ans); canvi = true; }
         if (await pendents(ruta, ans)) canvi = true;
       }
-    } catch (e) {} finally { enCurs = false; }
+    } catch (e) {} finally { enCurs.delete(ruta.id); }
     return canvi;
   }
   // ---------- pendents > 30° (adaptador sobre dem.js) ----------

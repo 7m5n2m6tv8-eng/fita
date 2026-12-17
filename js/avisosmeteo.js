@@ -11,8 +11,14 @@ const avisosMeteo = (() => {
   const COL = {amarillo: "#f5d000", naranja: "#ff8c00", rojo: "#e00000"};
   const NOM = {amarillo: "groc", naranja: "taronja", rojo: "vermell"};
   const webAemet = () => `https://www.aemet.es/${["ca", "en"].includes(LANG) ? LANG : "es"}/eltiempo/prediccion/avisos`;
-  const espanya = (lat, lon) => lat > 35.8 && lat < 43.9 && lon > -9.5 && lon < 4.4 || lat > 27.5 && lat < 29.5 && lon > -18.3 && lon < -13.3;
-  const catalunya = (lat, lon) => lat > 40.5 && lat < 42.9 && lon > .15 && lon < 3.4;
+  // Espanya peninsular aproximada (lon, lat), sense Portugal, Andorra ni el vessant francès dels Pirineus; i Balears i Canàries per caixa
+  const PEN = [[-9.3, 43.2], [-8, 43.75], [-5, 43.55], [-1.78, 43.38], [-1.4, 43.05], [-.7, 42.8], [0, 42.7], [.62, 42.69], [.68, 42.8], [.72, 42.87], [.85, 42.83], [1, 42.7], [1.42, 42.6], [1.42, 42.43], [1.98, 42.45], [2.5, 42.35], [3.2, 42.43],
+    [3.3, 41.9], [2.2, 41.3], [.9, 41], [0, 39.8], [.2, 38.7], [-.7, 37.6], [-2.1, 36.7], [-4.4, 36.7], [-5.6, 36], [-6.4, 36.8], [-7.4, 37.2], [-7.5, 37.6], [-7, 38.2], [-7.3, 38.5], [-7, 39],
+    [-7.5, 39.6], [-6.9, 40.2], [-6.9, 41], [-6.2, 41.6], [-6.6, 41.95], [-8.2, 41.85], [-8.9, 41.9]];
+  const dinsPol = (pol, x, y) => { let c = false; for (let i = 0, j = pol.length - 1; i < pol.length; j = i++) { const [xi, yi] = pol[i], [xj, yj] = pol[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const espanya = (lat, lon) => dinsPol(PEN, lon, lat) || lat > 38.6 && lat < 40.1 && lon > 1.1 && lon < 4.4 || lat > 27.5 && lat < 29.5 && lon > -18.3 && lon < -13.3;
+  const catalunya = (lat, lon) => espanya(lat, lon) && lat > 40.5 && lat < 42.9 && lon > .15 && lon < 3.4;
+  const tocaEspanya = ans => (ans || []).some(a => a && a.pts && a.pts.some((p, i) => i % 25 === 0 && espanya(p[0], p[1])));
   // ---------- tar.gz → fitxers ----------
   async function gunzip(buf) { return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); }
   function tar(buf) {
@@ -53,6 +59,7 @@ const avisosMeteo = (() => {
   async function actualitza(ruta, ans) {
     const k = clauA(); if (!k) throw new Error(t("Cal la clau d'AEMET OpenData (Ajustos)"));
     if (!navigator.onLine) throw new Error(t("Sense cobertura"));
+    if (ans && !tocaEspanya(ans)) return dades(ruta.id); // fora d'Espanya AEMET no hi té avisos: no es baixa res
     const r = await fetchT(`https://opendata.aemet.es/opendata/api/avisos_cap/ultimoelaborado/area/esp?api_key=${encodeURIComponent(k)}`, 30000);
     if (!r.ok) throw new Error("AEMET " + r.status);
     const j = await r.json(); if (!j.datos) throw new Error("AEMET: " + (j.descripcion || j.estado));
