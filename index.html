@@ -247,11 +247,15 @@ a.trucar{display:flex;align-items:center;justify-content:center;gap:12px;backgro
     <details><summary class="small" style="color:var(--blue);font-weight:700" data-t="Claus opcionals de serveis de pagament">Claus opcionals</summary>
       <label class="camp" style="margin-top:8px"><span data-t="Clau comercial d'Open-Meteo (meteo amb 4 models i mapa més detallat)">Clau d'Open-Meteo</span><input type="password" id="omClau" autocomplete="off" placeholder="…"></label>
       <label class="camp"><span data-t="Clau de Pollinations (IA automàtica amb més marge)">Clau de Pollinations</span><input type="password" id="polClau" autocomplete="off" placeholder="sk_…"></label>
+      <label class="camp"><span data-t="Clau d'AEMET OpenData (avisos i butlletí nivològic, gratuïta)">Clau d'AEMET OpenData</span><input type="password" id="aemetClau" autocomplete="off" placeholder="eyJ…"></label>
+      <p class="xs mut" style="margin:-4px 0 8px"><a href="https://opendata.aemet.es/centrodedescargas/altaUsuario" target="_blank" rel="noopener" data-t="Demanar la clau d'AEMET (correu electrònic)">Demanar la clau d'AEMET</a></p>
       <button class="btn sm" id="clausDesa" data-t="Desar">Desar</button>
       <p class="xs mut" data-t="Les claus es desen només en aquest mòbil i van directament a cada servei.">…</p>
     </details>
     <h3 data-t="En ruta">En ruta</h3>
     <label class="fila small"><input type="checkbox" id="cfgAlarma" style="width:20px;height:20px"> <span data-t="Alarma de fora de ruta (vibració i so)">…</span></label>
+    <p class="small" style="margin:8px 0 4px" data-t="Butlletí d'allaus a la fitxa i a «Ara» (automàtic: zones amb butlletí, de desembre a maig)">Butlletí d'allaus</p>
+    <div class="seg" id="segAllaus"><button data-v="auto" data-t="Automàtic">Automàtic</button><button data-v="on" data-t="Sempre">Sempre</button><button data-v="off" data-t="Mai">Mai</button></div>
     <h3 data-t="Mode prova">Mode prova</h3>
     <p class="small mut" style="margin-top:0" data-t="Per assajar la sortida: simula una hora del dia de la ruta o una caminada pel track.">…</p>
     <div class="fila"><input type="time" id="simHora" style="width:auto"><button class="btn sm" id="simOn" data-t="Simular hora">…</button><button class="btn sm" id="simCam" data-t="Caminada simulada">…</button><button class="btn sm ghost" id="simOff" data-t="Hora real">…</button></div>
@@ -266,6 +270,7 @@ a.trucar{display:flex;align-items:center;justify-content:center;gap:12px;backgro
     <div class="seg" id="araDia"></div>
     <div class="fila nw" style="margin:-4px 0 10px"><span class="small mut" data-t="Pla">Pla</span><div class="seg" id="araPla" style="flex:1;margin:0"></div></div>
     <div id="araFase"></div>
+    <div id="araAllaus"></div>
     <div id="araAlertes"></div>
     <div class="card" id="araPrin"></div>
     <div class="kpis k4" id="araKpis" style="margin-bottom:12px"></div>
@@ -385,6 +390,8 @@ a.trucar{display:flex;align-items:center;justify-content:center;gap:12px;backgro
 <script src="js/cobertura.js"></script>
 <script src="js/metno.js"></script>
 <script src="js/meteo.js"></script>
+<script src="js/allaus.js"></script>
+<script src="js/avisos.js"></script>
 <script src="js/costa.js"></script>
 <script src="js/temps.js"></script>
 <script src="js/fronts.js"></script>

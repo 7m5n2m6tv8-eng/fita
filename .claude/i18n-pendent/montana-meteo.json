@@ -1,0 +1,618 @@
+{
+ "nivell {0}": {
+  "es": "nivel {0}",
+  "fr": "niveau {0}",
+  "it": "livello {0}",
+  "de": "Stufe {0}",
+  "en": "level {0}"
+ },
+ "{0} trams >30° en orientació {1} {2} (problema: {3}), km {4}": {
+  "es": "{0} tramos >30° en orientación {1} {2} (problema: {3}), km {4}",
+  "fr": "{0} tronçons >30° en orientation {1} {2} (problème : {3}), km {4}",
+  "it": "{0} tratti >30° con esposizione {1} {2} (problema: {3}), km {4}",
+  "de": "{0} Abschnitte >30° in Exposition {1} {2} (Problem: {3}), km {4}",
+  "en": "{0} sections >30° on {1} aspects {2} (problem: {3}), km {4}"
+ },
+ "sense valoració": {
+  "es": "sin valoración",
+  "fr": "non évalué",
+  "it": "non valutato",
+  "de": "keine Beurteilung",
+  "en": "no rating"
+ },
+ "límit del bosc": {
+  "es": "límite del bosque",
+  "fr": "limite de la forêt",
+  "it": "limite del bosco",
+  "de": "Waldgrenze",
+  "en": "treeline"
+ },
+ "entre {0} i {1}": {
+  "es": "entre {0} y {1}",
+  "fr": "entre {0} et {1}",
+  "it": "tra {0} e {1}",
+  "de": "zwischen {0} und {1}",
+  "en": "between {0} and {1}"
+ },
+ "per sobre de {0}": {
+  "es": "por encima de {0}",
+  "fr": "au-dessus de {0}",
+  "it": "sopra {0}",
+  "de": "oberhalb von {0}",
+  "en": "above {0}"
+ },
+ "per sota de {0}": {
+  "es": "por debajo de {0}",
+  "fr": "en dessous de {0}",
+  "it": "sotto {0}",
+  "de": "unterhalb von {0}",
+  "en": "below {0}"
+ },
+ "a totes les cotes": {
+  "es": "a todas las cotas",
+  "fr": "à toutes les altitudes",
+  "it": "a tutte le quote",
+  "de": "in allen Höhenlagen",
+  "en": "at all elevations"
+ },
+ "totes les orientacions": {
+  "es": "todas las orientaciones",
+  "fr": "toutes les orientations",
+  "it": "tutte le esposizioni",
+  "de": "alle Expositionen",
+  "en": "all aspects"
+ },
+ "matí": {
+  "es": "mañana",
+  "fr": "matin",
+  "it": "mattina",
+  "de": "Vormittag",
+  "en": "morning"
+ },
+ "tarda": {
+  "es": "tarde",
+  "fr": "après-midi",
+  "it": "pomeriggio",
+  "de": "Nachmittag",
+  "en": "afternoon"
+ },
+ "caducat": {
+  "es": "caducado",
+  "fr": "expiré",
+  "it": "scaduto",
+  "de": "abgelaufen",
+  "en": "expired"
+ },
+ "de fa més de 24 h": {
+  "es": "de hace más de 24 h",
+  "fr": "de plus de 24 h",
+  "it": "di oltre 24 h",
+  "de": "älter als 24 h",
+  "en": "over 24 h old"
+ },
+ "La ruta és d'aquí a més d'un dia: es mostra el butlletí d'avui (situació actual, no la del dia de la ruta).": {
+  "es": "La ruta es dentro de más de un día: se muestra el boletín de hoy (situación actual, no la del día de la ruta).",
+  "fr": "La sortie a lieu dans plus d'un jour : bulletin du jour affiché (situation actuelle, pas celle du jour de la sortie).",
+  "it": "Il percorso è tra più di un giorno: si mostra il bollettino di oggi (situazione attuale, non quella del giorno del percorso).",
+  "de": "Die Tour ist in mehr als einem Tag: Es wird der heutige Lagebericht angezeigt (aktuelle Lage, nicht die am Tourentag).",
+  "en": "The route is more than a day away: today's bulletin is shown (current situation, not the one for the route day)."
+ },
+ "El butlletí del dia de la ruta encara no ha sortit (sol sortir cap a les 17 h): es mostra el d'avui.": {
+  "es": "El boletín del día de la ruta aún no ha salido (suele salir hacia las 17 h): se muestra el de hoy.",
+  "fr": "Le bulletin du jour de la sortie n'est pas encore publié (vers 17 h en général) : celui d'aujourd'hui est affiché.",
+  "it": "Il bollettino del giorno del percorso non è ancora uscito (di solito verso le 17): si mostra quello di oggi.",
+  "de": "Der Lagebericht für den Tourentag ist noch nicht erschienen (meist gegen 17 Uhr): Es wird der heutige angezeigt.",
+  "en": "The bulletin for the route day is not out yet (usually around 5 pm): today's is shown."
+ },
+ "Ruta ja passada: es mostra el butlletí d'avui.": {
+  "es": "Ruta ya pasada: se muestra el boletín de hoy.",
+  "fr": "Sortie passée : bulletin du jour affiché.",
+  "it": "Percorso già passato: si mostra il bollettino di oggi.",
+  "de": "Tour bereits vorbei: Es wird der heutige Lagebericht angezeigt.",
+  "en": "Route already past: today's bulletin is shown."
+ },
+ "Ruta sense data: es mostra el butlletí d'avui.": {
+  "es": "Ruta sin fecha: se muestra el boletín de hoy.",
+  "fr": "Sortie sans date : bulletin du jour affiché.",
+  "it": "Percorso senza data: si mostra il bollettino di oggi.",
+  "de": "Tour ohne Datum: Es wird der heutige Lagebericht angezeigt.",
+  "en": "Route without a date: today's bulletin is shown."
+ },
+ "Sense butlletí publicat per a aquesta data a l'agregador EAWS.": {
+  "es": "Sin boletín publicado para esta fecha en el agregador EAWS.",
+  "fr": "Aucun bulletin publié pour cette date dans l'agrégateur EAWS.",
+  "it": "Nessun bollettino pubblicato per questa data nell'aggregatore EAWS.",
+  "de": "Für dieses Datum kein Lagebericht im EAWS-Aggregator.",
+  "en": "No bulletin published for this date in the EAWS aggregator."
+ },
+ "Perill d'allaus": {
+  "es": "Peligro de aludes",
+  "fr": "Risque d'avalanche",
+  "it": "Pericolo valanghe",
+  "de": "Lawinengefahr",
+  "en": "Avalanche danger"
+ },
+ "mida {0}": {
+  "es": "tamaño {0}",
+  "fr": "taille {0}",
+  "it": "dimensione {0}",
+  "de": "Größe {0}",
+  "en": "size {0}"
+ },
+ "Tendència": {
+  "es": "Tendencia",
+  "fr": "Tendance",
+  "it": "Tendenza",
+  "de": "Tendenz",
+  "en": "Tendency"
+ },
+ "Emès {0} · vàlid fins {1}": {
+  "es": "Emitido {0} · válido hasta {1}",
+  "fr": "Émis {0} · valable jusqu'au {1}",
+  "it": "Emesso {0} · valido fino a {1}",
+  "de": "Ausgegeben {0} · gültig bis {1}",
+  "en": "Issued {0} · valid until {1}"
+ },
+ "Butlletí complet": {
+  "es": "Boletín completo",
+  "fr": "Bulletin complet",
+  "it": "Bollettino completo",
+  "de": "Vollständiger Lagebericht",
+  "en": "Full bulletin"
+ },
+ "Allaus": {
+  "es": "Aludes",
+  "fr": "Avalanches",
+  "it": "Valanghe",
+  "de": "Lawinen",
+  "en": "Avalanches"
+ },
+ "La ruta no passa per cap zona amb butlletí d'allaus EAWS conegut per Fita. Consulta el servei de predicció de la zona.": {
+  "es": "La ruta no pasa por ninguna zona con boletín de aludes EAWS conocido por Fita. Consulta el servicio de predicción de la zona.",
+  "fr": "L'itinéraire ne traverse aucune zone avec un bulletin d'avalanches EAWS connu de Fita. Consultez le service de prévision local.",
+  "it": "Il percorso non attraversa zone con bollettino valanghe EAWS note a Fita. Consulta il servizio di previsione della zona.",
+  "de": "Die Tour führt durch keine Fita bekannte Region mit EAWS-Lawinenbericht. Bitte den regionalen Warndienst konsultieren.",
+  "en": "The route crosses no area with an EAWS avalanche bulletin known to Fita. Check the local forecasting service."
+ },
+ "Zones: {0}. Prem «Actualitzar» amb cobertura per baixar el butlletí; queda desat per consultar-lo sense cobertura.": {
+  "es": "Zonas: {0}. Pulsa «Actualizar» con cobertura para descargar el boletín; queda guardado para consultarlo sin cobertura.",
+  "fr": "Zones : {0}. Appuyez sur « Actualiser » avec du réseau pour télécharger le bulletin ; il reste enregistré hors réseau.",
+  "it": "Zone: {0}. Premi «Aggiorna» con copertura per scaricare il bollettino; resta salvato per consultarlo offline.",
+  "de": "Regionen: {0}. Mit Empfang auf „Aktualisieren“ tippen, um den Lagebericht zu laden; er bleibt offline gespeichert.",
+  "en": "Areas: {0}. Tap “Update” with coverage to download the bulletin; it is saved for use without coverage."
+ },
+ "Butlletí del {0} · baixat {1}": {
+  "es": "Boletín del {0} · descargado {1}",
+  "fr": "Bulletin du {0} · téléchargé {1}",
+  "it": "Bollettino del {0} · scaricato {1}",
+  "de": "Lagebericht vom {0} · geladen {1}",
+  "en": "Bulletin for {0} · downloaded {1}"
+ },
+ "En mode Professional, aquests butlletins només s'obren al web oficial:": {
+  "es": "En modo Profesional, estos boletines solo se abren en la web oficial:",
+  "fr": "En mode Professionnel, ces bulletins s'ouvrent uniquement sur le site officiel :",
+  "it": "In modalità Professionale, questi bollettini si aprono solo sul sito ufficiale:",
+  "de": "Im Profi-Modus werden diese Lageberichte nur auf der offiziellen Website geöffnet:",
+  "en": "In Professional mode, these bulletins only open on the official website:"
+ },
+ "Text del butlletí nivològic": {
+  "es": "Texto del boletín nivológico",
+  "fr": "Texte du bulletin nivologique",
+  "it": "Testo del bollettino nivologico",
+  "de": "Text des Schnee- und Lawinenberichts",
+  "en": "Snow and avalanche bulletin text"
+ },
+ "Nivell màxim esmentat al text: {0}.": {
+  "es": "Nivel máximo mencionado en el texto: {0}.",
+  "fr": "Niveau maximal mentionné dans le texte : {0}.",
+  "it": "Livello massimo citato nel testo: {0}.",
+  "de": "Höchste im Text genannte Stufe: {0}.",
+  "en": "Highest level mentioned in the text: {0}."
+ },
+ "Emès {0}": {
+  "es": "Emitido {0}",
+  "fr": "Émis {0}",
+  "it": "Emesso {0}",
+  "de": "Ausgegeben {0}",
+  "en": "Issued {0}"
+ },
+ "baixat {0}": {
+  "es": "descargado {0}",
+  "fr": "téléchargé {0}",
+  "it": "scaricato {0}",
+  "de": "geladen {0}",
+  "en": "downloaded {0}"
+ },
+ "Font: AEMET": {
+  "es": "Fuente: AEMET",
+  "fr": "Source : AEMET",
+  "it": "Fonte: AEMET",
+  "de": "Quelle: AEMET",
+  "en": "Source: AEMET"
+ },
+ "Amb la teva clau d'AEMET OpenData (Ajustos) també veuràs aquí el butlletí nivològic d'AEMET.": {
+  "es": "Con tu clave de AEMET OpenData (Ajustes) también verás aquí el boletín nivológico de AEMET.",
+  "fr": "Avec votre clé AEMET OpenData (Réglages), vous verrez aussi ici le bulletin nivologique de l'AEMET.",
+  "it": "Con la tua chiave AEMET OpenData (Impostazioni) vedrai qui anche il bollettino nivologico di AEMET.",
+  "de": "Mit deinem AEMET-OpenData-Schlüssel (Einstellungen) siehst du hier auch den Lawinenbericht der AEMET.",
+  "en": "With your AEMET OpenData key (Settings) you will also see AEMET's snow and avalanche bulletin here."
+ },
+ "Pendents de més de 30° a les zones marcades pel butlletí": {
+  "es": "Pendientes de más de 30° en las zonas marcadas por el boletín",
+  "fr": "Pentes de plus de 30° dans les zones signalées par le bulletin",
+  "it": "Pendii oltre 30° nelle zone indicate dal bollettino",
+  "de": "Hänge über 30° in den im Lagebericht genannten Bereichen",
+  "en": "Slopes over 30° in the areas flagged by the bulletin"
+ },
+ "Estimació de Fita amb el model del terreny (~30 m): no forma part del butlletí. Comprova-ho al mapa de pendents i al terreny.": {
+  "es": "Estimación de Fita con el modelo del terreno (~30 m): no forma parte del boletín. Compruébalo en el mapa de pendientes y en el terreno.",
+  "fr": "Estimation de Fita avec le modèle de terrain (~30 m) : ne fait pas partie du bulletin. Vérifiez sur la carte des pentes et sur le terrain.",
+  "it": "Stima di Fita con il modello del terreno (~30 m): non fa parte del bollettino. Verificalo sulla mappa delle pendenze e sul terreno.",
+  "de": "Schätzung von Fita mit dem Geländemodell (~30 m): nicht Teil des Lageberichts. Auf der Hangneigungskarte und im Gelände prüfen.",
+  "en": "Fita's estimate from the terrain model (~30 m): not part of the bulletin. Check it on the slope map and in the field."
+ },
+ "Fita no ha trobat trams de més de 30° a les orientacions i cotes del butlletí (estimació amb el model del terreny, ~30 m).": {
+  "es": "Fita no ha encontrado tramos de más de 30° en las orientaciones y cotas del boletín (estimación con el modelo del terreno, ~30 m).",
+  "fr": "Fita n'a trouvé aucun tronçon de plus de 30° dans les orientations et altitudes du bulletin (estimation avec le modèle de terrain, ~30 m).",
+  "it": "Fita non ha trovato tratti oltre 30° nelle esposizioni e quote del bollettino (stima con il modello del terreno, ~30 m).",
+  "de": "Fita hat keine Abschnitte über 30° in den Expositionen und Höhenlagen des Lageberichts gefunden (Schätzung mit dem Geländemodell, ~30 m).",
+  "en": "Fita found no sections over 30° on the bulletin's aspects and elevations (estimate from the terrain model, ~30 m)."
+ },
+ "Allaus: butlletí al web oficial": {
+  "es": "Aludes: boletín en la web oficial",
+  "fr": "Avalanches : bulletin sur le site officiel",
+  "it": "Valanghe: bollettino sul sito ufficiale",
+  "de": "Lawinen: Lagebericht auf der offiziellen Website",
+  "en": "Avalanches: bulletin on the official website"
+ },
+ "Allaus: sense butlletí desat.": {
+  "es": "Aludes: sin boletín guardado.",
+  "fr": "Avalanches : aucun bulletin enregistré.",
+  "it": "Valanghe: nessun bollettino salvato.",
+  "de": "Lawinen: kein Lagebericht gespeichert.",
+  "en": "Avalanches: no bulletin saved."
+ },
+ "1 avís de pendent": {
+  "es": "1 aviso de pendiente",
+  "fr": "1 alerte de pente",
+  "it": "1 avviso di pendenza",
+  "de": "1 Hangwarnung",
+  "en": "1 slope warning"
+ },
+ "{0} avisos de pendent": {
+  "es": "{0} avisos de pendiente",
+  "fr": "{0} alertes de pente",
+  "it": "{0} avvisi di pendenza",
+  "de": "{0} Hangwarnungen",
+  "en": "{0} slope warnings"
+ },
+ "emès {0}": {
+  "es": "emitido {0}",
+  "fr": "émis {0}",
+  "it": "emesso {0}",
+  "de": "ausgegeben {0}",
+  "en": "issued {0}"
+ },
+ "perill": {
+  "es": "peligro",
+  "fr": "risque",
+  "it": "pericolo",
+  "de": "Gefahr",
+  "en": "danger"
+ },
+ "Problemes": {
+  "es": "Problemas",
+  "fr": "Problèmes",
+  "it": "Problemi",
+  "de": "Probleme",
+  "en": "Problems"
+ },
+ "nivell màxim esmentat {0}": {
+  "es": "nivel máximo mencionado {0}",
+  "fr": "niveau maximal mentionné {0}",
+  "it": "livello massimo citato {0}",
+  "de": "höchste genannte Stufe {0}",
+  "en": "highest level mentioned {0}"
+ },
+ "vegeu el text": {
+  "es": "ver el texto",
+  "fr": "voir le texte",
+  "it": "vedi il testo",
+  "de": "siehe Text",
+  "en": "see the text"
+ },
+ "Butlletins de la zona només al web oficial: {0}.": {
+  "es": "Boletines de la zona solo en la web oficial: {0}.",
+  "fr": "Bulletins de la zone uniquement sur le site officiel : {0}.",
+  "it": "Bollettini della zona solo sul sito ufficiale: {0}.",
+  "de": "Lageberichte der Region nur auf der offiziellen Website: {0}.",
+  "en": "Bulletins for the area only on the official website: {0}."
+ },
+ "estimació de Fita": {
+  "es": "estimación de Fita",
+  "fr": "estimation de Fita",
+  "it": "stima di Fita",
+  "de": "Schätzung von Fita",
+  "en": "Fita's estimate"
+ },
+ "Baixant el butlletí d'allaus…": {
+  "es": "Descargando el boletín de aludes…",
+  "fr": "Téléchargement du bulletin d'avalanches…",
+  "it": "Scaricamento del bollettino valanghe…",
+  "de": "Lawinenlagebericht wird geladen…",
+  "en": "Downloading the avalanche bulletin…"
+ },
+ "Butlletí d'allaus actualitzat": {
+  "es": "Boletín de aludes actualizado",
+  "fr": "Bulletin d'avalanches mis à jour",
+  "it": "Bollettino valanghe aggiornato",
+  "de": "Lawinenlagebericht aktualisiert",
+  "en": "Avalanche bulletin updated"
+ },
+ "Cal la clau d'AEMET OpenData (Ajustos)": {
+  "es": "Hace falta la clave de AEMET OpenData (Ajustes)",
+  "fr": "Clé AEMET OpenData requise (Réglages)",
+  "it": "Serve la chiave AEMET OpenData (Impostazioni)",
+  "de": "AEMET-OpenData-Schlüssel erforderlich (Einstellungen)",
+  "en": "AEMET OpenData key required (Settings)"
+ },
+ "Avisos AEMET": {
+  "es": "Avisos AEMET",
+  "fr": "Vigilances AEMET",
+  "it": "Avvisi AEMET",
+  "de": "AEMET-Warnungen",
+  "en": "AEMET warnings"
+ },
+ "Avisos Meteocat": {
+  "es": "Avisos Meteocat",
+  "fr": "Vigilances Meteocat",
+  "it": "Avvisi Meteocat",
+  "de": "Meteocat-Warnungen",
+  "en": "Meteocat warnings"
+ },
+ "Avisos meteorològics oficials": {
+  "es": "Avisos meteorológicos oficiales",
+  "fr": "Vigilances météo officielles",
+  "it": "Avvisi meteo ufficiali",
+  "de": "Amtliche Wetterwarnungen",
+  "en": "Official weather warnings"
+ },
+ "Dades d'AEMET elaborades {0} · baixades {1}": {
+  "es": "Datos de AEMET elaborados {0} · descargados {1}",
+  "fr": "Données AEMET émises {0} · téléchargées {1}",
+  "it": "Dati AEMET elaborati {0} · scaricati {1}",
+  "de": "AEMET-Daten erstellt {0} · geladen {1}",
+  "en": "AEMET data issued {0} · downloaded {1}"
+ },
+ "dia de la ruta": {
+  "es": "día de la ruta",
+  "fr": "jour de la sortie",
+  "it": "giorno del percorso",
+  "de": "Tourentag",
+  "en": "route day"
+ },
+ "de {0} a {1}": {
+  "es": "de {0} a {1}",
+  "fr": "du {0} au {1}",
+  "it": "da {0} a {1}",
+  "de": "von {0} bis {1}",
+  "en": "from {0} to {1}"
+ },
+ "Cap avís vigent d'AEMET a les zones que travessa la ruta.": {
+  "es": "Ningún aviso vigente de AEMET en las zonas que atraviesa la ruta.",
+  "fr": "Aucune vigilance AEMET en cours sur les zones traversées.",
+  "it": "Nessun avviso AEMET in vigore nelle zone attraversate dal percorso.",
+  "de": "Keine gültige AEMET-Warnung in den Gebieten der Tour.",
+  "en": "No current AEMET warning in the areas the route crosses."
+ },
+ "Avisos copiats tal com els publica AEMET; el guia decideix al terreny.": {
+  "es": "Avisos copiados tal como los publica AEMET; el guía decide en el terreno.",
+  "fr": "Vigilances reprises telles que publiées par l'AEMET ; le guide décide sur le terrain.",
+  "it": "Avvisi riportati come li pubblica AEMET; la guida decide sul terreno.",
+  "de": "Warnungen so übernommen, wie die AEMET sie veröffentlicht; der Bergführer entscheidet im Gelände.",
+  "en": "Warnings copied as published by AEMET; the guide decides in the field."
+ },
+ "Prem «Actualitzar» amb cobertura per baixar els avisos d'AEMET de la zona; queden desats amb la seva hora.": {
+  "es": "Pulsa «Actualizar» con cobertura para descargar los avisos de AEMET de la zona; quedan guardados con su hora.",
+  "fr": "Appuyez sur « Actualiser » avec du réseau pour télécharger les vigilances AEMET ; elles restent enregistrées avec leur heure.",
+  "it": "Premi «Aggiorna» con copertura per scaricare gli avvisi AEMET della zona; restano salvati con il loro orario.",
+  "de": "Mit Empfang auf „Aktualisieren“ tippen, um die AEMET-Warnungen zu laden; sie bleiben mit Uhrzeit gespeichert.",
+  "en": "Tap “Update” with coverage to download AEMET warnings for the area; they are saved with their time."
+ },
+ "Amb la teva clau d'AEMET OpenData (Ajustos) veuràs aquí els avisos que toquen la ruta, amb l'hora de les dades. Mentrestant, consulta'ls al web oficial:": {
+  "es": "Con tu clave de AEMET OpenData (Ajustes) verás aquí los avisos que afectan a la ruta, con la hora de los datos. Mientras tanto, consúltalos en la web oficial:",
+  "fr": "Avec votre clé AEMET OpenData (Réglages), vous verrez ici les vigilances qui touchent l'itinéraire, avec l'heure des données. En attendant, consultez le site officiel :",
+  "it": "Con la tua chiave AEMET OpenData (Impostazioni) vedrai qui gli avvisi che riguardano il percorso, con l'orario dei dati. Nel frattempo, consultali sul sito ufficiale:",
+  "de": "Mit deinem AEMET-OpenData-Schlüssel (Einstellungen) siehst du hier die Warnungen entlang der Tour mit Datenzeitpunkt. Bis dahin auf der offiziellen Website nachsehen:",
+  "en": "With your AEMET OpenData key (Settings) you will see here the warnings affecting the route, with the data time. Meanwhile, check them on the official website:"
+ },
+ "Consulta els avisos oficials del país al web del servei meteorològic:": {
+  "es": "Consulta los avisos oficiales del país en la web del servicio meteorológico:",
+  "fr": "Consultez les vigilances officielles du pays sur le site du service météo :",
+  "it": "Consulta gli avvisi ufficiali del paese sul sito del servizio meteorologico:",
+  "de": "Amtliche Warnungen des Landes auf der Website des Wetterdienstes ansehen:",
+  "en": "Check the country's official warnings on the weather service website:"
+ },
+ "Avisos AEMET el dia de la ruta": {
+  "es": "Avisos AEMET el día de la ruta",
+  "fr": "Vigilances AEMET le jour de la sortie",
+  "it": "Avvisi AEMET il giorno del percorso",
+  "de": "AEMET-Warnungen am Tourentag",
+  "en": "AEMET warnings on the route day"
+ },
+ "Baixant els avisos d'AEMET…": {
+  "es": "Descargando los avisos de AEMET…",
+  "fr": "Téléchargement des vigilances AEMET…",
+  "it": "Scaricamento degli avvisi AEMET…",
+  "de": "AEMET-Warnungen werden geladen…",
+  "en": "Downloading AEMET warnings…"
+ },
+ "Avisos actualitzats: {0} a la zona": {
+  "es": "Avisos actualizados: {0} en la zona",
+  "fr": "Vigilances mises à jour : {0} dans la zone",
+  "it": "Avvisi aggiornati: {0} nella zona",
+  "de": "Warnungen aktualisiert: {0} im Gebiet",
+  "en": "Warnings updated: {0} in the area"
+ },
+ "neu recent": {
+  "es": "nieve reciente",
+  "fr": "neige fraîche",
+  "it": "neve fresca",
+  "de": "Neuschnee",
+  "en": "new snow"
+ },
+ "neu ventada": {
+  "es": "nieve venteada",
+  "fr": "neige ventée",
+  "it": "neve ventata",
+  "de": "Triebschnee",
+  "en": "wind slab"
+ },
+ "capes febles persistents": {
+  "es": "capas débiles persistentes",
+  "fr": "sous-couches fragiles persistantes",
+  "it": "strati deboli persistenti",
+  "de": "Altschnee",
+  "en": "persistent weak layers"
+ },
+ "neu humida": {
+  "es": "nieve húmeda",
+  "fr": "neige humide",
+  "it": "neve bagnata",
+  "de": "Nassschnee",
+  "en": "wet snow"
+ },
+ "lliscament basal": {
+  "es": "deslizamiento basal",
+  "fr": "avalanches de glissement",
+  "it": "valanghe di slittamento",
+  "de": "Gleitschnee",
+  "en": "gliding snow"
+ },
+ "cornises": {
+  "es": "cornisas",
+  "fr": "corniches",
+  "it": "cornici",
+  "de": "Wechten",
+  "en": "cornices"
+ },
+ "sense problema definit": {
+  "es": "sin problema definido",
+  "fr": "pas de problème marqué",
+  "it": "nessun problema evidente",
+  "de": "kein ausgeprägtes Problem",
+  "en": "no distinct problem"
+ },
+ "situació favorable": {
+  "es": "situación favorable",
+  "fr": "situation favorable",
+  "it": "situazione favorevole",
+  "de": "günstige Situation",
+  "en": "favourable situation"
+ },
+ "en augment": {
+  "es": "en aumento",
+  "fr": "en hausse",
+  "it": "in aumento",
+  "de": "zunehmend",
+  "en": "increasing"
+ },
+ "estable": {
+  "es": "estable",
+  "fr": "stable",
+  "it": "stabile",
+  "de": "gleichbleibend",
+  "en": "steady"
+ },
+ "en descens": {
+  "es": "en descenso",
+  "fr": "en baisse",
+  "it": "in diminuzione",
+  "de": "abnehmend",
+  "en": "decreasing"
+ },
+ "groc": {
+  "es": "amarillo",
+  "fr": "jaune",
+  "it": "giallo",
+  "de": "gelb",
+  "en": "yellow"
+ },
+ "taronja": {
+  "es": "naranja",
+  "fr": "orange",
+  "it": "arancione",
+  "de": "orange",
+  "en": "orange"
+ },
+ "vermell": {
+  "es": "rojo",
+  "fr": "rouge",
+  "it": "rosso",
+  "de": "rot",
+  "en": "red"
+ },
+ "Butlletí oficial resumit: no substitueix la lectura completa ni el criteri del guia": {
+  "es": "Boletín oficial resumido: no sustituye la lectura completa ni el criterio del guía",
+  "fr": "Bulletin officiel résumé : ne remplace ni la lecture complète ni le jugement du guide",
+  "it": "Bollettino ufficiale riassunto: non sostituisce la lettura completa né il giudizio della guida",
+  "de": "Amtlicher Lagebericht in Kurzform: ersetzt weder das vollständige Lesen noch die Einschätzung des Bergführers",
+  "en": "Summary of the official bulletin: it does not replace reading it in full or the guide's judgement"
+ },
+ "Neu, allaus i avisos": {
+  "es": "Nieve, aludes y avisos",
+  "fr": "Neige, avalanches et vigilances",
+  "it": "Neve, valanghe e avvisi",
+  "de": "Schnee, Lawinen und Warnungen",
+  "en": "Snow, avalanches and warnings"
+ },
+ "Aquesta ruta no té cap butlletí d'allaus actiu. Pots activar-lo a Ajustos (Butlletí d'allaus: Sempre).": {
+  "es": "Esta ruta no tiene ningún boletín de aludes activo. Puedes activarlo en Ajustes (Boletín de aludes: Siempre).",
+  "fr": "Cet itinéraire n'a aucun bulletin d'avalanches actif. Vous pouvez l'activer dans Réglages (Bulletin d'avalanches : Toujours).",
+  "it": "Questo percorso non ha alcun bollettino valanghe attivo. Puoi attivarlo in Impostazioni (Bollettino valanghe: Sempre).",
+  "de": "Für diese Tour ist kein Lawinenlagebericht aktiv. Du kannst ihn in den Einstellungen aktivieren (Lawinenlagebericht: Immer).",
+  "en": "This route has no active avalanche bulletin. You can turn it on in Settings (Avalanche bulletin: Always)."
+ },
+ "butlletí d'allaus desat": {
+  "es": "boletín de aludes guardado",
+  "fr": "bulletin d'avalanches enregistré",
+  "it": "bollettino valanghe salvato",
+  "de": "gespeicherter Lawinenlagebericht",
+  "en": "saved avalanche bulletin"
+ },
+ "Clau d'AEMET OpenData (avisos i butlletí nivològic, gratuïta)": {
+  "es": "Clave de AEMET OpenData (avisos y boletín nivológico, gratuita)",
+  "fr": "Clé AEMET OpenData (vigilances et bulletin nivologique, gratuite)",
+  "it": "Chiave AEMET OpenData (avvisi e bollettino nivologico, gratuita)",
+  "de": "AEMET-OpenData-Schlüssel (Warnungen und Lawinenbericht, kostenlos)",
+  "en": "AEMET OpenData key (warnings and snow bulletin, free)"
+ },
+ "Demanar la clau d'AEMET (correu electrònic)": {
+  "es": "Pedir la clave de AEMET (correo electrónico)",
+  "fr": "Demander la clé AEMET (e-mail)",
+  "it": "Richiedi la chiave AEMET (e-mail)",
+  "de": "AEMET-Schlüssel anfordern (E-Mail)",
+  "en": "Request the AEMET key (email)"
+ },
+ "Sempre": {
+  "es": "Siempre",
+  "fr": "Toujours",
+  "it": "Sempre",
+  "de": "Immer",
+  "en": "Always"
+ },
+ "Mai": {
+  "es": "Nunca",
+  "fr": "Jamais",
+  "it": "Mai",
+  "de": "Nie",
+  "en": "Never"
+ },
+ "Butlletí d'allaus a la fitxa i a «Ara» (automàtic: zones amb butlletí, de desembre a maig)": {
+  "es": "Boletín de aludes en la ficha y en «Ahora» (automático: zonas con boletín, de diciembre a mayo)",
+  "fr": "Bulletin d'avalanches dans la fiche et dans « Maintenant » (automatique : zones avec bulletin, de décembre à mai)",
+  "it": "Bollettino valanghe nella scheda e in «Ora» (automatico: zone con bollettino, da dicembre a maggio)",
+  "de": "Lawinenlagebericht im Tourenblatt und in „Jetzt“ (automatisch: Gebiete mit Lagebericht, Dezember bis Mai)",
+  "en": "Avalanche bulletin in the sheet and in “Now” (automatic: areas with a bulletin, December to May)"
+ }
+}

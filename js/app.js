@@ -59,6 +59,14 @@ async function obre(id, vista) {
   mapa.setRuta(R, ANS, D, true); mapa.setPla(PLA === "A" ? null : PLA); mapa.setRastre(seguiment.rastre()); mapa.setCob(R.cob && R.cob[D] || null);
   const p0 = ANS[0] && ANS[0].pts[0]; if (p0) temps.posaRuta({lat: p0[0], lon: p0[1]});
   pintaTot(); if (vista) vesA(vista);
+  hivern(R);
+}
+// allaus i avisos oficials en segon pla (refresc com a molt cada 3 h / 1 h; desats per anar sense cobertura)
+function hivern(ruta) {
+  const id = ruta.id, ans = ANS;
+  allaus.auto(ruta, ans).then(c => { if (c && R && R.id === id) pintaTot(); });
+  const av = avisos.dades(id);
+  if (allaus.aemetClau() && navigator.onLine && (!av || Date.now() - av.ts > 3600e3)) avisos.actualitza(ruta, ans).then(() => { if (R && R.id === id) pintaTot(); }).catch(() => {});
 }
 function posaDia(d) { D = d; store.set("dia_" + R.id, d); PLA = "A"; store.set("pla_" + R.id, "A"); seguiment.obreRuta(R.id, D); mapa.setRuta(R, ANS, D, true); mapa.setPla(null); mapa.setRastre(seguiment.rastre()); mapa.setCob(R.cob && R.cob[D] || null); tramA = null; pintaTot(); }
 function posaPla(c) { PLA = c; store.set("pla_" + R.id, c); seguiment.obreRuta(R.id + (c === "A" ? "" : "·" + c), D); mapa.setPla(c === "A" ? null : c); mapa.setRastre(seguiment.rastre()); tramA = null; pintaAra(); }
@@ -210,6 +218,7 @@ function pintaAra() {
     const c = R.cob && R.cob[D]; if (c && S.m != null) { const tr = c.trams.find(x => x.m0 > S.m && x.m0 - S.m < 1500); if (tr) al.push(["warn", t("Sense cobertura d'aquí a {0}", fmtKm(tr.m0 - S.m)), t("Tram {0}–{1}: avisa el contacte extern abans d'entrar-hi.", tr.de, tr.a)]); }
     const pp = meteo.perPunts(R, A, D); if (pp) pp.filter(x => (S.m == null || x.w.m >= S.m) && x.av.some(a => a[0] === "bad")).slice(0, 2).forEach(x => al.push(["warn", t("Meteo a {0} ({1})", x.w.codi, fmtHora(x.w.t)), x.av.map(a => a[1]).join(", ")]));
   }
+  C("araAllaus").innerHTML = allaus.liniaAra(R, D);
   C("araAlertes").innerHTML = al.map(a => `<div class="alerta ${a[0]}">${svgI(a[0] === "bad" ? "alerta" : "info")}<span><b>${a[1]}</b>${a[2] ? `<div>${a[2]}</div>` : ""}</span></div>`).join("");
   pintaTram(AP, S);
   if (!perfilAra) perfilAra = Perfil(C("araPerfil"), m => mapa.marca(m));
@@ -354,6 +363,8 @@ function pintaGuia() {
   } else if (temaGuia === "briefing") {
     if (g && (g.entorn || (R.osm && R.osm.protegits && R.osm.protegits.length))) { const te = vistes.textEntorn(g.entorn, (R.osm && R.osm.protegits || []).map(x => x.nom)); if (te) h += `<div class="card"><h2>${t("On som")}</h2><p class="small">${esc(te)}</p></div>`; }
     const pv = g && g.vistes ? Object.entries(g.vistes).filter(([k]) => +k.split("@")[1] === D) : []; if (pv.length) h += `<div class="card"><h2>${t("Què veiem")}</h2>${pv.map(([k, v]) => `<p class="small"><b>${esc(k.split("@")[0])}</b> · ${esc(vistes.textPanorama(v))}</p>`).join("")}<p class="xs mut">${t("Cims d'OpenStreetMap visibles segons el relleu (sense comptar arbres ni boira).")}</p></div>`;
+    const txAl = allaus.text(R, D), txAv = avisos.text(R, D);
+    if (txAl || txAv) h += `<div class="card"><h2>${t("Neu, allaus i avisos")}</h2>${txAl ? `<p class="small" style="white-space:pre-wrap">${esc(txAl)}</p>` : ""}${txAv ? `<p class="small">${esc(txAv)}</p>` : ""}</div>`;
     h += `<div class="card"><h2>${t("Briefing")} <span class="dreta"><button class="btn sm ghost" id="llegeixBrief">🔈 ${t("Llegir")}</button></span></h2><p class="small">${f.briefing ? ia.md(f.briefing) : t("Genera la fitxa per tenir el briefing.")}</p></div>`;
     if (GI && GI.zona || g && g.resums && g.resums.zona) h += `<div class="card"><h2>${t("La zona en poques paraules")}</h2><p class="small">${ia.md(GI && GI.zona || g.resums.zona)}</p></div>`;
     if (g && g.resums && (g.resums.senders || g.resums.clima || g.resums.practica)) h += `<div class="card"><h2>${t("Dades de la zona")}</h2>${["senders", "clima", "practica"].map(k => g.resums[k] ? `<p class="small">${ia.md(g.resums[k])}</p>` : "").join("")}</div>`;
@@ -415,6 +426,7 @@ function pintaFitxa() {
     : `<p class="small mut">${t("Cap pla B per a aquest dia: o no n'hi ha cap que compleixi els criteris, o falta generar la fitxa amb connexió.")}</p>`;
   if (f.planC) h += `<div class="wp"><div class="cap"><span class="codi">C</span><span class="nom">${esc(f.planC.nom)}</span></div><p class="small" style="margin:6px 0 0 40px">${esc(f.planC.descripcio)}</p></div>`;
   h += `</div>`;
+  h += allaus.card(R, D) + avisos.card(R, ANS, D);
   if (Object.keys(seguiment.marques()).length || seguiment.estadistiques()) h += acabada(A);
   if (f.llindars) h += `<div class="card"><h2>${t("Llindars que activen B o C")}</h2><div class="scroll"><table><tr><th>${t("Factor")}</th><th>${t("Llindar")}</th><th>${t("Pla")}</th></tr>${f.llindars.map(l => `<tr><td>${esc(l.factor)}</td><td>${esc(l.llindar)}</td><td><b>${esc(l.pla)}</b></td></tr>`).join("")}</table></div></div>`;
   if (f.riscos) h += `<div class="card"><h2>${t("Matriu de riscos")}</h2>${f.riscos.map(r => `<div class="wp"><b>${esc(r.risc)}</b><div class="small"><b>${t("On")}:</b> ${esc(r.on)}</div><div class="small"><b>${t("Mesura")}:</b> ${esc(r.mesura)}</div><div class="small warn"><b>${t("Llindar")}:</b> ${esc(r.llindar)}</div></div>`).join("")}</div>`;
@@ -424,6 +436,7 @@ function pintaFitxa() {
   if (f.telefons) h += `<div class="card"><h2>${t("Telèfons")}</h2>${f.telefons.map(x => `<div class="fila nw" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="esp small"><b>${esc(x.nom)}</b><br><span class="xs mut">${esc(x.font || "")}</span></span><a class="btn sm" href="tel:${esc(String(x.tel).replace(/\s/g, ""))}">${esc(x.tel)}</a></div>`).join("")}</div>`;
   const fonts = [t("Track: GPX importat"), t("Temps: MIDE (FEDME) × ritme del grup"), t("Sol: càlcul astronòmic NOAA"), t("Relleu: Terrarium (Mapzen/AWS)")];
   if (R.osm) fonts.push("© OpenStreetMap contributors"); if (R.guia) fonts.push(...R.guia.fonts); if (R.cob) fonts.push("OpenCelliD (CC BY-SA)"); if (meteo.dades(R.id)) fonts.push("Open-Meteo");
+  const al0 = allaus.visible(R) && allaus.dades(R.id), bd0 = al0 && al0.dies[D]; if (bd0) fonts.push(...new Set(bd0.regs.filter(x => !x.senseButlleti).map(x => x.credit))); if (al0 && al0.aemet && al0.aemet.length || avisos.dades(R.id) && allaus.aemetClau()) fonts.push(t("Font: AEMET"));
   const cm = fitxes.comercial(R), ln = L => esc((L || []).join("\n"));
   h += `<div class="card"><h2>${t("Fitxes PDF")}</h2><div class="fila"><button class="btn ac" data-doc="client">${t("Fitxa client (PDF)")}</button><button class="btn ac" data-doc="guia">${t("Fitxa del guia (PDF)")}</button><button class="btn sm ghost" data-imp="client">🖨 ${t("Imprimir client")}</button><button class="btn sm ghost" data-imp="guia">🖨 ${t("Imprimir guia")}</button><button class="btn sm ghost" id="expClient">${t("Enviar la fitxa al client")}</button><button class="btn sm ghost" id="expWa">WhatsApp</button><button class="btn sm ghost" id="expImg">${t("Refer mapa i foto")}</button><label class="btn sm ghost">${t("Foto pròpia")}<input type="file" id="expFoto" accept="image/*" hidden></label></div>
     <p class="xs mut">${R.docs ? t("Mapa, perfil i foto preparats el {0}: les fitxes es poden fer sense cobertura.", new Date(R.docs.ts).toLocaleString(LOCALE[LANG])) : t("Genera la ruta amb connexió per tenir el mapa i la foto a les fitxes.")} ${t("El PDF es fa al mòbil i el pots enviar per WhatsApp o correu, o desar-lo. «Imprimir» obre el diàleg d'impressió del navegador.")}</p>
@@ -461,6 +474,7 @@ function pintaFitxa() {
   C("fAuto").onclick = () => iaAuto("f", n => t("Fitxa actualitzada amb la IA externa ({0} punts)", n.punts), async p => { const n = await ia.fitxaAuto(R, ANS, p); await recalcula(false); return n; }, pintaFitxa);
   C("extAplica").onclick = async () => { try { const n = ia.aplicaExtern(R, ANS, C("extResp").value); await recalcula(); avis(t("Fitxa actualitzada amb la IA externa ({0} punts)", n)); } catch (e) { avis(e.message, "bad"); } }; C("expJson").onclick = () => descarrega(nomArx(R.nom) + ".fita.json", JSON.stringify(R), "application/json");
   C("afegPunt").onclick = afegeixPunt; C("fPla").onchange = importaPla;
+  allaus.lliga(el, R, ANS, pintaFitxa); avisos.lliga(el, R, ANS, pintaFitxa);
 }
 function editaPunt(id) {
   const w = R.dies[D].wpts.find(x => x.id === id), wa = an().wpts.find(x => x.id === id);
@@ -620,8 +634,10 @@ function pintaMeteo() {
       return `<tr><td><b>${x.w.codi}</b></td><td>${fmtHora(x.w.t)}</td><td>${Math.round(x.w.ele ?? 0)}</td><td>${Math.round(v.t)}° (${Math.round(v.at)}°)</td><td class="${cc("vent")}">${Math.round(v.ws)}/${Math.round(v.wg)} ${cardinal(v.wd)}</td><td class="${cc("pluja")}">${Math.round(v.pp ?? 0)}% ${fmtNum(v.pr, 1)}</td><td class="${cc("glac")}">${v.fz != null ? Math.round(v.fz) : "--"}</td></tr>`; }).join("")}</table></div>`
       : `<p class="small mut">${t("Prem «Actualitzar» amb cobertura. La previsió arriba fins a 16 dies vista i queda desada.")}</p>`}</div>
     ${fb ? `<div class="card"><h2>${t("Comparació de models")}</h2><p class="small">${fb.models.join(" · ")}: ${t("dispersió de {0} °C, {1} km/h de ratxa i {2} mm de pluja.", fmtNum(fb.dt, 1), Math.round(fb.dw), fmtNum(fb.dp, 1))} ${t(fb.nivell === "alta" ? "Els models coincideixen: previsió fiable." : fb.nivell === "mitjana" ? "Hi ha diferències: deixa més marge." : "Els models no coincideixen: prepara el pla C.")}</p></div>` : ""}
+    ${avisos.card(R, ANS, D)}${allaus.card(R, D)}
     <div class="card"><h2>${t("Fonts oficials")}</h2><div class="enll">${meteo.enllacos(ref[0], ref[1]).map(([nn, u]) => `<a href="${u}" target="_blank" rel="noopener">${nn} ↗</a>`).join("")}</div></div>`;
   meteo.meteograma(C("metCv"), R, A, D);
+  allaus.lliga(el, R, ANS, pintaMeteo); avisos.lliga(el, R, ANS, pintaMeteo);
   C("metAct").onclick = async () => { C("metAct").disabled = true; try { await meteo.carrega(R, ANS.filter(Boolean)); await solar.calculaRuta(R, ANS); await desa(); avis(t("Meteo actualitzada")); } catch (e) { avis(t("No s'ha pogut actualitzar"), "bad"); } pintaMeteo(); };
 }
 function pintaTempsUI() {
@@ -895,8 +911,12 @@ function lliga() {
   C("segTema").onclick = e => { const b = e.target.closest("button"); if (!b) return; store.set("tema", b.dataset.v); aplicaTema(); setTimeout(pintaTot, 50); };
   const pintaUs = () => { const u = metno.us(); $$("#segUs button").forEach(b => b.classList.toggle("on", b.dataset.v === u)); C("usInfo").textContent = u === "pro" ? t("Professional: meteo de MET Norway (o Open-Meteo amb la teva clau), clima de NASA POWER, radar i fronts als webs oficials. Tot permès per a ús comercial.") : t("Personal: també Open-Meteo gratuït (4 models), el radar de RainViewer i els fronts del Met Office dins l'app. No ho facis servir per guiar clients."); C("omClau").value = store.get("omClau", ""); C("polClau").value = store.get("polClau", ""); };
   pintaUs();
-  C("segUs").onclick = e => { const b = e.target.closest("button"); if (!b) return; store.set("usDades", b.dataset.v); pintaUs(); avis(t("Desat. Actualitza la meteo per aplicar-ho.")); };
-  C("clausDesa").onclick = () => { store.set("omClau", C("omClau").value.trim()); store.set("polClau", C("polClau").value.trim()); avis(t("Desat")); };
+  C("segUs").onclick = e => { const b = e.target.closest("button"); if (!b) return; store.set("usDades", b.dataset.v); pintaUs(); if (R) hivern(R); avis(t("Desat. Actualitza la meteo per aplicar-ho.")); };
+  C("clausDesa").onclick = () => { store.set("omClau", C("omClau").value.trim()); store.set("polClau", C("polClau").value.trim()); store.set("aemetClau", C("aemetClau").value.trim()); avis(t("Desat")); if (R) hivern(R); };
+  C("aemetClau").value = store.get("aemetClau", "");
+  const pintaAllaus = () => $$("#segAllaus button").forEach(b => b.classList.toggle("on", b.dataset.v === allaus.mode()));
+  pintaAllaus();
+  C("segAllaus").onclick = e => { const b = e.target.closest("button"); if (!b) return; store.set("allausMode", b.dataset.v); pintaAllaus(); if (R) hivern(R); pintaTot(); };
   C("iaDesa").onclick = () => { const v = C("iaClau").value.trim(), c = {web: C("iaWeb").checked}; if (v && !v.startsWith("••")) c.clau = v; ia.posaCfg(c); pintaEstatIA(); avis(t("Desat")); };
   C("iaTreu").onclick = () => { ia.posaCfg({clau: ""}); pintaEstatIA(); avis(t("Clau treta")); };
   C("iaProva").onclick = async () => { C("iaProva").disabled = true; try { avis("Claude: " + await ia.prova()); } catch (er) { avis(String(er.message || er), "bad"); } C("iaProva").disabled = false; };
