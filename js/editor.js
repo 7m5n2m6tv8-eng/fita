@@ -33,9 +33,9 @@ const editor = (() => {
   async function zona(lat, lon) {
     if (E.mode === "pla" || E.zones.some(z => dins(z, lat, lon)) || !navigator.onLine) return;
     const z = {s: lat - .035, n: lat + .035, w: lon - .05, e: lon + .05};
-    E.carregant = true; C("edInfo").textContent = t("Baixant els camins de la zona…");
-    try { const r = await ofm.camins(z); E.xarxa.push(...r.xarxa); E.zones.push(z); Object.assign(E, preparaGraf(E.xarxa)); } catch (e) { avis(t("No s'han pogut baixar els camins: es farà en línia recta"), "warn"); E.zones.push(z); }
-    E.carregant = false;
+    E.carregant = true; C("edInfo").textContent = t("Baixant els camins de la zona…"); mapa.progres(t("Carregant camins…"));
+    try { const r = await ofm.camins(z, (a, b) => mapa.progres(t("Carregant camins {0}/{1}", a, b), a / b)); E.xarxa.push(...r.xarxa); E.zones.push(z); Object.assign(E, preparaGraf(E.xarxa)); } catch (e) { avis(t("No s'han pogut baixar els camins: es farà en línia recta"), "warn"); E.zones.push(z); }
+    E.carregant = false; mapa.progres(null);
   }
   // traçat actual: inici afegit (al revés) + base + final afegit
   const punts = () => unic([...E.ini.slice().reverse().flat(), ...E.base, ...E.fi.flat()]);
@@ -134,18 +134,33 @@ const editor = (() => {
   }
   // ruta nova de diversos dies: el dia següent comença on acaba aquest
   function diaSeguent() { const P = punts(); if (P.length < 2) return; E.dies.push(P); const f = P[P.length - 1]; E.ini = []; E.base = []; E.fi = [[f]]; E.accions = []; avis(t("Dia {0}: comença on acaba el dia anterior. Toca el recorregut.", E.dies.length + 1)); pinta(); }
-  // cerca de llocs (Photon, d'OpenStreetMap; si falla, Nominatim)
+  // geocodificador de llocs (Photon, d'OpenStreetMap; si falla, Nominatim), prop del centre del mapa. També l'usa el cercador del mapa.
+  async function geocodifica(q) {
+    const c = mapa.centre(), lg = ["de", "en", "fr"].includes(LANG) ? "&lang=" + LANG : "";
+    // coordenades escrites directament («42.25, 2.05»)
+    const m = q.match(/^\s*(-?\d{1,2}(?:[.,]\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:[.,]\d+)?)\s*$/);
+    if (m) { const la = +m[1].replace(",", "."), lo = +m[2].replace(",", "."); if (Math.abs(la) <= 90 && Math.abs(lo) <= 180) return [{nom: la.toFixed(5) + ", " + lo.toFixed(5), desc: t("Coordenades"), lat: la, lon: lo}]; }
+    try { const j = await (await fetchT(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lat=${c[0].toFixed(3)}&lon=${c[1].toFixed(3)}${lg}`, 12000)).json();
+      return j.features.map(f => ({nom: f.properties.name, desc: [f.properties.osm_value, f.properties.city || f.properties.county, f.properties.state, f.properties.country].filter(Boolean).join(" · "), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0]})); }
+    catch (e) { try { const j = await (await fetchT(`https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=${LANG}&q=${encodeURIComponent(q)}`, 12000)).json(); return j.map(x => ({nom: x.display_name.split(",")[0], desc: x.display_name.split(",").slice(1, 4).join(","), lat: +x.lat, lon: +x.lon})); } catch (e2) { return []; } }
+  }
+  const llistaLlocs = (L, el, tria) => { el.innerHTML = L.length ? L.map((x, i) => `<button class="btn sm ghost" data-lloc="${i}" style="display:block;width:100%;text-align:left;margin:3px 0"><b>${esc(x.nom || "")}</b> <span class="xs mut">${esc(x.desc || "")}</span></button>`).join("") : `<p class="xs mut" style="margin:6px">${t("No he trobat res.")}</p>`;
+    $$("[data-lloc]", el).forEach(b => b.onclick = () => tria(L[+b.dataset.lloc])); };
   async function cerca() {
     const q = C("edCercaQ").value.trim(), el = C("edCercaR"); if (!q) return;
-    if (!navigator.onLine) { el.innerHTML = `<p class="xs mut">${t("Sense connexió per cercar.")}</p>`; return; }
+    if (!navigator.onLine && !/^\s*-?\d/.test(q)) { el.innerHTML = `<p class="xs mut">${t("Sense connexió per cercar.")}</p>`; return; }
     el.innerHTML = `<p class="xs mut">${t("Cercant…")}</p>`;
-    const c = mapa.centre(), lg = ["de", "en", "fr"].includes(LANG) ? "&lang=" + LANG : "";
-    let L = [];
-    try { const j = await (await fetchT(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lat=${c[0].toFixed(3)}&lon=${c[1].toFixed(3)}${lg}`, 12000)).json();
-      L = j.features.map(f => ({nom: f.properties.name, desc: [f.properties.osm_value, f.properties.city || f.properties.county, f.properties.state, f.properties.country].filter(Boolean).join(" · "), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0]})); }
-    catch (e) { try { const j = await (await fetchT(`https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=${LANG}&q=${encodeURIComponent(q)}`, 12000)).json(); L = j.map(x => ({nom: x.display_name.split(",")[0], desc: x.display_name.split(",").slice(1, 4).join(","), lat: +x.lat, lon: +x.lon})); } catch (e2) {} }
-    el.innerHTML = L.length ? L.map((x, i) => `<button class="btn sm ghost" data-lloc="${i}" style="display:block;width:100%;text-align:left;margin:3px 0"><b>${esc(x.nom || "")}</b> <span class="xs mut">${esc(x.desc)}</span></button>`).join("") : `<p class="xs mut">${t("No he trobat res.")}</p>`;
-    $$("[data-lloc]", el).forEach(b => b.onclick = () => { const x = L[+b.dataset.lloc]; mapa.centra(x.lat, x.lon, 15); el.innerHTML = ""; });
+    llistaLlocs(await geocodifica(q), el, x => { mapa.centra(x.lat, x.lon, 15); el.innerHTML = ""; });
+  }
+  // cercador sempre visible a dalt del mapa: centra el mapa al lloc i hi posa una agulla (es treu en buidar la cerca)
+  async function cercaMapa() {
+    const q = C("mCercaQ").value.trim(), el = C("mCercaR"); if (!q) { el.style.display = "none"; mapa.posaCercat(null); return; }
+    el.style.display = "block";
+    if (!navigator.onLine && !/^\s*-?\d/.test(q)) { el.innerHTML = `<p class="xs mut" style="margin:6px">${t("Sense connexió per cercar.")}</p>`; return; }
+    el.innerHTML = `<p class="xs mut" style="margin:6px">${t("Cercant…")}</p>`;
+    const L = await geocodifica(q);
+    llistaLlocs(L, el, x => { el.style.display = "none"; C("mCercaQ").blur(); mapa.posaCercat({lat: x.lat, lon: x.lon, nom: x.nom || "", z: 14}); });
+    if (L.length === 1) { el.style.display = "none"; mapa.posaCercat({lat: L[0].lat, lon: L[0].lon, nom: L[0].nom || "", z: 14}); }
   }
   function init() {
     window.triaDibuix = () => { if (E) return tanca(); const el = C("edTria"); el.style.display = el.style.display === "flex" ? "none" : "flex"; };
@@ -158,9 +173,12 @@ const editor = (() => {
       if (b.dataset.eina === "nou") { if (!confirm(t("Esborrar el traçat d'aquest dia i dibuixar-lo de nou?"))) return; E.base = []; E.ini = []; E.fi = []; E.accions = []; E.eina = "fi"; }
       else { E.eina = b.dataset.eina; E.tall = null; } pinta(); };
     C("edDia").onclick = diaSeguent;
+    C("mCerca").onsubmit = e => { e.preventDefault(); cercaMapa(); };
+    C("mCercaQ").addEventListener("search", () => { if (!C("mCercaQ").value) cercaMapa(); }); // la X del camp buida la cerca i treu l'agulla
+    C("mCercaQ").addEventListener("input", () => { if (!C("mCercaQ").value) cercaMapa(); });
     C("edCercaB").onclick = cerca; C("edCercaQ").onkeydown = e => { if (e.key === "Enter") cerca(); };
     C("edGps").onclick = () => { if (!navigator.geolocation) return; navigator.geolocation.getCurrentPosition(p => mapa.centra(p.coords.latitude, p.coords.longitude, 15), () => avis(t("No s'ha pogut obtenir la posició"), "warn"), {enableHighAccuracy: true, timeout: 15000}); };
     C("edCancela").onclick = tanca; C("edDesa").onclick = desa;
   }
-  return {init, obre, obreNova, obreEdicio, tanca, actiu: () => !!E, toc, punts: () => E ? punts().length : 0};
+  return {init, geocodifica, obre, obreNova, obreEdicio, tanca, actiu: () => !!E, toc, punts: () => E ? punts().length : 0};
 })();

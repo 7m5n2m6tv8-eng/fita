@@ -65,7 +65,7 @@ function posaPla(c) { PLA = c; store.set("pla_" + R.id, c); seguiment.obreRuta(R
 
 function pintaLlista() {
   const el = C("llistaRutes");
-  if (!LLISTA.length) { el.innerHTML = `<div class="buit">${svgI("rutes")}<p><b>${t("Encara no tens cap ruta.")}</b></p><p class="small mut">${t("Importa el GPX de la teva propera sortida o prova amb la ruta d'exemple.")}</p></div>`; return; }
+  if (!LLISTA.length) { el.innerHTML = `<div class="buit">${svgI("rutes")}<p><b>${t("Encara no tens cap ruta.")}</b></p><p class="small mut">${t("Importa el GPX de la teva propera sortida o prova amb la ruta d'exemple.")}</p><button class="btn ac ple" id="btMostra" style="font-size:17px;padding:14px;margin-top:8px">${svgI("rutes")}${t("Obrir la ruta de mostra")}</button></div>`; C("btMostra").onclick = () => exemple(true); return; }
   el.innerHTML = `<h2>${LLISTA.length} ${t(LLISTA.length === 1 ? "ruta" : "rutes")}</h2>` + LLISTA.map(r => {
     const s = r.resum || {}, act = R && R.id === r.id;
     return `<div class="ruta"><canvas class="mini" data-mini="${r.id}"></canvas><div class="esp"><b>${esc(r.nom)} ${act ? `<span class="chip ac">${t("activa")}</span>` : ""}</b>
@@ -161,14 +161,15 @@ async function genera() {
   mapa.setRuta(R, ANS, D, true); mapa.setCob(R.cob && R.cob[D] || null); pintaTot();
   C("genDocs").style.display = subs.te("fitxes") ? "" : "none"; C("genOk").style.display = ""; C("genOk").onclick = () => { C("fGen").classList.remove("on"); vesA("fitxa"); };
 }
-async function exemple() {
-  try { const r = await fetch("gpx/Lillet_Catllaras_Plans_A_B_C.gpx"); await llegeixFitxers([new File([await r.text()], "Catllaras_Plans_A_B_C.gpx")]); C("imNom").value = t("Travessa del Catllaràs (exemple)"); }
+// directe: d'un toc (pantalla buida), sense passar pel formulari d'importació
+async function exemple(directe) {
+  try { const r = await fetch("gpx/Lillet_Catllaras_Plans_A_B_C.gpx"); await llegeixFitxers([new File([await r.text()], "Catllaras_Plans_A_B_C.gpx")]); C("imNom").value = t("Travessa del Catllaràs (exemple)"); if (directe === true) await creaRuta(); }
   catch (e) { avis(t("No s'ha pogut carregar l'exemple"), "bad"); }
 }
 
 // ---------- ARA ----------
 function pintaAra() {
-  if (!R || !an()) { C("araCos").style.display = "none"; C("araBuit").innerHTML = `<div class="card buit">${svgI("rutes")}<h1 class="titol">${t("Cap ruta activa")}</h1><p class="mut">${t("Importa un GPX i aquí veuràs l'hora d'arribada a cada punt, el temps i el desnivell que falten, la llum i les decisions.")}</p><button class="btn ac" data-ves="rutes">${t("Anar a Rutes")}</button></div>`; return; }
+  if (!R || !an()) { C("araCos").style.display = "none"; C("araBuit").innerHTML = `<div class="card buit">${svgI("rutes")}<h1 class="titol">${t("Cap ruta activa")}</h1><p class="mut">${t("Importa un GPX i aquí veuràs l'hora d'arribada a cada punt, el temps i el desnivell que falten, la llum i les decisions.")}</p><button class="btn ac" data-ves="rutes">${t("Anar a Rutes")}</button>${LLISTA.length ? "" : ` <button class="btn" id="btMostraAra">${t("Obrir la ruta de mostra")}</button>`}</div>`; if (C("btMostraAra")) C("btMostraAra").onclick = () => exemple(true); return; }
   C("araBuit").innerHTML = ""; C("araCos").style.display = "";
   const A = an(), F = fase(), plans = (R.plansCalc || []).filter(p => p.dia === D);
   C("araDia").style.display = R.dies.length > 1 ? "" : "none";
@@ -693,6 +694,12 @@ async function obreCapes() {
   const c = mapa.capa(), cob = R && R.cob && R.cob[D];
   C("capesCos").innerHTML = `<button class="btn sm ghost tanca" data-tanca="fCapes">${svgI("x")}</button><h1 class="titol" style="font-size:20px">${t("Mapa")}</h1>
     <div class="sec">${t("Capa base")}</div><div class="seg" style="flex-wrap:wrap">${Object.entries(mapa.CAPES).map(([k, v]) => `<button data-capa="${k}" class="${k === c ? "on" : ""}">${v.nom}</button>`).join("")}</div>
+    <div class="sec">${t("Capes superposades")}</div>
+    <label class="fila small" style="margin-bottom:4px"><input type="checkbox" id="capSenders" ${mapa.senders() && mapa.sendersOk() ? "checked" : ""} ${mapa.sendersOk() ? "" : "disabled"} style="width:18px;height:18px"> ${t("Senders senyalitzats GR / PR / SL")}</label>
+    <p class="xs mut" style="margin:0 0 8px 26px">${mapa.sendersOk() ? esc(mapa.SOBRE.senders.atr) : t("Només en mode personal (Ajustos → Dades i llicències).")}</p>
+    <label class="fila small" style="margin-bottom:4px"><input type="checkbox" id="capPend" ${mapa.pendents() ? "checked" : ""} style="width:18px;height:18px"> ${t("Pendents de més de 30° (terreny d'allaus)")}</label>
+    <div class="llegenda" style="margin:0 0 4px 26px"><span><i class="pend" style="background:#f0d600"></i>30–35°</span><span><i class="pend" style="background:#f58c00"></i>35–40°</span><span><i class="pend" style="background:#dc1e1e"></i>40–45°</span><span><i class="pend" style="background:#8228aa"></i>&gt;45°</span></div>
+    <p class="xs mut" style="margin:0 0 8px 26px">${t("Calculat amb el model del terreny (~15–30 m): orientatiu, no substitueix el butlletí d'allaus ni l'observació al terreny. Es veu a partir del zoom 12.")}</p>
     <div class="sec">${t("Opacitat del mapa base")}</div><input type="range" id="capOpac" min="0.3" max="1" step="0.05" value="${mapa.opac()}" style="width:100%">
     <div class="sec">${t("Radar de pluja")}</div>${metno.personal() ? `<div class="fila" style="margin-bottom:8px"><label class="fila small"><input type="checkbox" id="capRadar" ${mapa.radar() ? "checked" : ""} style="width:18px;height:18px"> ${t("Mostrar el radar (RainViewer, darrera imatge)")}</label><span class="xs mut" id="radarHora">${mapa.radar() ? new Date(mapa.radar().ts).toLocaleTimeString(LOCALE[LANG], {hour: "2-digit", minute: "2-digit"}) : ""}</span></div>
       <div class="fila nw" id="radarCtl" style="margin:-4px 0 8px;${mapa.radar() ? "" : "display:none"}"><button class="btn sm" id="radarPlay">▶</button><input type="range" id="radarSl" min="0" max="${mapa.radar() ? mapa.radar().frames.length - 1 : 0}" value="${mapa.radar() ? mapa.radar().i : 0}" style="flex:1"></div>` : `<div class="fila" style="margin-bottom:4px"><a class="btn sm ghost" href="https://www.aemet.es/es/eltiempo/observacion/radar" target="_blank" rel="noopener">AEMET ↗</a><a class="btn sm ghost" href="https://www.meteo.cat/observacions/radar" target="_blank" rel="noopener">Meteocat ↗</a></div><p class="xs mut" style="margin:0 0 8px">${t("El radar sobre el mapa (RainViewer) només es permet en ús personal. En ús professional, obre el radar oficial.")}</p>`}
@@ -705,9 +712,10 @@ async function obreCapes() {
   C("fCapes").classList.add("on");
   const est = async () => { estatOff = await mapa.estatOffline(); const pc = estatOff.total ? Math.round(estatOff.fetes * 100 / estatOff.total) : 0; C("offProg").style.width = pc + "%"; C("offEstat").innerHTML = estatOff.noOffline ? `<span class="warn">${t("Aquesta capa no es pot desar per anar sense cobertura.")}</span>` : estatOff.fetes >= estatOff.total ? `<b class="ok">${t("Mapa desat: {0} teselles.", estatOff.total)}</b>` : t("{0}/{1} teselles desades ({2} %).", estatOff.fetes, estatOff.total, pc); };
   est();
-  C("offBaixa").onclick = async () => { if (!subs.te("offline")) return subs.bloqueja("offline"); C("offBaixa").disabled = true; try { const r = await mapa.descarregaOffline((f, x) => { C("offProg").style.width = Math.round(f * 100 / x) + "%"; C("offEstat").textContent = t("Descarregant… {0}/{1}", f, x); }); if (R) await dem.precarrega(an().bbox); await est(); if (r && r.errs) avis(t("{0} teselles han fallat: torna-ho a provar", r.errs), "warn"); } catch (e) { avis(e.message, "bad"); } C("offBaixa").disabled = false; };
+  C("offBaixa").onclick = async () => { if (!subs.te("offline")) return subs.bloqueja("offline"); C("offBaixa").disabled = true; try { const r = await mapa.descarregaOffline((f, x) => { C("offProg").style.width = Math.round(f * 100 / x) + "%"; C("offEstat").textContent = t("Descarregant mapes {0}/{1}", f, x); }); if (R) { mapa.progres(t("Descarregant el relleu…")); try { await dem.precarrega(an().bbox); } finally { mapa.progres(null); } } await est(); if (r && r.errs) avis(t("{0} teselles han fallat: torna-ho a provar", r.errs), "warn"); } catch (e) { avis(e.message, "bad"); } C("offBaixa").disabled = false; };
   if (C("capCob")) C("capCob").onclick = () => { const on = !mapa._cobOn; mapa._cobOn = on; mapa.setCob(on ? cob : null); };
   if (C("capCat")) C("capCat").onchange = e => mapa.posaCobCat(e.target.checked);
+  C("capSenders").onchange = e => mapa.posaSenders(e.target.checked); C("capPend").onchange = e => mapa.posaPendents(e.target.checked);
   C("capOpac").oninput = e => mapa.posaOpac(+e.target.value);
   const radarTxt = r => { if (!C("radarHora") || !r) return; const f = r.frames[r.i]; C("radarHora").textContent = new Date(f.ts).toLocaleTimeString(LOCALE[LANG], {hour: "2-digit", minute: "2-digit"}) + (f.prev ? " · " + t("previsió") : "") + (!navigator.onLine ? " · " + t("desat") : ""); if (C("radarSl")) C("radarSl").value = r.i; };
   if (C("radarSl")) C("radarSl").oninput = e => radarTxt(mapa.radarPas(+e.target.value));

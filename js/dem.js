@@ -57,5 +57,36 @@ const dem = (() => {
     }
     return true;
   }
-  return {cota, cotes, precarrega, vessant, visio, tesela};
+  // ---------- Pendent del terreny en graus (terreny d'allaus: ≥ 30°) ----------
+  // pendent en un punt amb diferències centrades d'un píxel del model (z13 ≈ 14 m a 42° N; z12 ≈ 28 m). null si no hi ha model.
+  async function pendent(lat, lon, z = 13) {
+    const d = 156543.03 * Math.cos(lat * RAD) / 2 ** z, dl = d / 110540, dn = d / (111320 * Math.cos(lat * RAD));
+    const [n, s, e, w] = await Promise.all([cota(lat + dl, lon, z), cota(lat - dl, lon, z), cota(lat, lon + dn, z), cota(lat, lon - dn, z)]);
+    if ([n, s, e, w].some(v => v == null)) return null;
+    return Math.atan(Math.hypot((e - w) / (2 * d), (n - s) / (2 * d))) / RAD;
+  }
+  // pendents al llarg d'un traçat ([lat, lon, …]): una mostra cada `pas` m; amb `radi` > 0 també es mira a banda i banda del camí
+  // (el pendent que hi ha just a sobre o a sota). Torna el màxim, les mostres i els trams seguits amb pendent ≥ llindar.
+  // {max, mostres: [{d, lat, lon, graus}], trams: [{d0, d1, max, lat, lon}]} · d en metres des de l'inici del traçat
+  async function pendentsTracat(pts, {pas = 50, radi = 0, llindar = 30, z = 13} = {}) {
+    const mostres = []; if (!pts || pts.length < 1) return {max: null, mostres, trams: []};
+    let acc = 0, seg = 0;
+    for (let i = 0; i < pts.length; i++) {
+      if (i) { const s = hav(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]); acc += s; seg += s; }
+      if (i && seg < pas && i < pts.length - 1) continue; seg = 0;
+      const [la, lo] = pts[i], q = [[la, lo]];
+      if (radi > 0) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dy = (b[0] - a[0]) * 110540, dx = (b[1] - a[1]) * 111320 * Math.cos(la * RAD), L = Math.hypot(dx, dy) || 1;
+        for (const sg of [-1, 1]) q.push([la + sg * radi * dx / L / 110540, lo - sg * radi * dy / L / (111320 * Math.cos(la * RAD))]); }
+      const g = (await Promise.all(q.map(p => pendent(p[0], p[1], z)))).filter(v => v != null);
+      mostres.push({d: Math.round(acc), lat: la, lon: lo, graus: g.length ? Math.round(Math.max(...g) * 10) / 10 : null});
+    }
+    const trams = []; let cur = null;
+    for (const m of mostres) {
+      if (m.graus != null && m.graus >= llindar) { if (!cur) trams.push(cur = {d0: m.d, d1: m.d, max: m.graus, lat: m.lat, lon: m.lon}); cur.d1 = m.d; if (m.graus > cur.max) Object.assign(cur, {max: m.graus, lat: m.lat, lon: m.lon}); }
+      else cur = null;
+    }
+    const vals = mostres.map(m => m.graus).filter(v => v != null);
+    return {max: vals.length ? Math.max(...vals) : null, mostres, trams};
+  }
+  return {cota, cotes, precarrega, vessant, visio, tesela, pendent, pendentsTracat};
 })();

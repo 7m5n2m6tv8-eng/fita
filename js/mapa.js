@@ -1,6 +1,7 @@
 // Fita · mapa en canvas, sense llibreries.
 // Capes: ICGC topogràfic (Catalunya), IGN MTN i ortofoto PNOA (Espanya) i OpenTopoMap (resta del món, només en línia).
 // Track pintat per pendent o per dia, punts, plans B, track gravat, GPS i marcador sincronitzat amb el perfil.
+// Capes superposades: senders GR / PR / SL (Waymarked Trails) i pendents de més de 30° calculats amb el model del terreny.
 "use strict";
 const mapa = (() => {
   const CAPES = {
@@ -15,11 +16,20 @@ const mapa = (() => {
     esri: {nom: "Foto aèria Esri (món)", url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", max: 18, offline: false, atr: "Foto © Esri, Maxar, Earthstar Geographics"},
     otm: {nom: "OpenTopoMap (món)", url: "https://tile.opentopomap.org/{z}/{x}/{y}.png", max: 17, offline: false, atr: "© OpenStreetMap contributors · SRTM · OpenTopoMap (CC BY-SA)"}
   };
+  // Capes superposades (botó a «Capes»). SENDERS_PRO: si fita-licencias decideix que Waymarked Trails no es pot fer servir
+  // en ús professional (comercial), posa-ho a false i la capa només sortirà en mode Personal (Ajustos → Dades i llicències).
+  const SENDERS_PRO = true;
+  const SOBRE = {senders: {nom: "Senders GR / PR / SL", url: "https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png", max: 17, pro: SENDERS_PRO, atr: "Senders: © Waymarked Trails · © OpenStreetMap ODbL"}};
+  // capa de pendents calculada amb el model del terreny (js/dem.js): colors del terreny d'allaus
+  const PEND_COL = [[30, [240, 214, 0, 150]], [35, [245, 140, 0, 165]], [40, [220, 30, 30, 175]], [45, [130, 40, 170, 185]]];
+  const PEND_T2 = PEND_COL.map(([g]) => Math.tan(g * RAD) ** 2), PEND_ZMIN = 11.5;
   const CACHE = "fita-teselles-v1", TZ0 = 12, TZ1 = 16, BUF = {12: 2500, 13: 1600, 14: 900, 15: 500, 16: 300};
   const COL_DIA = ["#7b3fbf", "#1f6fd1", "#0f8a6a", "#c2410c"];
   let cv, ctx, W = 0, H = 0, dpr = 1, cLat = 41.6, cLon = 1.8, Z = 8, capa = store.get("capa", null), estil = store.get("estilTrack", "pendent");
   let perEncaixar = false, R = null, ANS = [], diaAct = 0, plaAct = null, pos = null, rastre = null, marcaM = null, seguir = false, pendent = false, vist = false;
   const tiles = new Map();
+  let senders = store.get("capaSenders", false), pendOn = store.get("capaPendents", false), cercat = null;
+  const sendersOk = () => SOBRE.senders.pro || metno.personal();
   const wx = (lon, z) => (lon + 180) / 360 * 256 * 2 ** z;
   const wy = (lat, z) => { const s = Math.sin(lat * RAD); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * 256 * 2 ** z; };
   const lonOf = (x, z) => x / (256 * 2 ** z) * 360 - 180;
@@ -58,17 +68,17 @@ const mapa = (() => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#e9e6dc"; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(rot * RAD); ctx.translate(-W / 2, -H / 2);
-    pintaTeselles(); if (cobCat) pintaTeselles("cat112"); if (radar) pintaTeselles("radar"); ctx.restore();
-    pintaCob(); pintaRuta(); etiquetes.forEach(f => f()); pintaEdicio(); pintaRastre(); pintaGps(); pintaMarca(); pintaEscala();
+    pintaTeselles(); if (pendOn) pintaPendents(); if (senders && sendersOk()) pintaTeselles("senders"); if (cobCat) pintaTeselles("cat112"); if (radar) pintaTeselles("radar"); ctx.restore();
+    pintaCob(); pintaRuta(); etiquetes.forEach(f => f()); pintaEdicio(); pintaRastre(); pintaCercat(); pintaGps(); pintaMarca(); pintaEscala(); pintaLlegenda();
   }
   function tile(c, z, x, y) {
     const k = (c === "radar" ? "radar" + radar.i : c) + "/" + z + "/" + x + "/" + y; let t = tiles.get(k);
-    if (!t) { t = {img: new Image(), ok: false}; t.img.onload = () => { t.ok = true; dibuixa(); }; t.img.onerror = () => { t.err = true; }; t.img.src = c === "cat112" ? cobertura.wmsCat(z, x, y) : c === "radar" ? radar.frames[radar.i].url.replace("{z}", z).replace("{x}", x).replace("{y}", y) : urlTesela(c, z, x, y); tiles.set(k, t); if (tiles.size > 600) tiles.delete(tiles.keys().next().value); }
+    if (!t) { t = {img: new Image(), ok: false}; t.img.onload = () => { t.ok = true; dibuixa(); }; t.img.onerror = () => { t.err = true; }; t.img.src = c === "cat112" ? cobertura.wmsCat(z, x, y) : SOBRE[c] ? SOBRE[c].url.replace("{z}", z).replace("{x}", x).replace("{y}", y) : c === "radar" ? radar.frames[radar.i].url.replace("{z}", z).replace("{x}", x).replace("{y}", y) : urlTesela(c, z, x, y); tiles.set(k, t); if (tiles.size > 600) tiles.delete(tiles.keys().next().value); }
     return t;
   }
   function pintaTeselles(sobre) {
-    const c = sobre || capa || "otm", zt = Math.max(1, Math.min(sobre === "radar" ? 7 : sobre ? 17 : CAPES[c].max, Math.round(Z))), s = 2 ** (Z - zt) * 256, Rr = Math.hypot(W, H) / 2;
-    ctx.globalAlpha = sobre === "radar" ? .7 : sobre ? .5 : opac;
+    const c = sobre || capa || "otm", zt = Math.max(1, Math.min(sobre === "radar" ? 7 : SOBRE[sobre] ? SOBRE[sobre].max : sobre ? 17 : CAPES[c].max, Math.round(Z))), s = 2 ** (Z - zt) * 256, Rr = Math.hypot(W, H) / 2;
+    ctx.globalAlpha = sobre === "radar" ? .7 : SOBRE[sobre] ? .95 : sobre ? .5 : opac;
     const x0 = wx(cLon, zt) - W / 2 / 2 ** (Z - zt), y0 = wy(cLat, zt) - H / 2 / 2 ** (Z - zt), sc = 2 ** (Z - zt);
     const tx0 = Math.floor((wx(cLon, zt) - Rr / sc) / 256), ty0 = Math.floor((wy(cLat, zt) - Rr / sc) / 256), tx1 = Math.floor((wx(cLon, zt) + Rr / sc) / 256), ty1 = Math.floor((wy(cLat, zt) + Rr / sc) / 256);
     for (let x = tx0; x <= tx1; x++) for (let y = ty0; y <= ty1; y++) {
@@ -77,6 +87,69 @@ const mapa = (() => {
       else if (!sobre) { const p = tile(c, zt - 1, x >> 1, y >> 1); if (p.ok) ctx.drawImage(p.img, (x & 1) * 128, (y & 1) * 128, 128, 128, px, py, s + .5, s + .5); }
     }
     ctx.globalAlpha = 1;
+  }
+  // ---------- Pendents (terreny d'allaus) ----------
+  // Cada tesela es calcula una sola vegada a partir de la tesela del model del terreny del mateix z/x/y (z12 o z13), fora del fotograma:
+  // una tesela per torn (requestIdleCallback) i desada com a imatge. Es compara el gradient al quadrat amb tan² del llindar (sense atan).
+  const pendC = new Map(), pendQ = []; let pendTreb = false, pendVist = new Set();
+  function calcPend(e, z, ty) {
+    const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+    const cx = cv.getContext("2d"), im = cx.createImageData(256, 256), d = im.data;
+    for (let r = 0; r < 256; r++) {
+      const res = 156543.03 * Math.cos(latOf(ty * 256 + r + .5, z) * RAD) / 2 ** z, r0 = r ? r - 1 : r, r1 = r < 255 ? r + 1 : r, dy = (r1 - r0) * res;
+      for (let c = 0; c < 256; c++) {
+        const c0 = c ? c - 1 : c, c1 = c < 255 ? c + 1 : c, gx = (e[r * 256 + c1] - e[r * 256 + c0]) / ((c1 - c0) * res), gy = (e[r1 * 256 + c] - e[r0 * 256 + c]) / dy, g = gx * gx + gy * gy;
+        let k = -1; for (let j = 3; j >= 0; j--) if (g >= PEND_T2[j]) { k = j; break; }
+        if (k < 0) continue; const col = PEND_COL[k][1], i = (r * 256 + c) * 4; d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = col[3];
+      }
+    }
+    cx.putImageData(im, 0, 0); return cv;
+  }
+  function tesPend(z, x, y) {
+    const k = z + "/" + x + "/" + y; pendVist.add(k); const c = pendC.get(k); if (c) return c.cv;
+    pendC.set(k, {cv: null}); pendQ.push([z, x, y, k]);
+    if (!pendTreb) { pendTreb = true; setTimeout(seguentPend, 0); }
+    return null;
+  }
+  async function seguentPend() {
+    let it; while ((it = pendQ.shift()) && (!pendOn || !pendVist.has(it[3]))) pendC.delete(it[3]); // les que ja no es veuen es tornaran a demanar
+    if (!it) { pendTreb = false; progres(null); return; }
+    progres(t("Calculant pendents… {0}", pendQ.length + 1));
+    try { const e = await dem.tesela(it[0], it[1], it[2]); const c = pendC.get(it[3]); if (c) { if (e) c.cv = calcPend(e, it[0], it[2]); else c.err = true; } } catch (er) {}
+    dibuixa();
+    (window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 120}) : f => setTimeout(f, 16))(seguentPend);
+  }
+  function pintaPendents() {
+    if (Z < PEND_ZMIN) { pendVist = new Set(); return; } const zt = Z < 12.5 ? 12 : 13, sc = 2 ** (Z - zt), s = sc * 256, Rr = Math.hypot(W, H) / 2;
+    const x0 = wx(cLon, zt) - W / 2 / sc, y0 = wy(cLat, zt) - H / 2 / sc;
+    const tx0 = Math.floor((wx(cLon, zt) - Rr / sc) / 256), ty0 = Math.floor((wy(cLat, zt) - Rr / sc) / 256), tx1 = Math.floor((wx(cLon, zt) + Rr / sc) / 256), ty1 = Math.floor((wy(cLat, zt) + Rr / sc) / 256);
+    pendVist = new Set();
+    for (let x = tx0; x <= tx1; x++) for (let y = ty0; y <= ty1; y++) { const cv = tesPend(zt, x, y); if (cv) ctx.drawImage(cv, (x * 256 - x0) * sc, (y * 256 - y0) * sc, s + .5, s + .5); }
+    if (pendC.size > 96) for (const k of pendC.keys()) { if (!pendVist.has(k)) { pendC.delete(k); if (pendC.size <= 96) break; } } // memòria limitada (~25 MB)
+  }
+  // llegenda petita de les capes superposades i atribució visible (a sota a la dreta, sense girar)
+  function pintaLlegenda() {
+    ctx.font = "600 10.5px system-ui,sans-serif"; ctx.textBaseline = "middle";
+    const atr = [senders && sendersOk() ? SOBRE.senders.atr : "", pendOn ? t("Pendents: model del terreny (Terrarium)") : ""].filter(Boolean);
+    atr.forEach((a, i) => { const w = ctx.measureText(a).width + 10, y = H - 12 - i * 16; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillRect(W - w - 4, y - 7, w, 14); ctx.fillStyle = "#222"; ctx.fillText(a, W - w + 1, y); });
+    if (!pendOn) return;
+    const y = H - 48; let x = 10; ctx.fillStyle = "rgba(255,255,255,.88)"; ctx.fillRect(6, y - 9, Z < PEND_ZMIN ? 190 : 176, 18);
+    if (Z < PEND_ZMIN) { ctx.fillStyle = "#222"; ctx.fillText(t("Pendents: apropa el mapa"), x, y); return; }
+    for (const [g, c] of PEND_COL) { ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},.9)`; ctx.fillRect(x, y - 5, 10, 10); ctx.fillStyle = "#222"; const s = g === 45 ? ">45°" : g + "°"; ctx.fillText(s, x + 13, y); x += 17 + ctx.measureText(s).width + 8; }
+  }
+  // lloc trobat amb el cercador
+  function pintaCercat() {
+    if (!cercat) return; const [x, y] = scr(cercat.lat, cercat.lon);
+    ctx.save(); ctx.translate(x, y); ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-9, -12, -9, -24, 0, -24); ctx.bezierCurveTo(9, -24, 9, -12, 0, 0); ctx.fillStyle = "#e11d48"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -16, 3.2, 0, 7); ctx.fillStyle = "#fff"; ctx.fill();
+    if (cercat.nom) { ctx.font = "700 12px system-ui,sans-serif"; ctx.textBaseline = "middle"; const w = ctx.measureText(cercat.nom).width + 10; ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.fillRect(10, -24, w, 18); ctx.fillStyle = "#111"; ctx.fillText(cercat.nom, 15, -15); }
+    ctx.restore();
+  }
+  // progrés de les tasques llargues damunt del mapa («Descarregant mapes 120/800», «Carregant camins 7/12»); f entre 0 i 1 (opcional)
+  function progres(txt, f) {
+    const el = $("#mProg"); if (!el) return;
+    if (!txt) { el.style.display = "none"; return; }
+    el.style.display = ""; el.querySelector("span").textContent = txt; const b = el.querySelector("b"); b.style.width = f == null ? "100%" : Math.round(f * 100) + "%"; b.classList.toggle("ind", f == null);
   }
   // cobertura estimada: track pintat (verd bona, groc possible, vermell sense) i antenes
   function pintaCob() {
@@ -216,8 +289,9 @@ const mapa = (() => {
     try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
     const urls = llistaTeselles(c), cache = await caches.open(CACHE), keys = new Set((await cache.keys()).map(r => r.url)), falta = urls.filter(u => !keys.has(u));
     let fet = urls.length - falta.length, errs = 0, i = 0;
-    const w = async () => { while (i < falta.length) { const u = falta[i++]; try { const r = await fetch(u, {mode: "no-cors"}); await cache.put(u, r); fet++; } catch (e) { errs++; } if (prog && fet % 8 === 0) prog(fet, urls.length); } };
-    await Promise.all([1, 2, 3, 4, 5, 6].map(w)); baixant = false; if (prog) prog(fet, urls.length);
+    const avanc = () => { if (prog) prog(fet, urls.length); progres(t("Descarregant mapes {0}/{1}", fet, urls.length), fet / Math.max(1, urls.length)); };
+    const w = async () => { while (i < falta.length) { const u = falta[i++]; try { const r = await fetch(u, {mode: "no-cors"}); await cache.put(u, r); fet++; } catch (e) { errs++; } if (fet % 8 === 0) avanc(); } };
+    avanc(); try { await Promise.all([1, 2, 3, 4, 5, 6].map(w)); } finally { baixant = false; progres(null); } if (prog) prog(fet, urls.length);
     return {fet, total: urls.length, errs};
   }
 
@@ -267,6 +341,10 @@ const mapa = (() => {
     seguir: posaSeguir, esSeguir: () => seguir,
     capa: () => capa, posaCapa(c) { capa = c; store.set("capa", c); dibuixa(); },
     estil: () => estil, posaEstil(e) { estil = e; store.set("estilTrack", e); dibuixa(); },
-    estatOffline, descarregaOffline, dibuixa, mida
+    // capes superposades: senders senyalitzats (Waymarked Trails) i pendents (terreny d'allaus)
+    SOBRE, sendersOk, senders: () => senders, posaSenders(v) { senders = !!v; store.set("capaSenders", senders); dibuixa(); },
+    pendents: () => pendOn, posaPendents(v) { pendOn = !!v; store.set("capaPendents", pendOn); if (!pendOn) { pendQ.length = 0; progres(null); } dibuixa(); },
+    posaCercat(l) { cercat = l || null; if (l) { cLat = l.lat; cLon = l.lon; Z = Math.max(Z, l.z || 14); } dibuixa(); },
+    progres, estatOffline, descarregaOffline, dibuixa, mida
   };
 })();
