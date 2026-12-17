@@ -357,7 +357,7 @@ const mapa = (() => {
   let baixant = false;
   async function descarregaOffline(prog) {
     if (baixant || !R) return; const c = capaEf(); if (!CAPES[c].offline) throw new Error(t("Aquesta capa no es pot desar (condicions d'ús). Tria un mapa oficial (ICGC, IGN, swisstopo…)."));
-    if (!navigator.onLine) throw new Error("Cal connexió (millor wifi).");
+    if (!navigator.onLine) throw new Error(t("Cal connexió (millor wifi)."));
     baixant = true;
     try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
     const urls = llistaTeselles(c), cache = await caches.open(CACHE), keys = new Set((await cache.keys()).map(r => r.url));

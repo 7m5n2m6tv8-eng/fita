@@ -1,14 +1,18 @@
 # Fita · pasos para venderla
 
-Lo que ya está hecho en la app (versión 3.1.0):
+Lo que ya está hecho en la app (versión 3.6, pendiente de publicar):
 
-- **Datos con uso comercial permitido** (modo «Profesional», por defecto): meteo de MET Norway, clima de NASA POWER, caminos de OpenStreetMap (Private.coffee y OpenFreeMap), mapas oficiales. El radar y los frentes se abren en las webs oficiales (AEMET, Meteocat, Met Office, DWD).
-- **Modo «Personal»** (Ajustes → Datos y licencias): permite además Open-Meteo gratuito, el radar de RainViewer y los frentes del Met Office dentro de la app. Solo para uso sin ánimo de lucro.
-- **Claves opcionales** (Ajustes → Datos y licencias): Open-Meteo comercial (meteo con 4 modelos) y Pollinations (IA automática con más margen).
-- **Licencias Pro** preparadas pero **apagadas**: versión gratuita limitada a 2 rutas y pantalla «Fita Pro» para activar la clave. Mientras no las actives, todo sigue siendo gratis para todos.
-- **Aviso legal, privacidad y créditos** dentro de la app, y aviso de seguridad la primera vez que se abre.
+- **Modo «Profesional»** (por defecto; Ajustes → Datos y licencias): solo fuentes que permiten uso comercial. Mapas oficiales (ICGC, IGN/PNOA, IGN France, swisstopo, basemap.at, TopPlusOpen, Kartverket) y OpenTopoMap con su atribución completa en el mapa; OpenStreetMap vía Overpass **solo en Private.coffee** y OpenFreeMap; senderos GR/PR/SL a partir de relaciones de OpenStreetMap (ya no se usa Waymarked Trails); relieve Terrarium; meteo de MET Norway y NASA POWER; aludes de Euregio, SLF y Météo-France (vía static.avalanche.report, regiones EAWS CC0); avisos Meteoalerta y boletín nivológico de AEMET con la clave OpenData del propio usuario.
+- **Modo «Personal»** (sin ánimo de lucro): además Open-Meteo gratuito, overpass-api.de, foto aérea de Esri, radar de RainViewer, frentes del Met Office, boletines de aludes de ICGC (BPA), Lauegi (Arán) y Aragón, y el enlace al mapa de calor de Strava.
+- **Solo enlace** a la web oficial (no se leen datos): aludes de Andorra y Navarra, Meteocat, Meteoalarm, EFFIS, Windy, Meteoblue.
+- **Claves opcionales** (Ajustes): Open-Meteo comercial, AEMET OpenData (gratuita, la pide cada usuario), Claude (Anthropic) y Pollinations. Ninguna clave nuestra va dentro del código.
+- **Sincronización de equipo** (opcional, apagada mientras `FITA_CONFIG.sync` esté vacío): Cloudflare Worker + R2 en jurisdicción UE, cifrado de extremo a extremo (AES-GCM, clave derivada del código de equipo con HKDF). El servidor guarda solo blobs cifrados, id aleatorio de ruta, tamaño, fecha e identificador de equipo derivado (nunca el código); sin IP ni cuentas propias. Botón para borrar todo. Si se pierde el código, los datos son irrecuperables.
+- **Avisos remotos**: la app descarga `avisos.json` de su web al abrirse.
+- **App nativa preparada** (Capacitor, `NATIU.md`): ubicación en segundo plano solo durante el seguimiento; las posiciones no salen del móvil.
+- **Licencias Pro** preparadas pero **apagadas** (Lemon Squeezy).
+- **Aviso legal, privacidad y créditos** dentro de la app (`js/legal.js`), reescritos: qué se envía a cada servicio (incluidos los buscadores Photon y Nominatim), sincronización, avisos remotos, app nativa, recomendación de no guardar datos de salud, y aviso de que las estimaciones (horarios, planes B, cobertura, aludes, pendientes) no sustituyen el criterio del guía. Se vuelve a mostrar una vez a quien ya lo había aceptado.
 - **Enviar rutas** completas a otros guías (archivo `.fita.json`).
-- **Tres planes (simulados)**: Gratis (2 rutas, crear y seguir rutas, GPX, meteo del día), Plus 19,99 €/año (rutas ilimitadas y mapas sin conexión) y Guía Pro 79 €/año (todo). Prueba de 14 días de Guía Pro. Pantalla «Planes» con la comparativa y un **simulador** para ver la app como cada cliente (botón ⭐ en Rutas). Los precios están en `js/plans.js` (`PREUS`).
+- **Tres planes (simulados)**: Gratis (2 rutas), Plus 19,99 €/año y Guía Pro 79 €/año, con prueba de 14 días y simulador (precios en `js/plans.js`, `PREUS`).
 
 Lo que tienes que hacer tú, por orden:
 
@@ -66,10 +70,12 @@ Ahora el código está público en GitHub. Para que no te lo copien:
 4. Apple (iPhone) cuesta 99 $/año y suele rechazar apps web empaquetadas: de momento, que los usuarios de iPhone la instalen desde Safari («Añadir a pantalla de inicio»).
 
 ## 6. Servicios externos: buenas prácticas
-- **Private.coffee** (caminos de OpenStreetMap) y **OpenFreeMap** (teselas) permiten el uso comercial y piden una donación voluntaria: cuando vendas, es buena idea colaborar.
-- **MET Norway**: gratis también para uso comercial; pide citar la fuente (ya se cita en la app) y no abusar.
-- **Open-Meteo**: si quieres la meteo con 4 modelos y el mapa más detallado, contrata su plan comercial (https://open-meteo.com/en/pricing) y pon la clave en Ajustes.
-- **Pollinations** (IA automática): sus condiciones para uso comercial no están claras. Lo más seguro es registrarte en https://enter.pollinations.ai y poner tu clave en Ajustes, o usar el modo «copiar en tu chat».
+- **Private.coffee** (Overpass) y **OpenFreeMap** permiten el uso comercial y piden una donación voluntaria: cuando vendas, colabora. OpenFreeMap: la atribución es «OpenFreeMap © OpenMapTiles Data from OpenStreetMap» (https://openfreemap.org/quick_start/).
+- **Photon (komoot)** y **Nominatim**: servicios gratuitos sin garantía. Photon pide uso «justo» (https://photon.komoot.io/); Nominatim exige máx. 1 petición/s, sin autocompletar y guardar resultados en caché, y avisa de que las apps de pago no deberían depender de él (https://operations.osmfoundation.org/policies/nominatim/). Si Fita crece, contrata un geocodificador comercial o monta uno propio.
+- **MET Norway**: gratis también para uso comercial; citar la fuente y no abusar.
+- **Open-Meteo**: para la meteo con 4 modelos en modo Profesional hace falta su plan comercial (https://open-meteo.com/en/pricing).
+- **AEMET**: permite la reutilización comercial citando «Fuente: AEMET» y sin dar a entender que AEMET avala la app (https://www.aemet.es/es/nota_legal). Cada usuario pide su clave gratuita en https://opendata.aemet.es.
+- **Pollinations** (IA automática sin clave): **pendiente de tu decisión.** Ahora se usa también en modo Profesional y sus condiciones de uso comercial no están claras. Opciones: registrarte en https://enter.pollinations.ai y usar tu clave (vía servidor, no dentro del código), dejarla solo en modo Personal, o quitarla y usar «copiar en tu chat», Claude o la IA en el móvil.
 - **iNaturalist**: se usa poco (una consulta por ruta). Si la app crece mucho, escríbeles para confirmar que les parece bien.
 
 ## 7. Planes y precios (decididos, de momento simulados)
@@ -82,3 +88,13 @@ Ahora el código está público en GitHub. Para que no te lo copien:
 - Equipos de 5 guías: 299 €/año.
 - Prueba gratuita de 14 días de Guía Pro.
 - En Lemon Squeezy: un producto con dos variantes de suscripción anual (Plus y Guía Pro), con claves de licencia. Al activar las licencias reales hará falta que la app distinga la variante (Plus o Pro) de cada clave: está preparado en `js/plans.js` (`llicencia.dades().pla`).
+
+## 8. Pendiente antes de vender (lo tienes que hacer tú)
+1. **Cloudflare** (sincronización): crea la cuenta, el bucket R2 en jurisdicción UE y el Worker (`worker/README.md`); acepta el **DPA** de Cloudflare (https://www.cloudflare.com/cloudflare-customer-dpa/) y pon la dirección en `js/config.js` (`sync`).
+2. **Apple y Google** (app nativa, `NATIU.md`): cuentas de desarrollador (99 $/año y 25 $), y en las fichas de las tiendas declara la ubicación en segundo plano (solo durante el seguimiento, no sale del móvil) y la política de privacidad.
+3. **Pide confirmación por escrito** del uso comercial de sus datos a: **ICGC** (boletín de aludes BPA), **Lauegi** (Conselh Generau d'Aran), **Gobierno de Aragón** (aludes) y **Meteocat**. También al **Servei Meteorològic d'Andorra**: su aviso legal (https://www.meteo.ad/legal) no dice nada de reutilización. Hasta que contesten, siguen solo en modo Personal o solo como enlace.
+4. **EULA / condiciones de venta**: redacta con un asesor las condiciones de uso de la versión de pago (limitación de responsabilidad, la decisión es siempre del guía) y revísalas con tu seguro de responsabilidad civil.
+5. **RGPD**: aunque Fita apenas trata datos, como responsable necesitas: política de privacidad publicada en tu web (puedes partir del texto de la app), registro de actividades de tratamiento (licencias con Lemon Squeezy, sincronización con Cloudflare), contratos de encargado (DPA de Cloudflare y de Lemon Squeezy) y decidir qué haces con Pollinations y Anthropic (envían datos de la ruta fuera de la UE).
+6. **Pollinations**: decide (ver apartado 6).
+
+> Nota: esta revisión de licencias la ha hecho un asistente, no un abogado. Los casos dudosos (Pollinations, Photon/Nominatim para un servicio de pago, boletines de aludes autonómicos, Andorra) los debe revisar un asesor.

@@ -7,7 +7,7 @@ const gpx = (() => {
   // Retorna {nom, tracks:[{nom, pts:[[lat,lon,ele|null]]}], wpts:[{nom,lat,lon,ele,desc,tipus}]}
   function llegeix(text, nomFitxer = "") {
     const doc = new DOMParser().parseFromString(text, "application/xml");
-    if (doc.getElementsByTagName("parsererror").length) throw new Error("El fitxer no és un GPX vàlid.");
+    if (doc.getElementsByTagName("parsererror").length) throw new Error(t("El fitxer no és un GPX vàlid."));
     if (doc.getElementsByTagName("kml").length) return llegeixKml(doc, nomFitxer);
     const meta = doc.getElementsByTagName("metadata")[0];
     const tracks = [];
@@ -22,7 +22,7 @@ const gpx = (() => {
       if (pts.length > 1) tracks.push({nom: txt(rte, "name") || "", pts});
     }
     const wpts = [...doc.getElementsByTagName("wpt")].map(w => ({nom: txt(w, "name") || "Punt", lat: +w.getAttribute("lat"), lon: +w.getAttribute("lon"), ele: num(txt(w, "ele")), desc: txt(w, "desc") || txt(w, "cmt"), tipus: txt(w, "sym") || txt(w, "type")}));
-    if (!tracks.length) throw new Error("El GPX no té cap track ni ruta.");
+    if (!tracks.length) throw new Error(t("El GPX no té cap track ni ruta."));
     const nom = (meta && txt(meta, "name")) || tracks[0].nom || nomFitxer.replace(/\.(gpx|kml)$/i, "").replace(/[_-]+/g, " ");
     return {nom: nom.trim() || "Ruta nova", tracks, wpts};
   }
@@ -34,7 +34,7 @@ const gpx = (() => {
       if (ls) { const pts = txt(ls, "coordinates").split(/\s+/).filter(Boolean).map(c => { const [lo, la, e] = c.split(",").map(Number); return [la, lo, isFinite(e) ? e : null]; }); if (pts.length > 1) tracks.push({nom, pts}); }
       else if (pt) { const [lo, la, e] = txt(pt, "coordinates").split(",").map(Number); wpts.push({nom: nom || "Punt", lat: la, lon: lo, ele: isFinite(e) ? e : null, desc: txt(pm, "description"), tipus: ""}); }
     }
-    if (!tracks.length) throw new Error("El KML no té cap línia.");
+    if (!tracks.length) throw new Error(t("El KML no té cap línia."));
     return {nom: txt(doc, "name") || nomFitxer.replace(/\.kml$/i, ""), tracks, wpts};
   }
 

@@ -13,7 +13,7 @@ const osm = (() => {
       try { const r = await fetchT(s, 60000, {method: "POST", body: "data=" + encodeURIComponent(q), headers: {"Content-Type": "application/x-www-form-urlencoded"}}); if (r.ok) return await r.json(); err = new Error("Overpass " + r.status); }
       catch (e) { err = e; }
     }
-    throw err || new Error("Overpass no respon");
+    throw err || new Error(t("Overpass no respon"));
   }
   function caixa(pts, marge = 1500) {
     let s = 90, n = -90, w = 180, e = -180; for (const p of pts) { s = Math.min(s, p[0]); n = Math.max(n, p[0]); w = Math.min(w, p[1]); e = Math.max(e, p[1]); }
@@ -91,9 +91,9 @@ const osm = (() => {
     if (idx[idx.length - 1] !== pts.length - 1) idx.push(pts.length - 1);
     for (let k = 0; k < idx.length; k += 100) {
       const lot = idx.slice(k, k + 100);
-      if (!metno.ambOpenMeteo()) throw new Error("No s'han pogut obtenir les cotes");
+      if (!metno.ambOpenMeteo()) throw new Error(t("No s'han pogut obtenir les cotes"));
       const r = await fetchT(`${metno.omBase("api")}elevation?${metno.omQ().slice(1)}&latitude=${lot.map(i => pts[i][0].toFixed(5)).join(",")}&longitude=${lot.map(i => pts[i][1].toFixed(5)).join(",")}`, 20000);
-      if (!r.ok) throw new Error("No s'han pogut obtenir les cotes");
+      if (!r.ok) throw new Error(t("No s'han pogut obtenir les cotes"));
       const j = await r.json(); lot.forEach((i, n) => out[i][2] = j.elevation[n]);
     }
     for (let i = 0; i < out.length; i++) if (out[i][2] == null) { const a = Math.floor(i / pas) * pas, b = Math.min(out.length - 1, a + pas); out[i][2] = out[a][2] + ((out[b][2] ?? out[a][2]) - out[a][2]) * (i - a) / Math.max(1, b - a); }

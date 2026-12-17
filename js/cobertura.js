@@ -87,7 +87,7 @@ const cobertura = (() => {
     const dl = marge / 110540, dn = marge / (111320 * Math.cos((s + n) / 2 * RAD)); s -= dl; n += dl; w -= dn; e += dn;
     const T = (lon, z) => Math.floor((lon + 180) / 360 * 2 ** z), U = (lat, z) => { const q = Math.sin(lat * RAD); return Math.floor((0.5 - Math.log((1 + q) / (1 - q)) / (4 * Math.PI)) * 2 ** z); };
     const tl = []; for (let x = T(w, ZC); x <= T(e, ZC); x++) for (let y = U(n, ZC); y <= U(s, ZC); y++) tl.push([x, y]);
-    if (tl.length > 160) throw new Error("Zona massa gran per calcular la cobertura");
+    if (tl.length > 160) throw new Error(t("Zona massa gran per calcular la cobertura"));
     const cel = []; let fet = 0;
     for (let i = 0; i < tl.length; i += 6) {
       const r = await Promise.all(tl.slice(i, i + 6).map(([x, y]) => tesela(ZC, x, y).then(b => b ? mvtPunts(b, ZC, x, y) : []).catch(() => [])));

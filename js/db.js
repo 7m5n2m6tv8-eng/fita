@@ -5,7 +5,7 @@ const db = (() => {
   function obre() {
     if (obert) return obert;
     obert = new Promise((ok, ko) => {
-      if (!("indexedDB" in window)) return ko(new Error("Aquest navegador no pot desar rutes."));
+      if (!("indexedDB" in window)) return ko(new Error(t("Aquest navegador no pot desar rutes.")));
       const r = indexedDB.open("fita", 1);
       r.onupgradeneeded = () => { r.result.createObjectStore("rutes", {keyPath: "id"}); };
       r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);

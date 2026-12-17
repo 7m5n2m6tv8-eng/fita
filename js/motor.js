@@ -93,7 +93,7 @@ const motor = (() => {
   // dia: {pts, wpts, data, sortida, objectiu}; ritme: {factor, paradaH}
   function analitza(dia, ritme = {factor: 1.2, paradaH: 10}) {
     const P = prepara(dia.pts), pts = P.pts;
-    if (pts.length < 2) throw new Error("El track és massa curt.");
+    if (pts.length < 2) throw new Error(t("El track és massa curt."));
     const total = pts[pts.length - 1][3], dz = desnivell(pts), pend = pendents(pts);
     let max = -1e9, min = 1e9, iMax = 0;
     if (!P.senseCota) pts.forEach((p, i) => { if (p[2] > max) { max = p[2]; iMax = i; } if (p[2] < min) min = p[2]; });

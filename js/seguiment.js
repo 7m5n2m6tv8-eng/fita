@@ -31,7 +31,7 @@ const seguiment = (() => {
     gravant = store.get("gravant_" + clauR, false) && rastre.length > 0;
     lastM = null; avisats = new Set();
   }
-  const desa = () => { if (!clauR) return; store.set("marques_" + clauR, marques); if (!store.set("rastre_" + clauR, rastre)) avis("Memòria plena: el rastre no es desa", "warn"); store.set("gravant_" + clauR, gravant); };
+  const desa = () => { if (!clauR) return; store.set("marques_" + clauR, marques); if (!store.set("rastre_" + clauR, rastre)) avis(t("Memòria plena: el rastre no es desa"), "warn"); store.set("gravant_" + clauR, gravant); };
   const ara = () => sim !== null ? sim : (() => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; })();
 
   // punt d'entrada únic de les posicions: el GPS del navegador i, a l'app nativa, el GPS en segon pla (js/natiu.js)
@@ -42,12 +42,12 @@ const seguiment = (() => {
     store.set("gpsProvat", true);
     onCanvi("gps");
   }
-  const errGps = e => onCanvi("gpsErr", e.code === 1 ? "Permís de localització denegat: activa'l al navegador." : "Sense senyal GPS");
+  const errGps = e => onCanvi("gpsErr", e.code === 1 ? t("Permís de localització denegat: activa'l al navegador.") : t("Sense senyal GPS"));
   function engega() {
     engegaBruixola();
     if (watchId !== null) return;
     if (typeof natiu !== "undefined" && natiu.actiu()) { watchId = natiu.vigila(rep, errGps); onCanvi("gps"); return; } // app nativa: GPS en segon pla
-    if (!("geolocation" in navigator)) { avis("Aquest navegador no dona GPS", "bad"); return; }
+    if (!("geolocation" in navigator)) { avis(t("Aquest navegador no dona GPS"), "bad"); return; }
     watchId = navigator.geolocation.watchPosition(p => rep(p.coords), errGps, {enableHighAccuracy: true, maximumAge: 4000, timeout: 30000});
     onCanvi("gps");
   }

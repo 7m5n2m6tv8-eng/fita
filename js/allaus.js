@@ -33,8 +33,8 @@ const allaus = (() => {
   const AEMET_WEB = "https://www.aemet.es/es/eltiempo/prediccion/montana/boletin_peligro_aludes";
   const provDe = id => { if (id.startsWith("CH-")) return "CH"; return Object.keys(PROV).filter(k => k !== "CH" && (id === k || id.startsWith(k + "-"))).sort((a, b) => b.length - a.length)[0] || null; };
   const permes = k => !!PROV[k] && !PROV[k].nomesEnllac && (PROV[k].pro || metno.personal());
-  // zona AEMET del butlletí nivològic: 0 Pirineu català (i Aran), 1 Pirineu navarrès i aragonès
-  const zonaAemet = id => /^(ES-CT|AD)/.test(id) ? 0 : /^(ES-AR|ES-NA)/.test(id) ? 1 : null;
+  // zona AEMET del butlletí nivològic: 0 Pirineu català (i Aran), 1 Pirineu navarrès i aragonès (Andorra no hi és: només enllaç)
+  const zonaAemet = id => /^ES-CT/.test(id) ? 0 : /^(ES-AR|ES-NA)/.test(id) ? 1 : null;
   const aemetClau = () => (store.get("aemetClau", "") || "").trim();
   const mode = () => store.get("allausMode", "auto");
 
