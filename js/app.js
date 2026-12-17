@@ -170,6 +170,7 @@ async function exemple(directe) {
 // ---------- ARA ----------
 function pintaAra() {
   if (!R || !an()) { C("araCos").style.display = "none"; C("araBuit").innerHTML = `<div class="card buit">${svgI("rutes")}<h1 class="titol">${t("Cap ruta activa")}</h1><p class="mut">${t("Importa un GPX i aquí veuràs l'hora d'arribada a cada punt, el temps i el desnivell que falten, la llum i les decisions.")}</p><button class="btn ac" data-ves="rutes">${t("Anar a Rutes")}</button>${LLISTA.length ? "" : ` <button class="btn" id="btMostraAra">${t("Obrir la ruta de mostra")}</button>`}</div>`; if (C("btMostraAra")) C("btMostraAra").onclick = () => exemple(true); return; }
+  C("araInicia").style.display = R && an() ? "" : "none"; C("araInicia").innerHTML = `${svgI("gps")}${NAV ? t("Tornar al mapa") : t("Iniciar la navegació")}`;
   C("araBuit").innerHTML = ""; C("araCos").style.display = "";
   const A = an(), F = fase(), plans = (R.plansCalc || []).filter(p => p.dia === D);
   C("araDia").style.display = R.dies.length > 1 ? "" : "none";
@@ -188,7 +189,8 @@ function pintaAra() {
       <div class="fila" style="align-items:baseline;gap:14px"><span class="gran">${fmtHora(nx.eta)}</span><span class="mut small">${t("arribada")} · ${t("prevista")} ${fmtHora(nx.w.t)}<br>${fmtKm(nx.dist, 2)} · ${t("falten {0}", fmtDur(nx.eta - n))}</span></div>` : `<b style="font-size:19px">${t("Final de l'etapa")}</b>`}
       ${nx && (nx.w.seguretat || nx.w.criteri) ? `<p class="small warn" style="margin:8px 0 0">${svgI("alerta", "width:16px;height:16px;vertical-align:-3px")} ${esc(nx.w.seguretat || nx.w.criteri)}</p>` : ""}`;
   } else {
-    h = `<div class="small mut">${pla ? t("Pla") + " " + pla.codi : t("Pla A")} · ${esc(R.dies[D].nom || t("Dia {0}", D + 1))}</div>
+    const pre = pla ? t("Pla") + " " + pla.codi : t("Pla A"), nomD = R.dies[D].nom || t("Dia {0}", D + 1); // sense «Pla A · Pla A · …» si el nom ja ho diu
+    h = `<div class="small mut">${nomD.toLowerCase().startsWith(pre.toLowerCase()) ? "" : pre + " · "}${esc(nomD)}</div>
       <div class="fila" style="align-items:baseline;gap:14px;margin:4px 0"><span class="gran">${fmtHora(AP.sortida)}</span><span class="mut small">${t("sortida de {0}", esc(W[0].nom))}<br>${t("arribada prevista {0}", fmtHora(AP.arribada))}</span></div>
       <p class="small mut" style="margin:6px 0 0">${seguiment.actiu() ? (S.dist != null ? t("Ets a {0} del track: apropa't o marca l'últim punt.", fmtKm(S.dist, 2)) : t("Buscant senyal GPS…")) : t("Activa el GPS, o marca «Hi som» a l'últim punt per on heu passat.")}</p>`;
   }
@@ -210,10 +212,10 @@ function pintaAra() {
     if (S.fi && marge < 0) al.push(["bad", t("Arribada prevista a les {0}, després del lloc segur ({1})", fmtHora(etaFi), fmtHora(AP.segur)), t("Frontals a mà, avís al contacte extern i valorar el pla B.")]);
     else if (AP.segur - n < 60 && AP.segur - n > -240) al.push(["warn", t("Menys d'1 hora de llum útil"), t("Frontals a punt i grup junt.")]);
     }
-    if (S.fora && av.fora.on) al.push(["bad", t("Fora de ruta ({0} m)", Math.round(S.dist)), t("Comprova el camí al mapa.")]);
     const c = R.cob && R.cob[D]; if (c && S.m != null) { const tr = c.trams.find(x => x.m0 > S.m && x.m0 - S.m < 1500); if (tr) al.push(["warn", t("Sense cobertura d'aquí a {0}", fmtKm(tr.m0 - S.m)), t("Tram {0}–{1}: avisa el contacte extern abans d'entrar-hi.", tr.de, tr.a)]); }
     const pp = av.meteo.on && meteo.perPunts(R, A, D); if (pp) pp.filter(x => (S.m == null || x.w.m >= S.m) && x.av.some(a => a[0] === "bad" || av.meteo.niv === "warn")).slice(0, 2).forEach(x => al.push(["warn", t("Meteo a {0} ({1})", x.w.codi, fmtHora(x.w.t)), x.av.map(a => a[1]).join(", ")]));
   }
+  al.unshift(...alertesGps(S));
   C("araAlertes").innerHTML = al.map(a => `<div class="alerta ${a[0]}">${svgI(a[0] === "bad" ? "alerta" : "info")}<span><b>${a[1]}</b>${a[2] ? `<div>${a[2]}</div>` : ""}</span></div>`).join("");
   pintaTram(AP, S);
   if (!perfilAra) perfilAra = Perfil(C("araPerfil"), m => mapa.marca(m));
@@ -225,6 +227,15 @@ function pintaAra() {
   const wk = seguiment.wake(); C("btWake").textContent = !wk.pot ? t("Pantalla encesa: no disponible") : wk.on ? t("Pantalla encesa ✓") : t("Pantalla sempre encesa"); C("btWake").disabled = !wk.pot;
   C("gpsEstat").textContent = g ? `GPS ±${Math.round(g.acc)} m · ${new Date(g.t).toLocaleTimeString(LOCALE[LANG], {hour: "2-digit", minute: "2-digit"})}${seguiment.alarma() ? " · " + t("alarma de fora de ruta activa") : ""}` : t(ac ? "Buscant senyal GPS…" : "GPS aturat · funciona sense cobertura.");
   if (NAV && VISTA === "mapa") { pintaNavTop(AP, S); colocaAra(); }
+}
+// Estat del GPS i fora de ruta (a qualsevol distància, amb la direcció cap al track): per a «Ara» i el panell de dalt
+const fmtM = d => d < 1000 ? Math.round(d) + " m" : fmtKm(d);
+function alertesGps(S) {
+  const o = [];
+  if (S.gpsVell != null) o.push([S.gpsVell > 10 ? "bad" : "warn", t("GPS sense senyal fa {0} min", S.gpsVell), t("No es calcula la distància al track ni el retard fins que torni la posició. Cel obert, mòbil fora de la butxaca.")]);
+  else if (S.precMala) o.push(["warn", t("Precisió del GPS baixa (±{0} m)", S.precMala), t("Les distàncies i l'avís de fora de ruta tenen aquest marge d'error. Millora amb cel obert i el mòbil fora de la butxaca.")]);
+  if (S.fora && seguiment.avisos().fora.on) o.push(["bad", t("Fora de ruta ({0} m)", Math.round(S.dist)), S.rumbTrack != null ? t("El track és a {0} cap al {1}.", fmtM(S.dist), cardinal(S.rumbTrack)) : t("Comprova el camí al mapa."), "fora"]);
+  return o;
 }
 // Avisos amb so, vibració o veu (es configuren a Ajustos → En ruta); cadascun sona una sola vegada
 function revisaAvisos(AP, S) {
@@ -253,6 +264,7 @@ function pintaNavTop(AP, S) {
   const rt = r == null ? "" : Math.abs(r) < 3 ? t("vas a l'hora") : r > 0 ? t("vas {0} tard", fmtDur(r)) : t("vas {0} abans", fmtDur(-r));
   const cls = r == null ? "" : r > 20 ? "bad" : r > 5 ? "warn" : "ok";
   h += `<div class="ntFi">${t("Final")}: ${S.fi ? fmtKm(S.fi.dist) : fmtKm(AP.total)} · ${t("arribada")} <b>${fmtHora(S.fi ? S.fi.eta : AP.arribada)}</b>${rt ? ` <b class="${cls}">(${rt})</b>` : ""}</div>`;
+  h += alertesGps(S).map(a => `<div class="ntGps ${a[0]}">${a[0] === "bad" ? "⚠" : "ⓘ"} ${a[1]}${a[3] === "fora" ? " · " + a[2] : ""}</div>`).join("");
   C("navTopCos").innerHTML = h; C("navTop").classList.toggle("fora", !!S.fora);
 }
 // Bloqueig de pantalla per a guants i butxaca: una capa a sobre ignora els tocs fins que es manté premut 1 s
@@ -948,7 +960,7 @@ function lliga() {
   C("btExpl").onclick = () => vesA("guia");
   C("sosGps").onclick = () => { if (!seguiment.actiu()) seguiment.engega(); };
   C("btRec").onclick = () => { if (!seguiment.actiu()) seguiment.engega(); seguiment.grava(!seguiment.gravant()); };
-  C("btNav").onclick = () => navega(true);
+  C("btNav").onclick = C("araInicia").onclick = () => navega(true);
   C("maTanca").onclick = () => navega(false);
   C("maTog").onclick = () => { C("mapAra").classList.toggle("min"); colocaAra(); };
   C("btWake").onclick = () => seguiment.posaWake(!seguiment.wake().on);

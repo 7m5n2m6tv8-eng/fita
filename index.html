@@ -133,7 +133,13 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 #mapAra.min #araPrin{padding:8px 10px;margin-bottom:6px}#mapAra.min #araPrin b{font-size:16px!important}#mapAra.min #araPrin .gran{font-size:22px}#mapAra.min #araPrin p.warn{display:none}
 #mapAra.min #araKpis{display:flex;overflow-x:auto;gap:6px;margin-bottom:0!important}#mapAra.min #araKpis .kpi{flex:0 0 auto;min-width:92px;padding:6px 8px}#mapAra.min #araKpis .kpi b{font-size:15px}#mapAra.min #araKpis .kpi span{font-size:11px}
 #mapAra.min #araAlertes .alerta{padding:6px 10px;margin-bottom:6px;font-size:12.5px}#mapAra.min #araAlertes .alerta div{display:none}
-#mapAra #btNav{display:none}
+#mapAra #btNav,#btNav{display:none}
+/* Ara: botó principal fix a sobre de la barra de baix (també a 360×640) i tocs de 44 px */
+#araInicia{position:fixed;left:12px;right:12px;bottom:calc(var(--nh) + env(safe-area-inset-bottom) + 10px);z-index:20;min-height:56px;font-size:17px;font-weight:800;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.25);max-width:796px;margin:0 auto}
+#v-ara>#araCos{padding-bottom:76px}
+#araCos .seg button,#btWake,#araCos [data-hisom]{min-height:44px}#araCos [data-hisom]{min-width:64px}
+#navTop .ntGps{font-size:13px;font-weight:750;margin-top:3px}
+#navTop .ntV>div{min-width:0}#navTop .ntV span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:400px){#navTop .ntV b{font-size:15px}#navTop .ntV{gap:2px}}
 /* navegació: panell compacte a dalt, bloqueig de pantalla i avisos */
 #navTop{position:absolute;left:10px;right:66px;top:64px;z-index:3;background:var(--sf);color:var(--tx);border:2px solid var(--line);border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.25);padding:6px 6px 6px 10px;align-items:center;gap:8px}
 #navTop.fora{border-color:var(--bad);box-shadow:0 0 0 3px var(--badSoft),0 2px 12px rgba(0,0,0,.25)}
@@ -316,6 +322,7 @@ a.trucar{display:flex;align-items:center;justify-content:center;gap:12px;backgro
     <div class="card" id="araPunts" data-plega="punts"><h2><span data-t="Punts del dia">Punts del dia</span> <span class="dreta xs mut" data-t="«Hi som» si no hi ha GPS">…</span></h2><div id="araPuntsCos"></div></div>
     <div class="card" id="araRec"></div>
   </div>
+  <button class="btn ac" id="araInicia" style="display:none"></button>
 </section>
 
 <!-- ============ MAPA ============ -->
