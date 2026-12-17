@@ -480,6 +480,8 @@ ${JSON.stringify(esquema)}`;
     for (let k = 0, errs = 0; k < 14; k++) {
       const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 150000); let r;
       const pk = (store.get("polClau", "") || "").trim();
+      // sense clau pròpia, el servei anònim només en mode Personal: les seves condicions d'ús comercial no són clares
+      if (!pk && !metno.personal()) throw new Error(t("La IA gratuïta sense clau només està disponible en mode Personal (Ajustos → Dades i llicències). Amb clients, fes servir la IA del mòbil, la teva clau o el xat."));
       try { r = await fetch(IA_GRATIS, {method: "POST", headers: {"Content-Type": "application/json", ...(pk ? {Authorization: "Bearer " + pk} : {})}, signal: ac.signal,
         body: JSON.stringify({model: "openai", messages: [{role: "user", content: prompt}], response_format: {type: "json_object"}})}); }
       catch (e) { clearTimeout(tm); if (!navigator.onLine) throw new Error(t("Cal connexió per fer servir la IA gratuïta.")); if (++errs > 3) break; await espera(4000); continue; }
