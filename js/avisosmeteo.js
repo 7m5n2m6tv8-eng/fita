@@ -4,7 +4,7 @@
 //   Es filtren els avisos amb polígon que toca la ruta. «Font: AEMET», sense donar a entendre cap aval.
 // - Meteocat: només enllaç al web (la seva API és per a servidor i l'ús comercial no és clar). Sense clau d'AEMET, enllaç al web d'avisos.
 "use strict";
-const avisos = (() => {
+const avisosMeteo = (() => {
   const clauA = () => (store.get("aemetClau", "") || "").trim();
   const clau = id => "avisos_" + id;
   const dades = id => store.get(clau(id), null);
