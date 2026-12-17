@@ -177,6 +177,7 @@ const fitxes = (() => {
       const pp = meteo.perPunts(ruta, an, d);
       if (pp && pp.some(x => x.v)) h += `<h2>${t("Meteo als punts de pas")}</h2><table><tr><th>${t("Punt")}</th><th>${t("Hora")}</th><th>${t("Cel")}</th><th>${t("T (sens.)")}</th><th>${t("Vent / ratxa km/h")}</th><th>${t("Pluja")}</th></tr>` +
         pp.map(x => x.v ? `<tr><td>${x.w.codi} ${esc(x.w.nom)}</td><td>${fmtHora(x.w.t)}</td><td>${esc(t(meteo.WMO[x.v.code] || ""))}</td><td>${Math.round(x.v.t)} (${Math.round(x.v.at)}) °C</td><td>${cardinal(x.v.wd)} ${Math.round(x.v.ws)} / ${Math.round(x.v.wg)}</td><td>${Math.round(x.v.pp ?? 0)} %</td></tr>` : "").join("") + `</table><p class="xs mut">${t("Previsió Open-Meteo a la coordenada i l'alçada de cada punt, per a l'hora de pas prevista · consultada {0}.", meteo.edatTxt(meteo.dades(ruta.id)))}</p>`;
+      h += allaus.pdf(ruta, d); const avT = avisosMeteo.text(ruta, d); if (avT) h += `<p>${esc(avT)} <span class="xs mut">${t("Font: AEMET")}</span></p>`;
       h += `<h2>${t("Coordenades dels punts")} (UTM ${utm(an.pts[0][0], an.pts[0][1]).zona} ETRS89)</h2><table><tr><th>${t("Punt")}</th><th>X</th><th>Y</th><th>${t("Alt.")}</th><th>Lat, lon</th></tr>` +
         an.wpts.map(w => { const u = utm(w.lat, w.lon); return `<tr><td>${w.codi} ${esc(w.nom)}</td><td>${u.x}</td><td>${u.y}</td><td>${Math.round(w.ele ?? 0)}</td><td>${w.lat.toFixed(5)}, ${w.lon.toFixed(5)}</td></tr>`; }).join("") + `</table>`;
     });
