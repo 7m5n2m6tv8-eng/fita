@@ -236,6 +236,13 @@ function pintaAra() {
   C("gpsEstat").textContent = g ? `GPS ±${Math.round(g.acc)} m · ${new Date(g.t).toLocaleTimeString(LOCALE[LANG], {hour: "2-digit", minute: "2-digit"})}${seguiment.alarma() ? " · " + t("alarma de fora de ruta activa") : ""}` : t(ac ? "Buscant senyal GPS…" : "GPS aturat · funciona sense cobertura.");
   if (NAV && VISTA === "mapa") { pintaNavTop(AP, S); colocaAra(); }
 }
+// Navegant, el panell de dalt ocupa el lloc del cercador i Capes/Plans (i la barra de progrés) baixen just a sota
+function colocaBarres() {
+  const nt = C("navTop"), on = !!nt && nt.style.display !== "none"; document.body.classList.toggle("navegant", on);
+  const y = on ? nt.offsetTop + nt.offsetHeight + 8 : null;
+  document.querySelectorAll(".mbar2").forEach(e => e.style.top = on ? y + "px" : "");
+  const p = C("mProg"); if (p) p.style.top = on ? (y + 52) + "px" : "";
+}
 // Estat del GPS i fora de ruta (a qualsevol distància, amb la direcció cap al track): per a «Ara» i el panell de dalt
 const fmtM = d => d < 1000 ? Math.round(d) + " m" : fmtKm(d);
 function alertesGps(S) {
@@ -273,7 +280,7 @@ function pintaNavTop(AP, S) {
   const cls = r == null ? "" : r > 20 ? "bad" : r > 5 ? "warn" : "ok";
   h += `<div class="ntFi">${t("Final")}: ${S.fi ? fmtKm(S.fi.dist) : fmtKm(AP.total)} · ${t("arribada")} <b>${fmtHora(S.fi ? S.fi.eta : AP.arribada)}</b>${rt ? ` <b class="${cls}">(${rt})</b>` : ""}</div>`;
   h += alertesGps(S).map(a => `<div class="ntGps ${a[0]}">${a[0] === "bad" ? "⚠" : "ⓘ"} ${a[1]}${a[3] === "fora" ? " · " + a[2] : ""}</div>`).join("");
-  C("navTopCos").innerHTML = h; C("navTop").classList.toggle("fora", !!S.fora);
+  C("navTopCos").innerHTML = h; C("navTop").classList.toggle("fora", !!S.fora); colocaBarres();
 }
 // Bloqueig de pantalla per a guants i butxaca: una capa a sobre ignora els tocs fins que es manté premut 1 s
 let bloqT = null;
@@ -310,7 +317,7 @@ let NAV = store.get("navega", false);
 function colocaAra() {
   const dins = NAV && VISTA === "mapa", cos = C("araCos"), dest = dins ? C("maCos") : C("v-ara");
   if (cos.parentElement !== dest) dest.appendChild(cos);
-  C("mapAra").style.display = dins ? "flex" : "none"; C("navTop").style.display = dins ? "flex" : "none"; if (!dins) bloqueja(false);
+  C("mapAra").style.display = dins ? "flex" : "none"; C("navTop").style.display = dins ? "flex" : "none"; if (!dins) bloqueja(false); colocaBarres();
   mapa.posaOffY(dins ? Math.round(C("mapAra").offsetHeight / 2) : 0);
 }
 function navega(on) {
