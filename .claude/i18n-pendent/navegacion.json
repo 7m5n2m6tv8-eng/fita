@@ -1,0 +1,177 @@
+{
+ "Punt de decisió {0}, {1}: a {2} m. Hora límit {3}.": {
+  "es": "Punto de decisión {0}, {1}: a {2} m. Hora límite {3}.",
+  "fr": "Point de décision {0}, {1} : à {2} m. Heure limite {3}.",
+  "it": "Punto di decisione {0}, {1}: a {2} m. Ora limite {3}.",
+  "de": "Entscheidungspunkt {0}, {1}: in {2} m. Zeitlimit {3}.",
+  "en": "Decision point {0}, {1}: {2} m ahead. Cut-off time {3}."
+ },
+ "Falten {0} per a l'hora límit de {1}.": {
+  "es": "Faltan {0} para la hora límite de {1}.",
+  "fr": "Il reste {0} avant l'heure limite de {1}.",
+  "it": "Mancano {0} all'ora limite di {1}.",
+  "de": "Noch {0} bis zum Zeitlimit von {1}.",
+  "en": "{0} left until the cut-off time at {1}."
+ },
+ "vas a l'hora": {
+  "es": "vas a tu hora",
+  "fr": "tu es à l'heure",
+  "it": "sei in orario",
+  "de": "im Zeitplan",
+  "en": "on time"
+ },
+ "vas {0} tard": {
+  "es": "vas {0} tarde",
+  "fr": "{0} de retard",
+  "it": "sei {0} in ritardo",
+  "de": "{0} hinter Plan",
+  "en": "{0} behind"
+ },
+ "vas {0} abans": {
+  "es": "vas {0} antes",
+  "fr": "{0} d'avance",
+  "it": "sei {0} in anticipo",
+  "de": "{0} vor Plan",
+  "en": "{0} ahead"
+ },
+ "Bloquejar la pantalla (guants, butxaca)": {
+  "es": "Bloquear la pantalla (guantes, bolsillo)",
+  "fr": "Verrouiller l'écran (gants, poche)",
+  "it": "Blocca lo schermo (guanti, tasca)",
+  "de": "Bildschirm sperren (Handschuhe, Tasche)",
+  "en": "Lock the screen (gloves, pocket)"
+ },
+ "Mantén premut per desbloquejar": {
+  "es": "Mantén pulsado para desbloquear",
+  "fr": "Maintiens appuyé pour déverrouiller",
+  "it": "Tieni premuto per sbloccare",
+  "de": "Gedrückt halten zum Entsperren",
+  "en": "Press and hold to unlock"
+ },
+ "Fora de ruta": {
+  "es": "Fuera de ruta",
+  "fr": "Hors itinéraire",
+  "it": "Fuori percorso",
+  "de": "Abseits der Route",
+  "en": "Off route"
+ },
+ "Quan t'allunyes del track.": {
+  "es": "Cuando te alejas del track.",
+  "fr": "Quand tu t'éloignes de la trace.",
+  "it": "Quando ti allontani dalla traccia.",
+  "de": "Wenn du dich vom Track entfernst.",
+  "en": "When you move away from the track."
+ },
+ "a {0} m del track": {
+  "es": "a {0} m del track",
+  "fr": "à {0} m de la trace",
+  "it": "a {0} m dalla traccia",
+  "de": "{0} m vom Track",
+  "en": "{0} m from the track"
+ },
+ "Punt de decisió": {
+  "es": "Punto de decisión",
+  "fr": "Point de décision",
+  "it": "Punto di decisione",
+  "de": "Entscheidungspunkt",
+  "en": "Decision point"
+ },
+ "En apropar-te a un punt de decisió.": {
+  "es": "Al acercarte a un punto de decisión.",
+  "fr": "En approchant d'un point de décision.",
+  "it": "Avvicinandoti a un punto di decisione.",
+  "de": "Beim Annähern an einen Entscheidungspunkt.",
+  "en": "When approaching a decision point."
+ },
+ "a {0} m del punt": {
+  "es": "a {0} m del punto",
+  "fr": "à {0} m du point",
+  "it": "a {0} m dal punto",
+  "de": "{0} m vor dem Punkt",
+  "en": "{0} m before the point"
+ },
+ "Hora límit": {
+  "es": "Hora límite",
+  "fr": "Heure limite",
+  "it": "Ora limite",
+  "de": "Zeitlimit",
+  "en": "Cut-off time"
+ },
+ "Abans i després de l'hora límit i si arribareu després del lloc segur.": {
+  "es": "Antes y después de la hora límite y si llegaréis después del lugar seguro.",
+  "fr": "Avant et après l'heure limite, et si vous arriverez après le lieu sûr.",
+  "it": "Prima e dopo l'ora limite e se arriverete dopo il luogo sicuro.",
+  "de": "Vor und nach dem Zeitlimit und wenn ihr nach dem sicheren Ort ankommt.",
+  "en": "Before and after the cut-off time, and if you will arrive after the safe place."
+ },
+ "{0} min abans": {
+  "es": "{0} min antes",
+  "fr": "{0} min avant",
+  "it": "{0} min prima",
+  "de": "{0} min vorher",
+  "en": "{0} min before"
+ },
+ "Meteo adversa als punts que venen (cal la previsió desada).": {
+  "es": "Meteo adversa en los próximos puntos (necesita la previsión guardada).",
+  "fr": "Météo défavorable aux prochains points (prévision enregistrée nécessaire).",
+  "it": "Meteo avverso nei prossimi punti (serve la previsione salvata).",
+  "de": "Ungünstiges Wetter an den nächsten Punkten (gespeicherte Vorhersage nötig).",
+  "en": "Bad weather at the next points (needs the saved forecast)."
+ },
+ "Només greu": {
+  "es": "Solo grave",
+  "fr": "Seulement sévère",
+  "it": "Solo grave",
+  "de": "Nur schwer",
+  "en": "Severe only"
+ },
+ "També moderada": {
+  "es": "También moderada",
+  "fr": "Aussi modérée",
+  "it": "Anche moderato",
+  "de": "Auch mäßig",
+  "en": "Moderate too"
+ },
+ "Vibració": {
+  "es": "Vibración",
+  "fr": "Vibration",
+  "it": "Vibrazione",
+  "de": "Vibration",
+  "en": "Vibration"
+ },
+ "So": {
+  "es": "Sonido",
+  "fr": "Son",
+  "it": "Suono",
+  "de": "Ton",
+  "en": "Sound"
+ },
+ "Veu": {
+  "es": "Voz",
+  "fr": "Voix",
+  "it": "Voce",
+  "de": "Sprache",
+  "en": "Voice"
+ },
+ "Sensibilitat": {
+  "es": "Sensibilidad",
+  "fr": "Sensibilité",
+  "it": "Sensibilità",
+  "de": "Empfindlichkeit",
+  "en": "Sensitivity"
+ },
+ "Provar": {
+  "es": "Probar",
+  "fr": "Tester",
+  "it": "Prova",
+  "de": "Testen",
+  "en": "Test"
+ },
+ "Funcionen sense cobertura. La veu fa servir les veus del mòbil: descarrega-les a la configuració del sistema perquè parlin sense connexió.": {
+  "es": "Funcionan sin cobertura. La voz usa las voces del móvil: descárgalas en los ajustes del sistema para que hablen sin conexión.",
+  "fr": "Fonctionnent sans réseau. La voix utilise les voix du téléphone : télécharge-les dans les réglages du système pour qu'elles parlent hors connexion.",
+  "it": "Funzionano senza copertura. La voce usa le voci del telefono: scaricale nelle impostazioni di sistema perché parlino senza connessione.",
+  "de": "Funktionieren ohne Netz. Die Sprachausgabe nutzt die Stimmen des Handys: lade sie in den Systemeinstellungen herunter, damit sie offline sprechen.",
+  "en": "They work without coverage. Voice uses the phone's voices: download them in the system settings so they speak offline."
+ }
+}

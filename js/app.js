@@ -194,7 +194,7 @@ function pintaAra() {
   C("araPrin").innerHTML = h;
   const etaFi = S.fi ? S.fi.eta : AP.arribada, marge = AP.segur - etaFi, dec = S.dec || (S.m == null ? W.find(w => w.decisio && w !== W[0]) : null), k = [];
   k.push([S.fi ? fmtKm(S.fi.dist) : fmtKm(AP.total), t("al final · {0}", fmtHora(etaFi))]);
-  k.push([S.retard != null ? (S.retard > 0 ? "+" : "") + fmtDur(S.retard) : "--", t("respecte al pla"), S.retard > 20 ? "bad" : S.retard > 5 ? "warn" : S.retard != null ? "ok" : ""]);
+  if (NAV) k.push([S.retard != null ? (S.retard > 0 ? "+" : "") + fmtDur(S.retard) : "--", t("respecte al pla"), S.retard > 20 ? "bad" : S.retard > 5 ? "warn" : S.retard != null ? "ok" : ""]);
   k.push([enRuta ? fmtDur(AP.segur - n) : fmtHora(AP.segur), enRuta ? t("fins a lloc segur ({0})", fmtHora(AP.segur)) : t("lloc segur · posta {0}", fmtHora(AP.posta)), enRuta && AP.segur - n < 45 ? "bad" : enRuta && AP.segur - n < 90 ? "warn" : ""]);
   k.push([fmtDur(marge), t("marge de llum a l'arribada"), marge < 0 ? "bad" : marge < 30 ? "warn" : "ok"]);
   if (dec) k.push([`${dec.codi} · ${fmtHora(dec.limit)}`, enRuta ? (dec.limit - n < 0 ? t("límit superat") : t("decisió · falten {0}", fmtDur(dec.limit - n))) : t("pròxima decisió"), enRuta && dec.limit - n < 0 ? "bad" : enRuta && dec.limit - n < 30 ? "warn" : ""]);
@@ -203,12 +203,15 @@ function pintaAra() {
   if (S.stats) { k.push([fmtNum(S.stats.vel, 1) + " km/h", t("velocitat en moviment")]); k.push([Math.round(S.stats.vam) + " m/h", t("VAM (pujada)")]); }
   C("araKpis").innerHTML = k.map(x => `<div class="kpi"><b class="${x[2] || ""}">${x[0]}</b><span>${x[1]}</span></div>`).join("");
   if (enRuta) {
+    const av = seguiment.avisos(); revisaAvisos(AP, S);
+    if (av.limit.on) {
     if (dec && dec.limit - n < 0) al.push(["bad", t("Límit de {0} superat ({1})", dec.codi, fmtHora(dec.limit)), dec.plaB ? t("Aplicar el pla {0}.", dec.plaB) : t("Valora escurçar la ruta.")]);
     if (S.fi && marge < 0) al.push(["bad", t("Arribada prevista a les {0}, després del lloc segur ({1})", fmtHora(etaFi), fmtHora(AP.segur)), t("Frontals a mà, avís al contacte extern i valorar el pla B.")]);
     else if (AP.segur - n < 60 && AP.segur - n > -240) al.push(["warn", t("Menys d'1 hora de llum útil"), t("Frontals a punt i grup junt.")]);
-    if (S.fora) al.push(["bad", t("Fora de ruta ({0} m)", Math.round(S.dist)), t("Comprova el camí al mapa.")]);
+    }
+    if (S.fora && av.fora.on) al.push(["bad", t("Fora de ruta ({0} m)", Math.round(S.dist)), t("Comprova el camí al mapa.")]);
     const c = R.cob && R.cob[D]; if (c && S.m != null) { const tr = c.trams.find(x => x.m0 > S.m && x.m0 - S.m < 1500); if (tr) al.push(["warn", t("Sense cobertura d'aquí a {0}", fmtKm(tr.m0 - S.m)), t("Tram {0}–{1}: avisa el contacte extern abans d'entrar-hi.", tr.de, tr.a)]); }
-    const pp = meteo.perPunts(R, A, D); if (pp) pp.filter(x => (S.m == null || x.w.m >= S.m) && x.av.some(a => a[0] === "bad")).slice(0, 2).forEach(x => al.push(["warn", t("Meteo a {0} ({1})", x.w.codi, fmtHora(x.w.t)), x.av.map(a => a[1]).join(", ")]));
+    const pp = av.meteo.on && meteo.perPunts(R, A, D); if (pp) pp.filter(x => (S.m == null || x.w.m >= S.m) && x.av.some(a => a[0] === "bad" || av.meteo.niv === "warn")).slice(0, 2).forEach(x => al.push(["warn", t("Meteo a {0} ({1})", x.w.codi, fmtHora(x.w.t)), x.av.map(a => a[1]).join(", ")]));
   }
   C("araAlertes").innerHTML = al.map(a => `<div class="alerta ${a[0]}">${svgI(a[0] === "bad" ? "alerta" : "info")}<span><b>${a[1]}</b>${a[2] ? `<div>${a[2]}</div>` : ""}</span></div>`).join("");
   pintaTram(AP, S);
@@ -220,14 +223,73 @@ function pintaAra() {
   C("btRec").querySelector("span").textContent = t(seguiment.gravant() ? "Gravant…" : "Gravar"); C("btRec").classList.toggle("bad", seguiment.gravant());
   const wk = seguiment.wake(); C("btWake").textContent = !wk.pot ? t("Pantalla encesa: no disponible") : wk.on ? t("Pantalla encesa ✓") : t("Pantalla sempre encesa"); C("btWake").disabled = !wk.pot;
   C("gpsEstat").textContent = g ? `GPS ±${Math.round(g.acc)} m · ${new Date(g.t).toLocaleTimeString(LOCALE[LANG], {hour: "2-digit", minute: "2-digit"})}${seguiment.alarma() ? " · " + t("alarma de fora de ruta activa") : ""}` : t(ac ? "Buscant senyal GPS…" : "GPS aturat · funciona sense cobertura.");
-  if (NAV && VISTA === "mapa") colocaAra();
+  if (NAV && VISTA === "mapa") { pintaNavTop(AP, S); colocaAra(); }
+}
+// Avisos amb so, vibració o veu (es configuren a Ajustos → En ruta); cadascun sona una sola vegada
+function revisaAvisos(AP, S) {
+  if (fase().tipus !== "ruta" || S.m == null) return;
+  const n = S.ara, av = seguiment.avisos(), dec = S.dec;
+  if (dec) {
+    const dd = dec.m - S.m;
+    if (dd <= av.decisio.dist) seguiment.avisa("decisio", t("Punt de decisió {0}, {1}: a {2} m. Hora límit {3}.", dec.codi, dec.nom, Math.max(0, Math.round(dd)), fmtHora(dec.limit)), "dec:" + dec.id);
+    if (dec.limit - n < 0) seguiment.avisa("limit", t("Límit de {0} superat ({1})", dec.codi, fmtHora(dec.limit)) + ". " + (dec.plaB ? t("Aplicar el pla {0}.", dec.plaB) : t("Valora escurçar la ruta.")), "lim:" + dec.id);
+    else if (dec.limit - n <= av.limit.min) seguiment.avisa("limit", t("Falten {0} per a l'hora límit de {1}.", fmtDur(dec.limit - n), dec.codi), "limpre:" + dec.id);
+  }
+  if (S.fi && AP.segur - S.fi.eta < 0) seguiment.avisa("limit", t("Arribada prevista a les {0}, després del lloc segur ({1})", fmtHora(S.fi.eta), fmtHora(AP.segur)), "segur");
+  const pp = meteo.perPunts(R, an(), D);
+  if (pp) pp.filter(x => x.w.m >= S.m && x.av.some(a => a[0] === "bad" || av.meteo.niv === "warn")).slice(0, 1).forEach(x => seguiment.avisa("meteo", t("Meteo a {0} ({1})", x.w.codi, fmtHora(x.w.t)) + ": " + x.av.map(a => a[1]).join(", "), "met:" + x.w.id));
+}
+// Panell compacte de navegació (a dalt del mapa): pròxim punt i final, amb el retard només un cop iniciada
+function pintaNavTop(AP, S) {
+  const nx = S.next, n = S.ara, r = S.retard; let h = "";
+  const v = (x, l) => `<div><b>${x}</b><span>${l}</span></div>`;
+  if (S.m == null) h = `<div class="ntNom">${seguiment.actiu() ? (S.dist != null ? t("Ets a {0} del track: apropa't o marca l'últim punt.", fmtKm(S.dist, 2)) : t("Buscant senyal GPS…")) : t("Activa el GPS, o marca «Hi som» a l'últim punt per on heu passat.")}</div>`;
+  else if (nx) {
+    const z = motor.desnivell(AP.pts, motor.idxDe(AP.pts, S.m), motor.idxDe(AP.pts, nx.w.m));
+    h = `<div class="ntNom"><span class="codi ${codiCls(nx.w)}">${nx.w.codi}</span> ${esc(nx.w.nom)}</div>
+      <div class="ntV">${v(fmtKm(nx.dist, nx.dist < 1000 ? 2 : 1), t("distància"))}${v(fmtDur(nx.eta - n), t("Temps"))}${v(`+${Math.round(z.up)} −${Math.round(z.dn)}`, t("desnivell"))}${v(fmtHora(nx.eta), t("arribada"))}</div>`;
+  } else h = `<div class="ntNom">${t("Final de l'etapa")}</div>`;
+  const rt = r == null ? "" : Math.abs(r) < 3 ? t("vas a l'hora") : r > 0 ? t("vas {0} tard", fmtDur(r)) : t("vas {0} abans", fmtDur(-r));
+  const cls = r == null ? "" : r > 20 ? "bad" : r > 5 ? "warn" : "ok";
+  h += `<div class="ntFi">${t("Final")}: ${S.fi ? fmtKm(S.fi.dist) : fmtKm(AP.total)} · ${t("arribada")} <b>${fmtHora(S.fi ? S.fi.eta : AP.arribada)}</b>${rt ? ` <b class="${cls}">(${rt})</b>` : ""}</div>`;
+  C("navTopCos").innerHTML = h; C("navTop").classList.toggle("fora", !!S.fora);
+}
+// Bloqueig de pantalla per a guants i butxaca: una capa a sobre ignora els tocs fins que es manté premut 1 s
+let bloqT = null;
+function bloqueja(on) { C("bloq").style.display = on ? "flex" : "none"; clearTimeout(bloqT); C("bqDesb").classList.remove("prem"); }
+function lligaBloqueig() {
+  const bq = C("bloq"), bd = C("bqDesb"), para = e => { e.preventDefault(); e.stopPropagation(); };
+  ["click", "dblclick", "contextmenu", "touchstart", "touchmove", "touchend", "wheel", "gesturestart", "keydown"].forEach(x => bq.addEventListener(x, para, {passive: false}));
+  bq.addEventListener("pointerdown", e => { if (!bd.contains(e.target)) { bd.classList.remove("toc"); void bd.offsetWidth; bd.classList.add("toc"); } });
+  bd.addEventListener("pointerdown", e => { e.preventDefault(); bd.classList.add("prem"); clearTimeout(bloqT); bloqT = setTimeout(() => { bloqueja(false); try { navigator.vibrate && navigator.vibrate(60); } catch (er) {} }, 1000); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(x => bd.addEventListener(x, () => { clearTimeout(bloqT); bd.classList.remove("prem"); }));
+  C("btBloq").onclick = () => { bloqueja(true); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} };
+}
+// Ajustos dels avisos per tipus: activar, vibració, so, veu i sensibilitat
+function pintaCfgAvisos() {
+  const av = seguiment.avisos(), op = (k, vals, txt) => vals.map(x => `<option value="${x}" ${String(av[k].dist ?? av[k].min ?? av[k].niv) === String(x) ? "selected" : ""}>${txt(x)}</option>`).join("");
+  const tipus = [
+    ["fora", t("Fora de ruta"), t("Quan t'allunyes del track."), "dist", op("fora", [30, 60, 100, 150], x => t("a {0} m del track", x))],
+    ["decisio", t("Punt de decisió"), t("En apropar-te a un punt de decisió."), "dist", op("decisio", [100, 200, 500], x => t("a {0} m del punt", x))],
+    ["limit", t("Hora límit"), t("Abans i després de l'hora límit i si arribareu després del lloc segur."), "min", op("limit", [15, 30, 60], x => t("{0} min abans", x))],
+    ["meteo", t("Meteo"), t("Meteo adversa als punts que venen (cal la previsió desada)."), "niv", op("meteo", ["bad", "warn"], x => x === "bad" ? t("Només greu") : t("També moderada"))]];
+  C("cfgAvisos").innerHTML = tipus.map(([k, nom, desc, sk, opts]) => `<div class="avTipus${av[k].on ? "" : " off"}">
+    <label class="avOn"><input type="checkbox" data-av="${k}:on" ${av[k].on ? "checked" : ""}><span><b>${nom}</b><br><span class="xs mut">${desc}</span></span></label>
+    <div class="avOpc"><label><input type="checkbox" data-av="${k}:vib" ${av[k].vib ? "checked" : ""}>${t("Vibració")}</label><label><input type="checkbox" data-av="${k}:so" ${av[k].so ? "checked" : ""}>${t("So")}</label><label><input type="checkbox" data-av="${k}:veu" ${av[k].veu ? "checked" : ""}>${t("Veu")}</label>
+    <select data-av="${k}:${sk}" aria-label="${t("Sensibilitat")}">${opts}</select><button class="btn sm ghost" data-avprova="${k}">${t("Provar")}</button></div></div>`).join("");
+}
+function lligaCfgAvisos() {
+  const el = C("cfgAvisos");
+  el.addEventListener("change", e => { const a = e.target.dataset.av; if (!a) return; const [k, c] = a.split(":"); seguiment.posaAvis(k, c, e.target.type === "checkbox" ? e.target.checked : (c === "niv" ? e.target.value : +e.target.value)); pintaCfgAvisos(); });
+  el.addEventListener("click", e => { const b = e.target.closest("[data-avprova]"); if (!b) return; const k = b.dataset.avprova; seguiment.avisa(k, {fora: t("Fora de ruta ({0} m)", 80), decisio: t("Punt de decisió"), limit: t("Hora límit"), meteo: t("Meteo")}[k], null, true); });
+  pintaCfgAvisos();
 }
 // Navegació: el contingut d'«Ara» es mou a un panell plegable sobre el mapa mentre se segueix el track
 let NAV = store.get("navega", false);
 function colocaAra() {
   const dins = NAV && VISTA === "mapa", cos = C("araCos"), dest = dins ? C("maCos") : C("v-ara");
   if (cos.parentElement !== dest) dest.appendChild(cos);
-  C("mapAra").style.display = dins ? "flex" : "none";
+  C("mapAra").style.display = dins ? "flex" : "none"; C("navTop").style.display = dins ? "flex" : "none"; if (!dins) bloqueja(false);
   mapa.posaOffY(dins ? Math.round(C("mapAra").offsetHeight / 2) : 0);
 }
 function navega(on) {
@@ -267,6 +329,8 @@ function pintaTram(A, S) {
   C("trA").onchange = e => { tramA = e.target.value; pintaAra(); };
 }
 const enRutaAra = () => fase().tipus === "ruta";
+// navegant però en una altra pantalla (Guia, Meteo…): els avisos continuen sonant
+function avisosFons() { if (!NAV || !R || !an()) return; const AP = anPla() || an(); revisaAvisos(AP, seguiment.calcula(AP)); }
 function preparacio(F) {
   const ck = store.get("prep_" + R.id, {}), fit = !!R.fitxa, met = meteo.dades(R.id), edat = meteo.edat(met), cob = R.cob && R.cob.some(Boolean), gd = !!R.guia;
   const items = [
@@ -900,7 +964,7 @@ function lliga() {
   C("iaDesa").onclick = () => { const v = C("iaClau").value.trim(), c = {web: C("iaWeb").checked}; if (v && !v.startsWith("••")) c.clau = v; ia.posaCfg(c); pintaEstatIA(); avis(t("Desat")); };
   C("iaTreu").onclick = () => { ia.posaCfg({clau: ""}); pintaEstatIA(); avis(t("Clau treta")); };
   C("iaProva").onclick = async () => { C("iaProva").disabled = true; try { avis("Claude: " + await ia.prova()); } catch (er) { avis(String(er.message || er), "bad"); } C("iaProva").disabled = false; };
-  C("cfgAlarma").checked = seguiment.alarma(); C("cfgAlarma").onchange = e => seguiment.posaAlarma(e.target.checked);
+  lligaCfgAvisos(); lligaBloqueig();
   C("simOn").onclick = () => { const v = C("simHora").value; if (v) { seguiment.simula(toMin(v)); vesA("ara"); } };
   C("simOff").onclick = () => { aturaCaminada(); seguiment.simula(null); };
   C("simCam").onclick = caminada;
@@ -939,7 +1003,7 @@ async function inicia() {
   seguiment.onCanvi((tipus, txt) => {
     if (tipus === "gpsErr") avis(txt, "bad");
     if (tipus === "rumb") { mapa.setRumb(seguiment.rumb()); return; }
-    mapa.setGps(seguiment.gps()); mapa.setRastre(seguiment.rastre()); if (VISTA === "ara" || (NAV && VISTA === "mapa")) pintaAra(); if (VISTA === "sos") pintaSos(); pintaCap();
+    mapa.setGps(seguiment.gps()); mapa.setRastre(seguiment.rastre()); if (VISTA === "ara" || (NAV && VISTA === "mapa")) pintaAra(); else avisosFons(); if (VISTA === "sos") pintaSos(); pintaCap();
   });
   try { await carregaLlista(); } catch (e) { avis(e.message, "bad"); }
   const act = store.get("rutaActiva", null);
@@ -948,7 +1012,7 @@ async function inicia() {
   vesA(R ? (VISTA === "rutes" ? "ara" : VISTA) : "rutes"); pintaCap(); pintaEstatIA();
   if (perEnllac) await obreEnllac();
   window.addEventListener("hashchange", () => obreEnllac());
-  setInterval(() => { pintaCap(); if (VISTA === "ara" || (NAV && VISTA === "mapa")) pintaAra(); }, 15000);
+  setInterval(() => { pintaCap(); if (VISTA === "ara" || (NAV && VISTA === "mapa")) pintaAra(); else avisosFons(); }, 15000);
   if (R) mapa.estatOffline().then(e => { estatOff = e; if (VISTA === "ara") pintaAra(); });
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     navigator.serviceWorker.register("sw.js").then(reg => reg.addEventListener("updatefound", () => { const w = reg.installing; w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) { const d = document.createElement("div"); d.className = "alerta info"; d.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(var(--nh) + 16px);z-index:80"; d.innerHTML = `${svgI("info")}<span class="esp"><b>${t("Hi ha una versió nova de Fita.")}</b></span><button class="btn sm ac">${t("Actualitzar")}</button>`; d.querySelector("button").onclick = () => location.reload(); document.body.appendChild(d); } }); })).catch(() => {});

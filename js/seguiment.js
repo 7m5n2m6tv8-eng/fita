@@ -1,10 +1,27 @@
 // Fita · seguiment en ruta: GPS sobre el track, hora d'arribada a cada punt i al final, retard respecte al pla,
 // alarma de fora de ruta (vibració i so), arribades marcades soles a menys de 40 m del punt, gravació de l'activitat
 // real (km, desnivell, temps en moviment, VAM) i exportació en GPX amb l'hora real a cada punt. Pantalla sempre encesa.
+// Avisos configurables per tipus (fora de ruta, punt de decisió, hora límit, meteo): vibració, so i veu, sense xarxa.
 "use strict";
 const seguiment = (() => {
   let watchId = null, gps = null, lastM = null, sim = null, onCanvi = () => {}, wake = null, wakeOn = false;
-  let alarma = store.get("alarma", true), foraN = 0, darreraAlarma = 0;
+  let foraN = 0, foraT = 0, darreraAlarma = 0;
+  // ---------- avisos per tipus ----------
+  const AV_DEF = {fora: {on: store.get("alarma", true), vib: true, so: true, veu: false, dist: 60}, decisio: {on: true, vib: true, so: false, veu: true, dist: 200},
+    limit: {on: true, vib: true, so: true, veu: true, min: 30}, meteo: {on: true, vib: true, so: false, veu: false, niv: "bad"}};
+  const VIB = {fora: [350, 150, 350, 150, 350], decisio: [200, 120, 200], limit: [600, 200, 600, 200, 600], meteo: [500]};
+  let avCfg = (() => { const g = store.get("avisos", {}), o = {}; for (const k in AV_DEF) o[k] = {...AV_DEF[k], ...(g[k] || {})}; return o; })(), avisats = new Set();
+  function parlaAvis(x) { try { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(x); u.lang = LOCALE[LANG]; speechSynthesis.speak(u); } catch (e) {} }
+  function pita() { try { const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain(); o.frequency.value = 880; o.connect(g); g.connect(A.destination); g.gain.setValueAtTime(.25, A.currentTime); o.start(); o.stop(A.currentTime + .6); } catch (e) {} }
+  // dispara un avís del tipus (si està actiu) una sola vegada per clau; retorna si ha sonat
+  function avisa(tipus, txt, clau, forca) {
+    const c = avCfg[tipus]; if (!c || (!c.on && !forca)) return false;
+    if (clau) { if (avisats.has(clau)) return false; avisats.add(clau); }
+    if (c.vib) try { navigator.vibrate && navigator.vibrate(VIB[tipus]); } catch (e) {}
+    if (c.so) pita();
+    if (c.veu && txt) parlaAvis(txt);
+    return true;
+  }
   let clauR = null, marques = {}, rastre = [], gravant = false;
   const arrel = (rid, d) => rid + ":" + d;
   function obreRuta(rid, d) {
@@ -12,7 +29,7 @@ const seguiment = (() => {
     marques = store.get("marques_" + clauR, {});
     rastre = store.get("rastre_" + clauR, []);
     gravant = store.get("gravant_" + clauR, false) && rastre.length > 0;
-    lastM = null;
+    lastM = null; avisats = new Set();
   }
   const desa = () => { if (!clauR) return; store.set("marques_" + clauR, marques); if (!store.set("rastre_" + clauR, rastre)) avis("Memòria plena: el rastre no es desa", "warn"); store.set("gravant_" + clauR, gravant); };
   const ara = () => sim !== null ? sim : (() => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; })();
@@ -51,7 +68,7 @@ const seguiment = (() => {
   // posició sobre el pla: GPS a menys de 300 m del track, o la darrera arribada marcada
   function planA(an, m) { const w = an.wpts; for (let i = 0; i < w.length - 1; i++) if (m >= w[i].m && m <= w[i + 1].m) { const f = (m - w[i].m) / Math.max(1, w[i + 1].m - w[i].m); return w[i].dep + (w[i + 1].t - w[i].dep) * f; } return m < w[0].m ? w[0].t : w[w.length - 1].t; }
   function calcula(an) {
-    const n = ara(), out = {ara: n, gps, gravant, alarma, stats: estadistiques()};
+    const n = ara(), out = {ara: n, gps, gravant, alarma: avCfg.fora.on, stats: estadistiques()};
     // arribades automàtiques
     if (gps && gps.acc < 50) for (const w of an.wpts) if (marques[w.id] === undefined && hav(gps.lat, gps.lon, w.lat, w.lon) < 40) { if (!w.virtual || w === an.wpts[0] || w === an.wpts[an.wpts.length - 1]) { marques[w.id] = Math.round(n); desa(); } }
     let pr = null;
@@ -66,14 +83,12 @@ const seguiment = (() => {
     out.fi = {w: fi, dist: an.total - pr.m, eta: base + Math.max(0, fi.t - pla), up: Math.max(0, motor.desnivell(an.pts, motor.idxDe(an.pts, pr.m), an.pts.length - 1).up)};
     out.dec = an.wpts.find(w => w.decisio && w.m > pr.m - 20 && marques[w.id] === undefined);
     // alarma de fora de ruta
-    if (pr.src === "gps" && pr.dist > Math.max(60, gps.acc * 1.5)) { foraN++; if (alarma && foraN >= 2 && Date.now() - darreraAlarma > 120000) { darreraAlarma = Date.now(); sona(); } } else foraN = 0;
+    // (només compta una vegada per posició GPS nova, encara que calcula() es cridi diverses vegades)
+    if (pr.src === "gps" && pr.dist > Math.max(avCfg.fora.dist, gps.acc * 1.5)) { if (gps.t !== foraT) { foraT = gps.t; foraN++; } if (avCfg.fora.on && foraN >= 2 && Date.now() - darreraAlarma > 120000) { darreraAlarma = Date.now(); avisa("fora", t("Fora de ruta ({0} m)", Math.round(pr.dist))); } } else foraN = 0;
     out.fora = foraN >= 2;
     return out;
   }
-  function sona() {
-    try { navigator.vibrate && navigator.vibrate([350, 150, 350, 150, 350]); } catch (e) {}
-    try { const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain(); o.frequency.value = 880; o.connect(g); g.connect(A.destination); g.gain.setValueAtTime(.25, A.currentTime); o.start(); o.stop(A.currentTime + .6); } catch (e) {}
-  }
+  function sona() { try { navigator.vibrate && navigator.vibrate(VIB.fora); } catch (e) {} pita(); }
   // ---------- brúixola ----------
   let rumbB = null, brOn = false, ultimR = 0;
   function onOri(e) {
@@ -103,7 +118,8 @@ const seguiment = (() => {
     esborraRastre() { rastre = []; gravant = false; desa(); onCanvi("rec"); },
     marca(id, v) { if (v === null) delete marques[id]; else marques[id] = Math.round(v ?? ara()); desa(); onCanvi("marca"); },
     marques: () => marques, esborraMarques() { marques = {}; desa(); onCanvi("marca"); },
-    alarma: () => alarma, posaAlarma(v) { alarma = v; store.set("alarma", v); },
+    alarma: () => avCfg.fora.on, posaAlarma(v) { avCfg.fora.on = v; store.set("alarma", v); store.set("avisos", avCfg); },
+    avisos: () => avCfg, avisa, posaAvis(tipus, k, v) { avCfg[tipus][k] = v; if (tipus === "fora" && k === "on") store.set("alarma", v); store.set("avisos", avCfg); },
     ara, simula(min) { sim = min; onCanvi("sim"); }, simulant: () => sim !== null,
     simulaGps(p) { gps = p; onCanvi("gps"); },
     wake: () => ({on: wakeOn, actiu: !!wake, pot: "wakeLock" in navigator}),

@@ -127,6 +127,30 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 #mapAra.min #araKpis{display:flex;overflow-x:auto;gap:6px;margin-bottom:0!important}#mapAra.min #araKpis .kpi{flex:0 0 auto;min-width:92px;padding:6px 8px}#mapAra.min #araKpis .kpi b{font-size:15px}#mapAra.min #araKpis .kpi span{font-size:11px}
 #mapAra.min #araAlertes .alerta{padding:6px 10px;margin-bottom:6px;font-size:12.5px}#mapAra.min #araAlertes .alerta div{display:none}
 #mapAra #btNav{display:none}
+/* navegació: panell compacte a dalt, bloqueig de pantalla i avisos */
+#navTop{position:absolute;left:10px;right:66px;top:64px;z-index:3;background:var(--sf);color:var(--tx);border:2px solid var(--line);border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.25);padding:6px 6px 6px 10px;align-items:center;gap:8px}
+#navTop.fora{border-color:var(--bad);box-shadow:0 0 0 3px var(--badSoft),0 2px 12px rgba(0,0,0,.25)}
+#navTopCos{flex:1;min-width:0}
+#navTop .ntNom{font-weight:750;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#navTop .ntV{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 2px}
+#navTop .ntV b{display:block;font-size:17px;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#navTop .ntV span{display:block;font-size:11px;color:var(--mut)}
+#navTop .ntFi{font-size:13.5px;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:3px}
+#btBloq{flex:none;width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--sf2);font-size:22px;cursor:pointer;display:grid;place-items:center}
+#bloq{position:fixed;inset:0;z-index:95;display:none;align-items:flex-end;justify-content:center;padding:0 16px calc(var(--nh) + 24px + env(safe-area-inset-bottom));background:rgba(0,0,0,.12);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#bqDesb{position:relative;overflow:hidden;width:100%;max-width:420px;min-height:68px;border:3px solid var(--tx);border-radius:18px;background:var(--sf);color:var(--tx);font:800 17px/1.2 inherit;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px;touch-action:none;-webkit-touch-callout:none;cursor:pointer}
+#bqDesb .bqBar{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ac);opacity:.35}
+#bqDesb.prem .bqBar{width:100%;transition:width 1s linear}
+#bqDesb>span:not(.bqBar){position:relative}
+#bqDesb.toc{animation:bqToc .5s}
+@keyframes bqToc{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.avTipus{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:0 0 8px;background:var(--sf)}
+.avTipus.off .avOpc{opacity:.45}
+.avOn{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.avTipus input[type=checkbox]{width:22px;height:22px;flex:none}
+.avOpc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.avOpc label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;font-size:14px;cursor:pointer}
+.avOpc select{width:auto;min-height:44px}.avOpc .btn{min-height:44px}
 #mapInfo{position:absolute;left:10px;right:66px;bottom:12px;z-index:2;background:var(--sf);border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.2);padding:8px 12px;font-size:13px;display:none}
 .full{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center}
 .full.on{display:flex}
@@ -251,7 +275,8 @@ a.trucar{display:flex;align-items:center;justify-content:center;gap:12px;backgro
       <p class="xs mut" data-t="Les claus es desen només en aquest mòbil i van directament a cada servei.">…</p>
     </details>
     <h3 data-t="En ruta">En ruta</h3>
-    <label class="fila small"><input type="checkbox" id="cfgAlarma" style="width:20px;height:20px"> <span data-t="Alarma de fora de ruta (vibració i so)">…</span></label>
+    <div id="cfgAvisos"></div>
+    <p class="xs mut" data-t="Funcionen sense cobertura. La veu fa servir les veus del mòbil: descarrega-les a la configuració del sistema perquè parlin sense connexió.">…</p>
     <h3 data-t="Mode prova">Mode prova</h3>
     <p class="small mut" style="margin-top:0" data-t="Per assajar la sortida: simula una hora del dia de la ruta o una caminada pel track.">…</p>
     <div class="fila"><input type="time" id="simHora" style="width:auto"><button class="btn sm" id="simOn" data-t="Simular hora">…</button><button class="btn sm" id="simCam" data-t="Caminada simulada">…</button><button class="btn sm ghost" id="simOff" data-t="Hora real">…</button></div>
@@ -304,6 +329,7 @@ a.trucar{display:flex;align-items:center;justify-content:center;gap:12px;backgro
     <button id="mEncaixa" data-tt="Veure tota la ruta"><svg class="i"><use href="#i-encaixa"/></svg></button>
   </div>
   <div id="mapInfo"></div>
+  <div id="navTop" style="display:none"><div id="navTopCos"></div><button id="btBloq" data-tt="Bloquejar la pantalla (guants, butxaca)">🔒</button></div>
   <div id="mapAra" class="min" style="display:none"><div class="maCap"><button id="maTog" class="maNansa" data-tt="Més detalls"><span></span></button><b data-t="Ara">Ara</b><button class="btn sm ghost" id="maTanca" data-t="Tancar">Tancar</button></div><div id="maCos"></div></div>
 </section>
 
@@ -370,6 +396,7 @@ a.trucar{display:flex;align-items:center;justify-content:center;gap:12px;backgro
 </div></div>
 <div id="imprimir"></div>
 
+<div id="bloq"><button id="bqDesb"><span class="bqBar"></span><span>🔒</span><span data-t="Mantén premut per desbloquejar">Mantén premut per desbloquejar</span></button></div>
 <script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/i18n-dict.js"></script>
