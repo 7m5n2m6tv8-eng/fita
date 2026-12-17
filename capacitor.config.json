@@ -1,0 +1,11 @@
+{
+  "appId": "es.fita.app",
+  "appName": "Fita",
+  "webDir": "www",
+  "android": {
+    "useLegacyBridge": true
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}

@@ -1,2 +1,11 @@
 .claude/worktrees/
 node_modules/
+# App nativa (Capacitor): dependències i carpeta generada per «npm run natiu:prepara»
+www/
+# Projectes natius generats per «npx cap add ios / android» (es poden versionar més endavant si s'hi fan canvis a mà)
+ios/
+android/
+# Worker
+worker/node_modules/
+worker/.wrangler/
+.DS_Store

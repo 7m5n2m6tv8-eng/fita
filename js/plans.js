@@ -9,7 +9,7 @@ const subs = (() => {
   const PREUS = {plus: 19.99, pro: 79, fundador: 49, equip: 299}, PROVA = 14, NIV = {gratis: 0, plus: 1, pro: 2};
   // nivell mínim de cada funció
   const FUNC = {rutesIlimitades: "plus", offline: "plus", generacio: "plus", plans: "plus", meteo: "plus", cobertura: "plus", enviar: "plus", vistes: "plus", ritme: "plus",
-    plansExtra: "pro", editorPlans: "pro", guia: "pro", fitxes: "pro", ia: "pro", editarPunts: "pro", trobada: "pro"};
+    plansExtra: "pro", editorPlans: "pro", guia: "pro", fitxes: "pro", ia: "pro", editarPunts: "pro", trobada: "pro", sincronitzar: "pro"};
   const NOM = {get gratis() { return t("Gratis"); }, plus: "Plus", get pro() { return t("Guia Pro"); }};
   const simulat = () => store.get("plaSimulat", "pro");
   function diesProva() { const t0 = store.get("provaInici", 0); return t0 ? Math.max(0, PROVA - Math.floor((Date.now() - t0) / 864e5)) : null; }

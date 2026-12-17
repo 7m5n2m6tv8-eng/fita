@@ -1,0 +1,29 @@
+# Fita · sincronització de rutes (Cloudflare Worker). Fitxer d'EXEMPLE: revisa els valors marcats amb «⟵».
+# Passos complets a worker/README.md. No hi posis cap clau ni secret: aquest worker no en necessita.
+name = "fita-sync"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Orígens que poden fer servir el worker (separats per comes, sense «/» final):
+# la web de l'app i, si publiques l'app nativa, els orígens de Capacitor.
+[vars]
+ORIGENS = "https://7m5n2m6tv8-eng.github.io, capacitor://localhost, https://localhost"   # ⟵ el teu domini
+MAX_MIDA = "20971520"       # bytes per ruta xifrada (20 MB)
+MAX_RUTES = "300"           # rutes per equip
+MAX_TOTAL = "524288000"     # bytes per equip (500 MB)
+PETICIONS_MIN = "120"       # peticions per minut i equip
+EQUIPS_HORA = "5"           # equips nous per hora i IP
+
+# Rutes xifrades: R2 amb jurisdicció UE (les dades es desen i es processen dins de la Unió Europea).
+# Crea'l amb:  npx wrangler r2 bucket create fita-rutes --jurisdiction eu
+# No feu servir KV per a les rutes: KV replica les dades arreu del món.
+[[r2_buckets]]
+binding = "RUTES"
+bucket_name = "fita-rutes"   # ⟵ si li poses un altre nom
+jurisdiction = "eu"
+
+# (Opcional) límit de freqüència de Cloudflare (més fiable que el comptador en memòria del worker).
+# [[ratelimits]]
+# name = "LIMITADOR"
+# namespace_id = "1001"
+# simple = { limit = 120, period = 60 }

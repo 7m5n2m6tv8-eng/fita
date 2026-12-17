@@ -1,0 +1,11 @@
+{
+  "name": "fita-sync",
+  "private": true,
+  "type": "module",
+  "description": "Fita · sincronització de rutes entre mòbils (Cloudflare Worker)",
+  "scripts": {
+    "prova": "node prova.mjs",
+    "local": "npx wrangler dev",
+    "publica": "npx wrangler deploy"
+  }
+}

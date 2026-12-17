@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "_ajuda": "Avisos que Fita mostra en obrir-se (vegeu README, «Avisos remots»). Copieu l'_exemple dins d'«avisos» i canvieu-lo. id: únic i nou per a cada avís (els tancats es recorden per id). nivell: info, avis o urgent. text: ca obligatori; es, fr, it, de i en opcionals (si falta l'idioma de l'usuari, surt el català). des i fins: dates AAAA-MM-DD (dia sencer, hora local) o data i hora ISO; opcionals. versioMin i versioMax: només per a aquestes versions de l'app; opcionals. enllac: adreça https opcional («Més informació»).",
+  "_exemple": {
+    "id": "2027-01-manteniment",
+    "nivell": "info",
+    "text": {
+      "ca": "Diumenge al matí la meteo pot fallar uns minuts per manteniment.",
+      "es": "El domingo por la mañana la meteo puede fallar unos minutos por mantenimiento."
+    },
+    "des": "2027-01-08",
+    "fins": "2027-01-10",
+    "versioMin": "3.0.0",
+    "versioMax": "",
+    "enllac": "https://7m5n2m6tv8-eng.github.io/catllaras/"
+  },
+  "avisos": []
+}

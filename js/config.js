@@ -8,5 +8,9 @@ const FITA_CONFIG = {
   botiga: 0,           // Store ID de Lemon Squeezy (Settings → Stores): evita que s'acceptin claus d'altres botigues
   producte: 0,         // Product ID (opcional): només s'accepten claus d'aquest producte
   rutesGratis: 2,      // rutes que es poden tenir sense llicència
-  diesSenseConnexio: 30 // dies que la llicència funciona sense poder-la comprovar
+  diesSenseConnexio: 30, // dies que la llicència funciona sense poder-la comprovar
+  // Sincronització de rutes entre mòbils (worker/README.md): adreça del Cloudflare Worker. Buit = desactivada.
+  sync: "",            // p. ex. "https://fita-sync.EL-TEU-USUARI.workers.dev"
+  // Avisos remots (avisos.json). Buit = el de la mateixa web de l'app. A l'app nativa cal l'adreça completa (NATIU.md).
+  avisos: ""           // p. ex. "https://7m5n2m6tv8-eng.github.io/catllaras/avisos.json"
 };
